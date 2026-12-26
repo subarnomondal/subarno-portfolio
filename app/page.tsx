@@ -570,19 +570,34 @@ export default function Home() {
       }
 
       const meta = SECTOR_META[id] ?? { label: id.toUpperCase(), fx: "warp" };
+      const leavingHero = window.scrollY < 10 && id !== "hero";
+      const leadMs = leavingHero ? 280 : 0;
       warpingRef.current = true;
       stepLockRef.current = 0;
-      // Hard stop: 540ms cut + ~960ms arrival hold so every entrance finishes before next scroll
-      wheelLockUntilRef.current = performance.now() + 1500;
+      // Hard stop: optional hero globe zoom-in + 540ms cut + ~960ms arrival hold
+      wheelLockUntilRef.current = performance.now() + leadMs + 1500;
       setMobileNavOpen(false);
-      setWarp(meta);
-      window.setTimeout(jumpNow, 190);
-      window.setTimeout(() => {
-        // Keep warpJump active through the whole cut so ScrollEngine snaps --p cleanly with zero race
-        delete document.documentElement.dataset.warpJump;
-        setWarp(null);
-        warpingRef.current = false;
-      }, 540);
+
+      const startCut = () => {
+        setWarp(meta);
+        window.setTimeout(jumpNow, 190);
+        window.setTimeout(() => {
+          // Keep warpJump active through the whole cut so ScrollEngine snaps --p cleanly with zero race
+          delete document.documentElement.dataset.warpJump;
+          delete document.documentElement.dataset.heroPortal;
+          setWarp(null);
+          warpingRef.current = false;
+        }, 540);
+      };
+
+      if (leavingHero) {
+        // Trigger the 3D globe portal zoom-in on exit just like returning to #hero zooms it out
+        document.documentElement.dataset.heroPortal = "1";
+        heroProgressRef.current = 1;
+        window.setTimeout(startCut, leadMs);
+      } else {
+        startCut();
+      }
     };
 
     const stepOrCut = (dir: 1 | -1) => {

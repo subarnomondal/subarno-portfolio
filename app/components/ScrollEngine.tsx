@@ -180,7 +180,7 @@ export default function ScrollEngine({
         el.style.setProperty("--p", p.toFixed(4));
         stageP.set(el, p);
 
-        if (el.dataset.scrollStage === "hero") {
+        if (el.dataset.scrollStage === "hero" && root.dataset.heroPortal !== "1") {
           heroProgressRef.current = p;
         }
         if (el.dataset.scrollStage === "arsenal" && onSkillStep) {
