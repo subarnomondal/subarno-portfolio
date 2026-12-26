@@ -71,7 +71,7 @@ const INTROS: IntroLine[] = [
     title: "IronForge Gym",
     line: "Stop 02: IronForge Gym — a sleek, dark editorial Next.js 14 & Framer Motion site built for high-energy fitness branding, live on Vercel.",
     clip: "Jump",
-    thumb: "/svg/project-ironforge.svg",
+    thumb: "/project-ironforge.jpg",
     yaw: -0.16,
     happy: 0.48,
     surprised: 0,
@@ -85,7 +85,7 @@ const INTROS: IntroLine[] = [
     title: "CLIO (That's Me!)",
     line: "Stop 03 — that's me! A local 3D VTuber desktop agent powered by Three.js with FFT lip-sync, 7-day rolling memory, and zero-GPU privacy mode.",
     clip: "Blush",
-    thumb: "/svg/project-clio.svg",
+    thumb: "/project-clio.jpg",
     yaw: -0.06,
     happy: 0.65,
     surprised: 0.08,
@@ -99,7 +99,7 @@ const INTROS: IntroLine[] = [
     title: "CursorPilot",
     line: "Stop 04: CursorPilot — an Electron 35 AI browser reading live DOM via CDP (no screenshots!) to run QA crawls, 7-stage security audits, and MCP tools.",
     clip: "Thinking",
-    thumb: "/svg/project-cursorpilot.svg",
+    thumb: "/project-cursorpilot.jpg",
     yaw: -0.26,
     happy: 0.18,
     surprised: 0.24,
@@ -110,6 +110,20 @@ const INTROS: IntroLine[] = [
   },
   {
     code: "05",
+    title: "Project // Classified",
+    line: "Stop 05 is top secret! Rivu is building a private full-stack SaaS platform in closed beta — multi-tenant, offline-resilient, and hardened end to end. No spoilers yet!",
+    clip: "Thinking",
+    thumb: "/project-classified.jpg",
+    yaw: -0.22,
+    happy: 0.25,
+    surprised: 0.15,
+    angry: 0,
+    wink: "l",
+    rimHex: 0xff2a6d,
+    armSpread: 0.2,
+  },
+  {
+    code: "06",
     title: "Thanks for Touring!",
     line: "That's the whole tour! Thanks for checking out Rivu's builds. Want to ask a question or collaborate? Scroll down and chat on WhatsApp!",
     clip: "Goodbye",
@@ -131,7 +145,7 @@ interface VTuberSceneProps {
  * VTuberScene — Scoped exclusively to `#projects` (Field Missions).
  * Powered by @pixiv/three-vrm (MToon + live SpringBone hair physics + lookAt gaze)
  * and MIT-licensed .vrma motion-capture clips, synced 1:1 with `activeIdx` so CLIO
- * performs a unique full-body animation for every stop (00–05) without skipping.
+ * performs a unique full-body animation for every stop (00–06) without skipping.
  */
 export default function VTuberScene({ activeIdx }: VTuberSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);

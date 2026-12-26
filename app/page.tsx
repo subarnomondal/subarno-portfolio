@@ -9,6 +9,7 @@ import TiltCard from "./components/TiltCard";
 import TypeWriter from "./components/TypeWriter";
 import HeroCitySvg from "./components/HeroCitySvg";
 import InterviewSimSvg from "./components/InterviewSimSvg";
+import { IronForgeSvg, ClioOrbSvg, CursorPilotSvg } from "./components/MissionArtSvgs";
 import ProjectMapSvg from "./components/ProjectMapSvg";
 import {
   LanguagesEmblem,
@@ -146,7 +147,7 @@ const ABOUT = {
   university: "Institute of Engineering and Management, Kolkata",
   year: "4th Year (2023–2027)",
   stats: [
-    { number: "04", label: "Featured Builds", accent: "var(--volt)" },
+    { number: "05", label: "Featured Builds", accent: "var(--volt)" },
     { number: "10+", label: "Certifications", accent: "var(--cyan)" },
     { number: "1ST", label: "Runner-Up · LTIMindtree", accent: "var(--coral)" },
   ],
@@ -156,7 +157,7 @@ const SKILLS = [
   {
     code: "01",
     title: "Programming Languages",
-    desc: "Core engines behind CLIO, CursorPilot & Interview AI.",
+    desc: "Core engines behind AI agents, full-stack SaaS & systems.",
     accent: "var(--volt)",
     glow: "rgba(216, 255, 42, 0.16)",
     emblem: LanguagesEmblem,
@@ -165,29 +166,64 @@ const SKILLS = [
   {
     code: "02",
     title: "AI & Machine Learning",
-    desc: "Vision CNNs, NLP pipelines, local Ollama LLMs & MCP.",
+    desc: "Vision CNNs, NLP pipelines, RAG, local LLMs & MCP.",
     accent: "var(--cyan)",
     glow: "rgba(0, 240, 255, 0.18)",
     emblem: AiMlEmblem,
-    skills: ["PyTorch", "CNN", "NLP", "Sentence Transformers", "Gemini API", "Ollama", "MCP"],
+    skills: [
+      "PyTorch",
+      "CNN",
+      "NLP",
+      "Sentence Transformers",
+      "Gemini API",
+      "OpenRouter",
+      "Ollama",
+      "RAG",
+      "ONNX / WASM",
+      "MCP",
+    ],
   },
   {
     code: "03",
     title: "Web & Databases",
-    desc: "Dark editorial UI, Next.js apps & structured schemas.",
+    desc: "Full-stack React/Next.js apps, realtime APIs & caching.",
     accent: "var(--coral)",
     glow: "rgba(255, 42, 109, 0.16)",
     emblem: WebDbEmblem,
-    skills: ["HTML/CSS", "React", "Next.js", "Tailwind CSS", "MySQL"],
+    skills: [
+      "HTML/CSS",
+      "React",
+      "Next.js",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Socket.IO",
+      "MongoDB",
+      "Redis",
+      "MySQL",
+      "PWA",
+    ],
   },
   {
     code: "04",
     title: "Tools & Software",
-    desc: "3D VRM rigs, Electron desktop browsers & shipping.",
+    desc: "Containers, testing, CI/CD, 3D rigs & desktop shipping.",
     accent: "var(--volt)",
     glow: "rgba(216, 255, 42, 0.16)",
     emblem: ToolsEmblem,
-    skills: ["Git & GitHub", "Electron", "Three.js", "Unity", "Microsoft Excel", "Google Colab"],
+    skills: [
+      "Git & GitHub",
+      "Docker",
+      "Jest",
+      "GitHub Actions",
+      "WebRTC",
+      "Electron",
+      "Three.js",
+      "Unity",
+      "Microsoft Excel",
+      "Google Colab",
+    ],
   },
 ];
 
@@ -239,6 +275,7 @@ interface MissionItem {
   alt?: string;
   liveHologram?: boolean;
   isMap?: boolean;
+  isClassified?: boolean;
   isEnd?: boolean;
 }
 
@@ -248,10 +285,10 @@ const MISSIONS: MissionItem[] = [
     date: "START HERE",
     title: "Rivu's Project Map",
     subtitle: "Guided Tour · Hosted by CLIO",
-    badge: "4 BUILDS",
+    badge: "5 BUILDS",
     accent: "var(--cyan)",
     isMap: true,
-    desc: "Overview map linking Subarno 'Rivu' Mondal's flagship AI/ML, desktop agent, browser automation, and web builds from 2025 to 2026.",
+    desc: "Overview map linking Subarno 'Rivu' Mondal's flagship AI/ML, desktop agent, browser automation, web, and stealth SaaS builds from 2025 to 2026.",
     highlights: [
       "Click any sector pin above to jump straight to that mission",
       "Or keep scrolling — CLIO explains every build step by step",
@@ -337,13 +374,29 @@ const MISSIONS: MissionItem[] = [
   },
   {
     code: "05",
+    date: "CLOSED BETA · NDA",
+    title: "Project // [CLASSIFIED]",
+    subtitle: "Stealth Build · Undisclosed",
+    badge: "REDACTED",
+    accent: "var(--coral)",
+    isClassified: true,
+    desc: "An unreleased, private full-stack SaaS platform currently in closed beta — engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security. Details stay under wraps until launch.",
+    highlights: [
+      "Multi-tenant architecture with strict RBAC & tenant isolation",
+      "Hardened auth, encrypted storage & distributed rate limiting",
+      "Offline-first sync queue, automated test suites & containers",
+    ],
+    tags: ["React 19", "Node.js", "MongoDB", "Redis", "Docker"],
+  },
+  {
+    code: "06",
     date: "TOUR COMPLETE",
     title: "Thanks for Visiting!",
     subtitle: "End of Tour · Let's Build Together",
     badge: "OUTRO",
     accent: "var(--volt)",
     isEnd: true,
-    desc: "You've seen all four builds — from multimodal AI/ML systems and Next.js web craft to local 3D desktop agents and autonomous browser security.",
+    desc: "You've seen all five builds — from multimodal AI/ML, local 3D desktop agents, and autonomous browser security to an unreleased stealth platform in closed beta.",
     highlights: [
       "Open to AI/ML, Software Engineering & Full-Stack roles",
       "Scroll down to Ask Questions directly via WhatsApp",
@@ -595,20 +648,13 @@ export default function Home() {
       const target = document.getElementById(id);
       if (!target || warpingRef.current) return;
 
-      const vh = window.innerHeight;
       const compact = window.innerWidth < 1024;
-      const stageTop = id === "hero" ? 0 : target.getBoundingClientRect().top + window.scrollY;
       // Entering #skills or #projects backwards lands on the LAST card/stop
-      let destY = stageTop;
       if (enterFromEnd && id === "skills") {
-        if (!compact) destY = stageTop + Math.max(target.offsetHeight - vh, 0);
         skillIdxRef.current = SKILLS.length - 1;
         setSkillIdx(SKILLS.length - 1);
       } else if (enterFromEnd && id === "projects") {
         const last = MISSIONS.length - 1;
-        if (!compact) {
-          destY = stageTop + Math.max(target.offsetHeight - vh, 0) * ((last + 0.5) / MISSIONS.length);
-        }
         missionIdxRef.current = last;
         setMissionIdx(last);
       } else if (id === "education") {
@@ -623,9 +669,25 @@ export default function Home() {
         setMissionIdx(0);
       }
 
+      // Compute destination fresh at jump time so mobile viewport bar shifts never misalign cuts
       const jumpNow = () => {
+        const liveTarget = document.getElementById(id);
+        let liveDestY = 0;
+        if (liveTarget && id !== "hero") {
+          const liveTop = liveTarget.getBoundingClientRect().top + window.scrollY;
+          liveDestY = liveTop;
+          if (!compact && enterFromEnd && id === "skills") {
+            liveDestY = liveTop + Math.max(liveTarget.offsetHeight - window.innerHeight, 0);
+          } else if (!compact && enterFromEnd && id === "projects") {
+            const last = MISSIONS.length - 1;
+            liveDestY =
+              liveTop +
+              Math.max(liveTarget.offsetHeight - window.innerHeight, 0) *
+                ((last + 0.5) / MISSIONS.length);
+          }
+        }
         document.documentElement.dataset.warpJump = "1";
-        window.scrollTo({ top: destY, behavior: "instant" });
+        window.scrollTo({ top: liveDestY, behavior: "instant" });
       };
 
       if (!isMotionOk()) {
@@ -650,14 +712,17 @@ export default function Home() {
           // Keep warpJump active through the whole cut so ScrollEngine snaps --p cleanly with zero race
           delete document.documentElement.dataset.warpJump;
           delete document.documentElement.dataset.heroPortal;
+          document.getElementById("hero")?.classList.remove("is-exiting");
+          if (id === "hero") heroProgressRef.current = 0;
           setWarp(null);
           warpingRef.current = false;
         }, 540);
       };
 
       if (leavingHero) {
-        // Trigger the 3D globe portal zoom-in on exit just like returning to #hero zooms it out
+        // Trigger both 3D globe portal zoom-in AND CSS shutters/content exit on every viewport
         document.documentElement.dataset.heroPortal = "1";
+        document.getElementById("hero")?.classList.add("is-exiting");
         heroProgressRef.current = 1;
         window.setTimeout(startCut, leadMs);
       } else {
@@ -680,7 +745,7 @@ export default function Home() {
           archiveTabRef.current = nextTab;
           setArchiveTab(nextTab);
           if (Math.abs(rect.top) > 16) {
-            window.scrollTo({ top: rect.top + y, behavior: "smooth" });
+            window.scrollTo({ top: rect.top + y, behavior: compact ? "instant" : "smooth" });
           }
           return;
         }
@@ -705,7 +770,7 @@ export default function Home() {
               setMissionIdx(nextStep);
             }
             if (Math.abs(rect.top) > 16) {
-              window.scrollTo({ top: rect.top + y, behavior: "smooth" });
+              window.scrollTo({ top: rect.top + y, behavior: "instant" });
             }
             return;
           }
@@ -809,6 +874,20 @@ export default function Home() {
     let touchStartX = 0;
     let touchStartY = 0;
     let touchActive = false;
+    let touchCurIdx = 0;
+    let touchFits = false;
+    let touchAtTop = false;
+    let touchAtBottom = false;
+    let touchAxis: "none" | "x" | "y" = "none";
+
+    // Snapshot sector edge at touchstart so the VERY FIRST touchmove can preventDefault
+    // before iOS Safari / Chrome Android commits the gesture to native compositor scroll
+    const canStartTouchCut = (dir: 1 | -1) => {
+      if (dir === 1 && touchCurIdx === SECTOR_ORDER.length - 1) return false;
+      if (dir === -1 && touchCurIdx === 0) return false;
+      if (window.innerWidth >= 1024) return true;
+      return touchFits || (dir === 1 ? touchAtBottom : touchAtTop);
+    };
 
     const onTouchStart = (e: TouchEvent) => {
       if (!isMotionOk() || e.touches.length !== 1) {
@@ -820,23 +899,32 @@ export default function Home() {
         touchActive = false;
         return;
       }
+      const ctx = getSectorContext();
+      touchCurIdx = ctx.curIdx;
+      touchFits = ctx.curEl ? ctx.curEl.offsetHeight <= ctx.vh + 32 : false;
+      touchAtTop = ctx.rect ? ctx.rect.top >= -32 : false;
+      touchAtBottom = ctx.rect ? ctx.rect.bottom <= ctx.vh + 32 : false;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
+      touchAxis = "none";
       touchActive = true;
     };
 
     const onTouchMove = (e: TouchEvent) => {
       if (!isMotionOk()) return;
       if (warpingRef.current || performance.now() < wheelLockUntilRef.current) {
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         return;
       }
       if (!touchActive || e.touches.length !== 1) return;
       const dx = touchStartX - e.touches[0].clientX;
       const dy = touchStartY - e.touches[0].clientY;
-      if (Math.abs(dx) > Math.abs(dy) * 1.1) return;
-      if (Math.abs(dy) < 10) return;
-      if (canTouchStepOrCut(dy > 0 ? 1 : -1)) {
+      if (touchAxis === "none") {
+        if (Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
+        touchAxis = Math.abs(dx) > Math.abs(dy) * 1.1 ? "x" : "y";
+      }
+      if (touchAxis === "x") return;
+      if (canStartTouchCut(dy > 0 ? 1 : -1) && e.cancelable) {
         e.preventDefault();
       }
     };
@@ -844,14 +932,14 @@ export default function Home() {
     const onTouchEnd = (e: TouchEvent) => {
       if (!touchActive) return;
       touchActive = false;
-      if (!isMotionOk() || e.changedTouches.length === 0) return;
+      if (!isMotionOk() || touchAxis !== "y" || e.changedTouches.length === 0) return;
       const t = e.changedTouches[0];
       const dx = touchStartX - t.clientX;
       const dy = touchStartY - t.clientY;
-      if (Math.abs(dy) < 42 || Math.abs(dx) > Math.abs(dy) * 1.15) return;
+      if (Math.abs(dy) < 38 || Math.abs(dx) > Math.abs(dy) * 1.15) return;
       if (warpingRef.current || performance.now() < wheelLockUntilRef.current) return;
       const dir: 1 | -1 = dy > 0 ? 1 : -1;
-      if (!canTouchStepOrCut(dir)) return;
+      if (!canStartTouchCut(dir) && !canTouchStepOrCut(dir)) return;
       stepOrCut(dir);
     };
 
@@ -1404,9 +1492,27 @@ export default function Home() {
                     <div className="mission-single-visual">
                       {activeMission.isMap ? (
                         <ProjectMapSvg onJump={jumpToMission} />
+                      ) : activeMission.isClassified ? (
+                        <div className="mission-classified-banner" role="img" aria-label="Classified stealth project in closed beta">
+                          <span className="mission-classified-banner__lock" aria-hidden="true">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <rect x="4" y="11" width="16" height="10" rx="2" />
+                              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                              <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none" />
+                            </svg>
+                          </span>
+                          <span className="mission-classified-banner__tag">
+                            CLEARANCE // NDA · CLOSED BETA
+                          </span>
+                          <p className="mission-classified-banner__big">
+                            {"[ "}<span>REDACTED</span>{" ]"}
+                          </p>
+                        </div>
                       ) : activeMission.isEnd ? (
                         <div className="mission-end-banner">
-                          <span className="mission-end-banner__tag">TOUR // 05 OF 05 COMPLETE</span>
+                          <span className="mission-end-banner__tag">
+                            TOUR // 0{MISSIONS.length - 1} OF 0{MISSIONS.length - 1} COMPLETE
+                          </span>
                           <p className="mission-end-banner__big">
                             READY TO <span>BUILD?</span>
                           </p>
@@ -1425,6 +1531,12 @@ export default function Home() {
                         </div>
                       ) : activeMission.liveHologram ? (
                         <InterviewSimSvg />
+                      ) : activeMission.code === "02" ? (
+                        <IronForgeSvg />
+                      ) : activeMission.code === "03" ? (
+                        <ClioOrbSvg />
+                      ) : activeMission.code === "04" ? (
+                        <CursorPilotSvg />
                       ) : (
                         <Image
                           src={activeMission.image!}
@@ -1438,9 +1550,11 @@ export default function Home() {
                       <span className="gh-card__code">
                         {activeMission.isMap
                           ? "MAP // 00"
-                          : activeMission.isEnd
-                            ? "OUTRO // 05"
-                            : `MISSION // ${activeMission.code}`}
+                          : activeMission.isClassified
+                            ? "NDA // 05"
+                            : activeMission.isEnd
+                              ? `OUTRO // ${activeMission.code}`
+                              : `MISSION // ${activeMission.code}`}
                       </span>
                       <span className="gh-card__stars">
                         {activeMission.stars ? `★ ${activeMission.stars}` : activeMission.badge}
@@ -1477,7 +1591,7 @@ export default function Home() {
                             </a>
                           ) : (
                             <span className="gh-card__link gh-card__link--muted">
-                              Private · Academic
+                              {activeMission.isClassified ? "Classified · Closed Beta" : "Private · Academic"}
                             </span>
                           )}
                           {activeMission.live && (

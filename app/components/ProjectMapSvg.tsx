@@ -5,10 +5,11 @@ interface ProjectMapSvgProps {
 }
 
 const NODES = [
-  { idx: 1, code: "01", label: "Interview AI", date: "2025", x: 112, y: 158, color: "#d8ff2a" },
-  { idx: 2, code: "02", label: "IronForge Gym", date: "JUN 26", x: 244, y: 88, color: "#ff2a6d" },
-  { idx: 3, code: "03", label: "CLIO VTuber", date: "DEC 26", x: 382, y: 154, color: "#00f0ff" },
-  { idx: 4, code: "04", label: "CursorPilot", date: "DEC 26", x: 512, y: 82, color: "#d8ff2a" },
+  { idx: 1, code: "01", label: "Interview AI", date: "2025", x: 84, y: 158, color: "#d8ff2a" },
+  { idx: 2, code: "02", label: "IronForge Gym", date: "JUN 26", x: 192, y: 88, color: "#ff2a6d" },
+  { idx: 3, code: "03", label: "CLIO VTuber", date: "DEC 26", x: 304, y: 156, color: "#00f0ff" },
+  { idx: 4, code: "04", label: "CursorPilot", date: "DEC 26", x: 416, y: 84, color: "#d8ff2a" },
+  { idx: 5, code: "05", label: "[REDACTED]", date: "BETA", x: 522, y: 152, color: "#ff2a6d" },
 ];
 
 /**
@@ -25,7 +26,7 @@ export default function ProjectMapSvg({ onJump }: ProjectMapSvgProps) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-label="Interactive project map linking all four builds"
+        aria-label="Interactive project map linking all five builds"
       >
         <defs>
           <pattern id="pmap-grid" width="30" height="30" patternUnits="userSpaceOnUse">
@@ -33,9 +34,10 @@ export default function ProjectMapSvg({ onJump }: ProjectMapSvgProps) {
           </pattern>
           <linearGradient id="pmap-route" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#d8ff2a" />
-            <stop offset="40%" stopColor="#ff2a6d" />
-            <stop offset="72%" stopColor="#00f0ff" />
-            <stop offset="100%" stopColor="#d8ff2a" />
+            <stop offset="28%" stopColor="#ff2a6d" />
+            <stop offset="56%" stopColor="#00f0ff" />
+            <stop offset="80%" stopColor="#d8ff2a" />
+            <stop offset="100%" stopColor="#ff2a6d" />
           </linearGradient>
         </defs>
 
@@ -57,16 +59,16 @@ export default function ProjectMapSvg({ onJump }: ProjectMapSvgProps) {
           strokeWidth="1.2"
         />
 
-        {/* Animated transit route connecting all 4 project sectors */}
+        {/* Animated transit route connecting all 5 project sectors */}
         <path
-          d="M112 158 L244 88 L382 154 L512 82"
+          d="M84 158 L192 88 L304 156 L416 84 L522 152"
           stroke="url(#pmap-route)"
           strokeWidth="3"
           strokeOpacity="0.38"
         />
         <path
           className="pmap-flow"
-          d="M112 158 L244 88 L382 154 L512 82"
+          d="M84 158 L192 88 L304 156 L416 84 L522 152"
           stroke="#d8ff2a"
           strokeWidth="2.6"
           strokeDasharray="16 28"

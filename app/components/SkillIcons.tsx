@@ -270,6 +270,61 @@ export const SkillChipIcon = ({ name }: { name: string }) => {
           <circle cx="18" cy="13" r="1" fill="currentColor" stroke="none" />
         </svg>
       );
+    case "Node.js":
+    case "Express":
+    case "Socket.IO":
+      return (
+        <svg {...iconProps}>
+          <polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" />
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "MongoDB":
+    case "Redis":
+      return (
+        <svg {...iconProps}>
+          <ellipse cx="12" cy="6" rx="7.5" ry="2.8" />
+          <path d="M4.5 6v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6" />
+          <path d="M4.5 12v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6" />
+        </svg>
+      );
+    case "Docker":
+      return (
+        <svg {...iconProps}>
+          <rect x="4" y="10" width="4" height="4" />
+          <rect x="9" y="10" width="4" height="4" />
+          <rect x="9" y="5" width="4" height="4" />
+          <rect x="14" y="10" width="4" height="4" />
+          <path d="M2 15h20c-1 4-4 6-10 6s-9-2-10-6z" />
+        </svg>
+      );
+    case "Vite":
+    case "PWA":
+    case "WebRTC":
+      return (
+        <svg {...iconProps}>
+          <polygon points="13,2 4,14 11,14 10,22 20,10 13,10" />
+        </svg>
+      );
+    case "Jest":
+    case "GitHub Actions":
+      return (
+        <svg {...iconProps}>
+          <path d="M12 3l8 4v6c0 4.5-3.4 7.5-8 8-4.6-.5-8-3.5-8-8V7l8-4z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      );
+    case "OpenRouter":
+    case "RAG":
+    case "ONNX / WASM":
+      return (
+        <svg {...iconProps}>
+          <circle cx="6" cy="12" r="2.2" />
+          <circle cx="18" cy="6" r="2.2" />
+          <circle cx="18" cy="18" r="2.2" />
+          <path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8" />
+        </svg>
+      );
     default:
       return (
         <svg {...iconProps}>
