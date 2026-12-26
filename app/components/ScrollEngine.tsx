@@ -7,6 +7,8 @@ interface ScrollEngineProps {
   onActiveSection: (id: string) => void;
   onMissionStep?: (index: number) => void;
   missionCount?: number;
+  onSkillStep?: (index: number) => void;
+  skillCount?: number;
 }
 
 interface TrackInfo {
@@ -30,8 +32,24 @@ export default function ScrollEngine({
   onActiveSection,
   onMissionStep,
   missionCount = 5,
+  onSkillStep,
+  skillCount = 5,
 }: ScrollEngineProps) {
   useEffect(() => {
+    // Always land at the top on refresh (strips stale #section hash while keeping direct links)
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    const nav = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (!nav || nav.type === "reload" || !window.location.hash) {
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const root = document.documentElement;
     const stages = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-stage]"));
@@ -89,6 +107,7 @@ export default function ScrollEngine({
     let lastActive = "";
     let lastPct = -1;
     let lastMission = -1;
+    let lastSkill = -1;
     let raf = 0;
     const smoothStageP = new Map<HTMLElement, number>();
 
@@ -141,12 +160,17 @@ export default function ScrollEngine({
             : clamp01((vh - rect.top) / Math.max(vh + rect.height, 1));
 
         const prevP = smoothStageP.get(el);
+        // Only apply damped inertia to multi-stop horizontal/guided decks (#skills, #projects);
+        // #hero and regular bands track scroll 1:1 so they never jump when unpinning!
+        const stageName = el.dataset.scrollStage;
+        const useInertia =
+          !isWarp && (stageName === "arsenal" || stageName === "mission");
         let p: number;
-        if (prevP === undefined || isWarp) {
+        if (prevP === undefined || !useInertia) {
           p = targetP;
         } else {
-          const ease = 1 - Math.exp(-dt * (mode === "pin" ? 6.2 : 8.5));
-          const maxStep = mode === "pin" ? dt * 0.95 : dt * 2.2;
+          const ease = 1 - Math.exp(-dt * 6.2);
+          const maxStep = dt * 0.95;
           const rawDelta = (targetP - prevP) * ease;
           const step = Math.max(-maxStep, Math.min(maxStep, rawDelta));
           p = Math.abs(targetP - prevP) < 0.0008 ? targetP : prevP + step;
@@ -158,6 +182,13 @@ export default function ScrollEngine({
 
         if (el.dataset.scrollStage === "hero") {
           heroProgressRef.current = p;
+        }
+        if (el.dataset.scrollStage === "arsenal" && onSkillStep) {
+          const step = Math.min(skillCount - 1, Math.floor(p * skillCount));
+          if (step !== lastSkill) {
+            lastSkill = step;
+            onSkillStep(step);
+          }
         }
         if (el.dataset.scrollStage === "mission" && onMissionStep) {
           const step = Math.min(missionCount - 1, Math.floor(p * missionCount));
@@ -230,7 +261,7 @@ export default function ScrollEngine({
       window.removeEventListener("scrollend", schedule);
       window.removeEventListener("resize", onResize);
     };
-  }, [heroProgressRef, onActiveSection, onMissionStep, missionCount]);
+  }, [heroProgressRef, onActiveSection, onMissionStep, missionCount, onSkillStep, skillCount]);
 
   return null;
 }

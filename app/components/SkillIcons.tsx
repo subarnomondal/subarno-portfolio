@@ -56,6 +56,20 @@ export const ToolsEmblem = () => (
   </svg>
 );
 
+export const HobbiesEmblem = () => (
+  <svg width="88" height="64" viewBox="0 0 88 64" fill="none" aria-hidden="true">
+    {/* Headphones arc + game/anime spark */}
+    <path d="M22 36V30C22 17.85 31.85 8 44 8C56.15 8 66 17.85 66 30V36" stroke="#00f0ff" strokeWidth="2" strokeLinecap="round" />
+    <rect x="16" y="30" width="9" height="16" rx="4" stroke="currentColor" strokeWidth="1.8" />
+    <rect x="63" y="30" width="9" height="16" rx="4" stroke="currentColor" strokeWidth="1.8" />
+    {/* Open book pages */}
+    <path d="M44 40C38 37 31 37 26 39V54C31 52 38 52 44 55C50 52 57 52 62 54V39C57 37 50 37 44 40Z" stroke="#d8ff2a" strokeWidth="1.8" strokeLinejoin="round" />
+    <path d="M44 40V55" stroke="#d8ff2a" strokeWidth="1.5" />
+    {/* Center play prism */}
+    <polygon points="40,18 52,25 40,32" fill="#ff2a6d" fillOpacity="0.88" />
+  </svg>
+);
+
 /* ────────────────────────────────────────────
    COMPACT SKILL CHIP SVG ICONS (15×15)
    ──────────────────────────────────────────── */
@@ -222,6 +236,38 @@ export const SkillChipIcon = ({ name }: { name: string }) => {
           <path d="M8.5 7.5a5 5 0 1 0 0 9" />
           <path d="M15.5 7.5a5 5 0 1 1 0 9" />
           <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "Reading Books":
+      return (
+        <svg {...iconProps}>
+          <path d="M12 6c-3-2-6.5-2-9-1v13c2.5-1 6-1 9 1 3-2 6.5-2 9-1V5c-2.5-1-6-1-9 1z" />
+          <path d="M12 6v13" />
+        </svg>
+      );
+    case "Watching Anime":
+      return (
+        <svg {...iconProps}>
+          <rect x="2" y="4" width="20" height="14" rx="2" />
+          <polygon points="10,8 16,11 10,14" fill="currentColor" stroke="none" />
+          <path d="M8 21h8" />
+        </svg>
+      );
+    case "Listening to Music":
+      return (
+        <svg {...iconProps}>
+          <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+          <rect x="3" y="13" width="4" height="7" rx="1.5" />
+          <rect x="17" y="13" width="4" height="7" rx="1.5" />
+        </svg>
+      );
+    case "Gaming":
+      return (
+        <svg {...iconProps}>
+          <rect x="2" y="7" width="20" height="10" rx="4" />
+          <path d="M6 12h4M8 10v4" />
+          <circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none" />
+          <circle cx="18" cy="13" r="1" fill="currentColor" stroke="none" />
         </svg>
       );
     default:

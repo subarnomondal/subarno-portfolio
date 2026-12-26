@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import LoadingScreen from "./components/LoadingScreen";
@@ -15,6 +15,7 @@ import {
   AiMlEmblem,
   WebDbEmblem,
   ToolsEmblem,
+  HobbiesEmblem,
   SkillChipIcon,
 } from "./components/SkillIcons";
 
@@ -29,6 +30,9 @@ const VTuberScene = dynamic(() => import("./components/VTuberScene"), {
 const RivuCompanion = dynamic(() => import("./components/RivuCompanion"), {
   ssr: false,
 });
+
+// Temporarily disabled while isolating animation performance — flip to true to re-enable
+const SHOW_RIVU = false;
 
 /* ────────────────────────────────────────────
    SVG ICONS
@@ -104,6 +108,26 @@ const PROFILE = {
   resumeLink: "#",
 };
 
+const SECTOR_ORDER = [
+  "hero",
+  "about",
+  "skills",
+  "hobbies",
+  "projects",
+  "education",
+  "contact",
+] as const;
+
+const SECTOR_META: Record<string, { label: string; fx: string }> = {
+  hero: { label: "00 // INTRO", fx: "warp" },
+  about: { label: "01 // DOSSIER", fx: "slash" },
+  skills: { label: "02 // ARSENAL", fx: "shutter" },
+  hobbies: { label: "OFF-DUTY // HOBBIES", fx: "glitch" },
+  projects: { label: "03 // MISSION", fx: "zoom" },
+  education: { label: "04 // ARCHIVE", fx: "paper" },
+  contact: { label: "05 // UPLINK", fx: "signal" },
+};
+
 const CHAPTERS = [
   { id: "hero", code: "00", label: "Intro" },
   { id: "about", code: "01", label: "Dossier" },
@@ -132,6 +156,7 @@ const SKILLS = [
   {
     code: "01",
     title: "Programming Languages",
+    desc: "Core engines behind CLIO, CursorPilot & Interview AI.",
     accent: "var(--volt)",
     glow: "rgba(216, 255, 42, 0.16)",
     emblem: LanguagesEmblem,
@@ -140,6 +165,7 @@ const SKILLS = [
   {
     code: "02",
     title: "AI & Machine Learning",
+    desc: "Vision CNNs, NLP pipelines, local Ollama LLMs & MCP.",
     accent: "var(--cyan)",
     glow: "rgba(0, 240, 255, 0.18)",
     emblem: AiMlEmblem,
@@ -148,6 +174,7 @@ const SKILLS = [
   {
     code: "03",
     title: "Web & Databases",
+    desc: "Dark editorial UI, Next.js apps & structured schemas.",
     accent: "var(--coral)",
     glow: "rgba(255, 42, 109, 0.16)",
     emblem: WebDbEmblem,
@@ -156,10 +183,42 @@ const SKILLS = [
   {
     code: "04",
     title: "Tools & Software",
+    desc: "3D VRM rigs, Electron desktop browsers & shipping.",
     accent: "var(--volt)",
     glow: "rgba(216, 255, 42, 0.16)",
     emblem: ToolsEmblem,
     skills: ["Git & GitHub", "Electron", "Three.js", "Unity", "Microsoft Excel", "Google Colab"],
+  },
+];
+
+const HOBBIES = [
+  {
+    code: "01",
+    title: "Reading Books",
+    note: "Stories, big ideas & quiet deep-focus sessions.",
+    accent: "var(--volt)",
+    glow: "rgba(216, 255, 42, 0.18)",
+  },
+  {
+    code: "02",
+    title: "Watching Anime",
+    note: "Art direction, pacing & motion that inspires my UI.",
+    accent: "var(--cyan)",
+    glow: "rgba(0, 240, 255, 0.18)",
+  },
+  {
+    code: "03",
+    title: "Listening to Music",
+    note: "Soundtracks that fuel late-night building streaks.",
+    accent: "var(--coral)",
+    glow: "rgba(255, 42, 109, 0.18)",
+  },
+  {
+    code: "04",
+    title: "Gaming",
+    note: "Game worlds, mechanics & snappy interactive feel.",
+    accent: "var(--volt)",
+    glow: "rgba(216, 255, 42, 0.18)",
   },
 ];
 
@@ -388,7 +447,11 @@ export default function Home() {
   const swipeStartX = useRef<number | null>(null);
   const [activeSection, setActiveSection] = useState("hero");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [warpingTop, setWarpingTop] = useState(false);
+  const [warp, setWarp] = useState<{ label: string; fx: string } | null>(null);
+  const warpingRef = useRef(false);
+  const wheelLockUntilRef = useRef(0);
+  const stepLockRef = useRef(0);
+  const [skillIdx, setSkillIdx] = useState(0);
   const [missionIdx, setMissionIdx] = useState(0);
   const [stepIdx, setStepIdx] = useState(0);
   const [answers, setAnswers] = useState({ name: "", email: "", message: "" });
@@ -431,6 +494,17 @@ export default function Home() {
     setFormNotice(null);
   };
 
+  const jumpToSkill = (index: number) => {
+    const clamped = Math.max(0, Math.min(SKILLS.length - 1, index));
+    setSkillIdx(clamped);
+    const stage = document.getElementById("skills");
+    if (!stage) return;
+    const maxScroll = Math.max(stage.offsetHeight - window.innerHeight, 0);
+    const ratio = SKILLS.length > 1 ? clamped / (SKILLS.length - 1) : 0;
+    const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: stageTop + maxScroll * ratio, behavior: "smooth" });
+  };
+
   const jumpToMission = (index: number) => {
     const clamped = Math.max(0, Math.min(MISSIONS.length - 1, index));
     setMissionIdx(clamped);
@@ -456,43 +530,227 @@ export default function Home() {
     jumpToMission(dx < 0 ? missionIdx + 1 : missionIdx - 1);
   };
 
-  const handleBackToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    if (warpingTop) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-      return;
-    }
-    setWarpingTop(true);
-    window.setTimeout(() => {
-      document.documentElement.dataset.warpJump = "1";
-      window.scrollTo({ top: 0, behavior: "instant" });
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          delete document.documentElement.dataset.warpJump;
-        });
-      });
-    }, 150);
-    window.setTimeout(() => {
-      setWarpingTop(false);
-    }, 460);
-  };
+  // ANANTA-style sector cut transitions with a hard scroll stop on every page (desktop >= 1024px)
+  useEffect(() => {
+    const isDesktop = () =>
+      window.innerWidth >= 1024 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const triggerSectorCut = (id: string, enterFromEnd = false) => {
+      const target = document.getElementById(id);
+      if (!target || warpingRef.current) return;
+
+      const vh = window.innerHeight;
+      const stageTop = id === "hero" ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      // Entering #skills or #projects backwards via wheel/key lands on the LAST card/stop
+      let destY = stageTop;
+      if (enterFromEnd && id === "skills") {
+        const maxScroll = Math.max(target.offsetHeight - vh, 0);
+        destY = stageTop + maxScroll;
+        setSkillIdx(SKILLS.length - 1);
+      } else if (enterFromEnd && id === "projects") {
+        const maxScroll = Math.max(target.offsetHeight - vh, 0);
+        const last = MISSIONS.length - 1;
+        destY = stageTop + maxScroll * ((last + 0.5) / MISSIONS.length);
+        setMissionIdx(last);
+      } else if (id === "skills") {
+        setSkillIdx(0);
+      } else if (id === "projects") {
+        setMissionIdx(0);
+      }
+
+      const jumpNow = () => {
+        document.documentElement.dataset.warpJump = "1";
+        window.scrollTo({ top: destY, behavior: "instant" });
+      };
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        jumpNow();
+        window.requestAnimationFrame(() => delete document.documentElement.dataset.warpJump);
+        return;
+      }
+
+      const meta = SECTOR_META[id] ?? { label: id.toUpperCase(), fx: "warp" };
+      warpingRef.current = true;
+      stepLockRef.current = 0;
+      // Hard stop: 540ms cut + ~960ms arrival hold so every entrance finishes before next scroll
+      wheelLockUntilRef.current = performance.now() + 1500;
+      setMobileNavOpen(false);
+      setWarp(meta);
+      window.setTimeout(jumpNow, 190);
+      window.setTimeout(() => {
+        // Keep warpJump active through the whole cut so ScrollEngine snaps --p cleanly with zero race
+        delete document.documentElement.dataset.warpJump;
+        setWarp(null);
+        warpingRef.current = false;
+      }, 540);
+    };
+
+    const stepOrCut = (dir: 1 | -1) => {
+      const vh = window.innerHeight;
+      const y = window.scrollY;
+      const mid = y + vh * 0.45;
+
+      // Determine current sector from live DOM geometry (zero stale React state)
+      let curIdx = 0;
+      for (let i = 0; i < SECTOR_ORDER.length; i++) {
+        const el = document.getElementById(SECTOR_ORDER[i]);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + y;
+        if (mid >= top) curIdx = i;
+      }
+      const curId = SECTOR_ORDER[curIdx];
+      const curEl = document.getElementById(curId);
+      if (!curEl) return;
+
+      // Inside multi-stop pinned decks (#skills & #projects): stop cleanly on every card/slide
+      if (curId === "skills" || curId === "projects") {
+        const rect = curEl.getBoundingClientRect();
+        const count = curId === "skills" ? SKILLS.length : MISSIONS.length;
+        const maxScroll = Math.max(curEl.offsetHeight - vh, 1);
+        const rawP = Math.max(0, Math.min(1, -rect.top / maxScroll));
+        const domP = parseFloat(curEl.style.getPropertyValue("--p"));
+        const smoothP = Number.isFinite(domP) ? domP : rawP;
+        const now = performance.now();
+
+        if (now < stepLockRef.current) return;
+
+        const curStep =
+          curId === "skills"
+            ? Math.round(rawP * (count - 1))
+            : Math.min(count - 1, Math.floor(rawP * count));
+        const nextStep = curStep + dir;
+
+        if (nextStep >= 0 && nextStep < count) {
+          stepLockRef.current = now + 780;
+          const ratio =
+            curId === "skills" ? nextStep / (count - 1) : (nextStep + 0.5) / count;
+          const stageTop = rect.top + y;
+          if (curId === "skills") setSkillIdx(nextStep);
+          else setMissionIdx(nextStep);
+          window.scrollTo({ top: stageTop + maxScroll * ratio, behavior: "smooth" });
+          return;
+        }
+
+        // Wait until the final/first slide finishes settling before cutting out
+        const settled = Math.abs(smoothP - rawP) < 0.08;
+        const exitDown = curId === "skills" ? 0.92 : 0.86;
+        const exitUp = curId === "skills" ? 0.08 : 0.14;
+        if (!settled || (dir === 1 && smoothP < exitDown) || (dir === -1 && smoothP > exitUp)) {
+          return;
+        }
+      }
+
+      const nextIdx = curIdx + dir;
+      if (nextIdx >= 0 && nextIdx < SECTOR_ORDER.length) {
+        triggerSectorCut(SECTOR_ORDER[nextIdx], dir === -1);
+      }
+    };
+
+    const onDocClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const anchor = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") ?? "";
+      if (href.length < 2) return;
+      const id = href.slice(1);
+      if (!document.getElementById(id)) return;
+      e.preventDefault();
+      triggerSectorCut(id);
+    };
+
+    let lastWheelAt = 0;
+    let wheelConsumed = false;
+    let lastWheelDir = 0;
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || !isDesktop()) return;
+      const ta = (e.target as HTMLElement | null)?.closest("textarea");
+      if (ta && ta.scrollHeight > ta.clientHeight) return;
+
+      // Always cancel native scroll so gentle trackpad events never drift between sectors
+      e.preventDefault();
+
+      const now = performance.now();
+      const gap = now - lastWheelAt;
+      lastWheelAt = now;
+      if (gap >= 180) wheelConsumed = false;
+
+      if (Math.abs(e.deltaY) < 18) return;
+      const dir: 1 | -1 = e.deltaY > 0 ? 1 : -1;
+      if (warpingRef.current || now < wheelLockUntilRef.current) return;
+      // One physical flick / momentum tail = at most ONE stage or slide
+      if (wheelConsumed && gap < 180 && dir === lastWheelDir) return;
+
+      wheelConsumed = true;
+      lastWheelDir = dir;
+      stepOrCut(dir);
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || !isDesktop()) return;
+      const el = e.target as HTMLElement | null;
+      const tag = el?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el?.isContentEditable) return;
+
+      if (e.key === "Home" || e.key === "End") {
+        e.preventDefault();
+        if (e.repeat || warpingRef.current || performance.now() < wheelLockUntilRef.current) return;
+        triggerSectorCut(e.key === "Home" ? SECTOR_ORDER[0] : SECTOR_ORDER[SECTOR_ORDER.length - 1]);
+        return;
+      }
+
+      const dir: 1 | -1 | 0 =
+        e.key === "ArrowDown" || e.key === "PageDown"
+          ? 1
+          : e.key === "ArrowUp" || e.key === "PageUp"
+            ? -1
+            : e.key === " "
+              ? e.shiftKey
+                ? -1
+                : 1
+              : 0;
+      if (!dir) return;
+
+      e.preventDefault();
+      if (e.repeat || warpingRef.current || performance.now() < wheelLockUntilRef.current) return;
+      stepOrCut(dir);
+    };
+
+    document.addEventListener("click", onDocClick);
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("click", onDocClick);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
 
   return (
     <>
       <LoadingScreen />
-      <div className={`warp-top${warpingTop ? " is-active" : ""}`} aria-hidden="true" />
-      <RivuCompanion />
+      <div
+        className={`warp-top${warp ? ` is-active warp-fx--${warp.fx}` : ""}`}
+        aria-hidden="true"
+      >
+        {warp && <span className="warp-top__label">{warp.label}</span>}
+      </div>
+      {SHOW_RIVU && <RivuCompanion />}
       <ScrollEngine
         heroProgressRef={heroProgressRef}
         onActiveSection={setActiveSection}
         onMissionStep={setMissionIdx}
         missionCount={MISSIONS.length}
+        onSkillStep={setSkillIdx}
+        skillCount={SKILLS.length}
       />
 
       {/* ━━━━━━━━━━━ FIXED HUD NAVBAR ━━━━━━━━━━━ */}
       <header>
-        <nav className="hud-nav" aria-label="Primary navigation">
+        <nav
+          className={`hud-nav${activeSection !== "hero" ? " hud-nav--hidden" : ""}`}
+          aria-label="Primary navigation"
+        >
           <div className="wrap hud-nav__inner">
             <a href="#hero" className="hud-brand" aria-label="Subarno Mondal Home">
               <span className="hud-brand__dot" aria-hidden="true" />
@@ -648,37 +906,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━ SCRUBBED KINETIC MARQUEE ━━━━━━━━━━━ */}
-        <div
-          className="ticker-band"
-          data-scroll-stage="ticker"
-          aria-hidden="true"
-        >
-          <div className="ticker-strip ticker-strip--volt">
-            <div className="ticker-track ticker-track--left">
-              <span>
-                {"AI / ML // COMPUTER VISION // NLP // PYTORCH // SENTENCE TRANSFORMERS // GEMINI API // FULL-STACK // "}
-              </span>
-              <span>
-                {"AI / ML // COMPUTER VISION // NLP // PYTORCH // SENTENCE TRANSFORMERS // GEMINI API // FULL-STACK // "}
-              </span>
-            </div>
-          </div>
-          <div className="ticker-strip ticker-strip--dark">
-            <div className="ticker-track ticker-track--right">
-              <span>
-                {"LTIMINDTREE 1ST RUNNER-UP // IEM KOLKATA 2027 // 92% ALIGNMENT // OPEN TO INTERNSHIPS // "}
-              </span>
-              <span>
-                {"LTIMINDTREE 1ST RUNNER-UP // IEM KOLKATA 2027 // 92% ALIGNMENT // OPEN TO INTERNSHIPS // "}
-              </span>
-            </div>
-          </div>
-        </div>
-
         {/* ━━━━━━━━━━━ CHAPTER 01 — DOSSIER / ABOUT ━━━━━━━━━━━ */}
         <section
-          className="dossier-section"
+          className={`dossier-section${activeSection === "about" ? " is-live" : ""}`}
           id="about"
           data-scroll-stage="dossier"
           aria-labelledby="about-heading"
@@ -703,7 +933,7 @@ export default function Home() {
             </div>
 
             <div className="dossier-grid">
-              <div className="dossier-frame">
+              <TiltCard className="dossier-frame" maxTilt={8} glowColor="rgba(0, 240, 255, 0.24)">
                 <div className="dossier-portrait">
                   <Image
                     src="/pfp.jpg"
@@ -714,19 +944,43 @@ export default function Home() {
                   />
                   <div className="dossier-portrait__scrim" aria-hidden="true" />
                   <div className="dossier-portrait__scan" aria-hidden="true" />
+                  <span className="dossier-reticle dossier-reticle--tl" aria-hidden="true" />
+                  <span className="dossier-reticle dossier-reticle--tr" aria-hidden="true" />
+                  <span className="dossier-reticle dossier-reticle--bl" aria-hidden="true" />
+                  <span className="dossier-reticle dossier-reticle--br" aria-hidden="true" />
                   <div className="dossier-portrait__meta">
                     <span>CSE · AI/ML</span>
                     <span>DOB 28.12.2004</span>
                   </div>
                 </div>
-              </div>
+                <div className="dossier-idbar" aria-hidden="true">
+                  <span className="dossier-idbar__status">
+                    <span className="dossier-idbar__dot" />
+                    ACTIVE // KOLKATA
+                  </span>
+                  <span className="dossier-eq">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                </div>
+              </TiltCard>
 
               <div className="dossier-copy">
                 <h3 className="dossier-bio-head reveal">
                   <span>{ABOUT.year}</span> · {ABOUT.university}
                 </h3>
+                <ul className="dossier-tags reveal reveal-delay-1" aria-label="Quick profile facts" role="list">
+                  <li>RIVU</li>
+                  <li>KOLKATA, IN</li>
+                  <li>IEM &apos;27</li>
+                  <li>AI/ML + AGENTS</li>
+                  <li className="is-hot">OPEN TO WORK</li>
+                </ul>
                 {ABOUT.description.map((para, i) => (
-                  <p key={i} className={`reveal reveal-delay-${i + 1}`}>
+                  <p key={i} className={`dossier-para reveal reveal-delay-${i + 1}`}>
                     {para}
                   </p>
                 ))}
@@ -753,7 +1007,7 @@ export default function Home() {
 
         {/* ━━━━━━━━━━━ CHAPTER 02 — HORIZONTAL-SCROLL ARSENAL ━━━━━━━━━━━ */}
         <section
-          className="arsenal-stage"
+          className={`arsenal-stage${activeSection === "skills" ? " is-live" : ""}`}
           id="skills"
           data-scroll-stage="arsenal"
           data-scroll-mode="pin"
@@ -769,6 +1023,21 @@ export default function Home() {
               <h2 className="chapter-heading" id="skills-heading">
                 Skill <span className="chapter-heading--stroke">Loadout</span>
               </h2>
+              <nav className="mission-steps arsenal-steps" aria-label="Skill loadout units">
+                {SKILLS.map((cat, idx) => (
+                  <button
+                    key={cat.code}
+                    type="button"
+                    className={`mission-step-btn ${idx === skillIdx ? "is-active" : ""}`}
+                    style={{ ["--step-accent" as string]: cat.accent }}
+                    onClick={() => jumpToSkill(idx)}
+                    aria-current={idx === skillIdx ? "step" : undefined}
+                  >
+                    <span className="mission-step-btn__dot" aria-hidden="true" />
+                    <span>{cat.code}</span>
+                  </button>
+                ))}
+              </nav>
             </div>
 
             <div className="arsenal-viewport">
@@ -777,57 +1046,125 @@ export default function Home() {
                   const Emblem = cat.emblem;
                   return (
                     <div key={cat.code} className="arsenal-slide" data-h-card>
-                    <TiltCard
-                      className="arsenal-card"
-                      maxTilt={6}
-                      glowColor={cat.glow}
-                    >
-                      <div
-                        role="region"
-                        aria-label={cat.title}
-                        style={{ ["--card-accent" as string]: cat.accent }}
+                      <TiltCard
+                        className="arsenal-card"
+                        maxTilt={6}
+                        glowColor={cat.glow}
                       >
-                        <div className="arsenal-card__ghost" aria-hidden="true">
-                          {cat.code}
+                        <div
+                          role="region"
+                          aria-label={cat.title}
+                          style={{ ["--card-accent" as string]: cat.accent }}
+                        >
+                          <div className="arsenal-card__ghost" aria-hidden="true">
+                            {cat.code}
+                          </div>
+                          <div className="arsenal-card__top">
+                            <span className="arsenal-card__idx">UNIT // {cat.code}</span>
+                            <span className="arsenal-card__emblem" aria-hidden="true">
+                              <Emblem />
+                            </span>
+                          </div>
+                          <h3 className="arsenal-card__title">{cat.title}</h3>
+                          <p className="arsenal-card__desc">{cat.desc}</p>
+                          <ul className="arsenal-chips" role="list">
+                            {cat.skills.map((skill) => (
+                              <li key={skill} className="arsenal-chip">
+                                <span className="arsenal-chip__icon" aria-hidden="true">
+                                  <SkillChipIcon name={skill} />
+                                </span>
+                                <span>{skill}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                        <div className="arsenal-card__top">
-                          <span className="arsenal-card__idx">UNIT // {cat.code}</span>
-                          <span className="arsenal-card__emblem" aria-hidden="true">
-                            <Emblem />
-                          </span>
-                        </div>
-                        <h3 className="arsenal-card__title">{cat.title}</h3>
-                        <ul className="arsenal-chips" role="list">
-                          {cat.skills.map((skill) => (
-                            <li key={skill} className="arsenal-chip">
-                              <span className="arsenal-chip__icon" aria-hidden="true">
-                                <SkillChipIcon name={skill} />
-                              </span>
-                              <span>{skill}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </TiltCard>
+                      </TiltCard>
                     </div>
                   );
                 })}
               </div>
             </div>
 
-            <div className="wrap arsenal-rail-foot" aria-hidden="true">
-              <span className="arsenal-rail-note">Scroll to glide ▸</span>
+            <div className="wrap arsenal-rail-foot">
+              <button
+                type="button"
+                className="btn-wizard-back"
+                disabled={skillIdx === 0}
+                onClick={() => jumpToSkill(skillIdx - 1)}
+              >
+                ← Prev
+              </button>
               <div className="arsenal-meter">
                 <div className="arsenal-meter__fill" />
               </div>
-              <span className="arsenal-rail-note">01 — 04</span>
+              <button
+                type="button"
+                className="btn-wizard-back"
+                disabled={skillIdx === SKILLS.length - 1}
+                onClick={() => jumpToSkill(skillIdx + 1)}
+              >
+                Next →
+              </button>
+              <span className="arsenal-rail-note" aria-hidden="true">
+                0{skillIdx + 1} — 0{SKILLS.length}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━━━━━━━━━ INTERLUDE — DEDICATED HOBBIES BAND ━━━━━━━━━━━ */}
+        <section
+          className={`hobby-band${activeSection === "hobbies" ? " is-live" : ""}`}
+          id="hobbies"
+          data-scroll-stage="hobbies"
+          aria-labelledby="hobbies-heading"
+        >
+          <div className="wrap hobby-inner">
+            <div className="hobby-head reveal">
+              <div>
+                <p className="kicker">
+                  <span className="kicker__idx">OFF-DUTY //</span> Beyond the Terminal
+                </p>
+                <h2 className="chapter-heading" id="hobbies-heading">
+                  Hobbies &amp; <span className="chapter-heading--stroke">Fuel</span>
+                </h2>
+              </div>
+              <div className="hobby-emblem" aria-hidden="true">
+                <HobbiesEmblem />
+              </div>
+            </div>
+
+            <div className="hobby-grid">
+              {HOBBIES.map((h, i) => (
+                <TiltCard
+                  key={h.code}
+                  className={`hobby-tile reveal reveal-delay-${Math.min(i + 1, 3)}`}
+                  maxTilt={6}
+                  glowColor={h.glow}
+                >
+                  <div
+                    className="hobby-tile__inner"
+                    style={{ ["--hobby-accent" as string]: h.accent }}
+                  >
+                    <div className="hobby-tile__top">
+                      <span className="hobby-tile__code">MODE // {h.code}</span>
+                      <span className="hobby-tile__icon" aria-hidden="true">
+                        <SkillChipIcon name={h.title} />
+                      </span>
+                    </div>
+                    <h3 className="hobby-tile__title">{h.title}</h3>
+                    <p className="hobby-tile__note">{h.note}</p>
+                    <span className="hobby-tile__bar" aria-hidden="true" />
+                  </div>
+                </TiltCard>
+              ))}
             </div>
           </div>
         </section>
 
         {/* ━━━━━━━━━━━ CHAPTER 03 — ONE-AT-A-TIME GUIDED MISSION SPOTLIGHT ━━━━━━━━━━━ */}
         <section
-          className="mission-stage"
+          className={`mission-stage${activeSection === "projects" ? " is-live" : ""}`}
           id="projects"
           data-scroll-stage="mission"
           data-scroll-mode="pin"
@@ -995,7 +1332,7 @@ export default function Home() {
 
         {/* ━━━━━━━━━━━ CHAPTER 04 — PAPER-LIGHT ARCHIVE ━━━━━━━━━━━ */}
         <section
-          className="archive-section"
+          className={`archive-section${activeSection === "education" ? " is-live" : ""}`}
           id="education"
           data-scroll-stage="archive"
           aria-labelledby="education-heading"
@@ -1066,7 +1403,7 @@ export default function Home() {
 
         {/* ━━━━━━━━━━━ CHAPTER 05 — UPLINK / CONTACT ━━━━━━━━━━━ */}
         <section
-          className="uplink-section"
+          className={`uplink-section${activeSection === "contact" ? " is-live" : ""}`}
           id="contact"
           data-scroll-stage="uplink"
           aria-labelledby="contact-heading"
@@ -1289,9 +1626,7 @@ export default function Home() {
               Next.js
             </a>
           </span>
-          <a href="#hero" onClick={handleBackToTop}>
-            Back to top ↑
-          </a>
+          <a href="#hero">Back to top ↑</a>
         </div>
       </footer>
     </>
