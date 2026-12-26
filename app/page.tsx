@@ -232,7 +232,7 @@ interface MissionItem {
   desc: string;
   highlights: string[];
   tags: string[];
-  github: string;
+  github?: string;
   live?: string;
   stars?: number;
   image?: string;
@@ -274,7 +274,6 @@ const MISSIONS: MissionItem[] = [
       "Hybrid rule-based + Gemini API coaching (92% alignment)",
     ],
     tags: ["Python", "PyTorch", "CNN", "NLP", "Gemini API"],
-    github: "https://github.com/subarnomondal",
   },
   {
     code: "02",
@@ -453,6 +452,11 @@ export default function Home() {
   const stepLockRef = useRef(0);
   const [skillIdx, setSkillIdx] = useState(0);
   const [missionIdx, setMissionIdx] = useState(0);
+  const [archiveTab, setArchiveTab] = useState(0);
+  const skillIdxRef = useRef(0);
+  const missionIdxRef = useRef(0);
+  const archiveTabRef = useRef(0);
+  const swipeStartY = useRef<number | null>(null);
   const [stepIdx, setStepIdx] = useState(0);
   const [answers, setAnswers] = useState({ name: "", email: "", message: "" });
   const [formNotice, setFormNotice] = useState<{ text: string; url?: string } | null>(null);
@@ -494,9 +498,29 @@ export default function Home() {
     setFormNotice(null);
   };
 
+  useEffect(() => {
+    skillIdxRef.current = skillIdx;
+  }, [skillIdx]);
+
+  useEffect(() => {
+    missionIdxRef.current = missionIdx;
+  }, [missionIdx]);
+
+  useEffect(() => {
+    archiveTabRef.current = archiveTab;
+  }, [archiveTab]);
+
+  const selectArchiveTab = (tab: number) => {
+    const next = tab === 1 ? 1 : 0;
+    archiveTabRef.current = next;
+    setArchiveTab(next);
+  };
+
   const jumpToSkill = (index: number) => {
     const clamped = Math.max(0, Math.min(SKILLS.length - 1, index));
+    skillIdxRef.current = clamped;
     setSkillIdx(clamped);
+    if (window.innerWidth < 1024) return;
     const stage = document.getElementById("skills");
     if (!stage) return;
     const maxScroll = Math.max(stage.offsetHeight - window.innerHeight, 0);
@@ -507,7 +531,9 @@ export default function Home() {
 
   const jumpToMission = (index: number) => {
     const clamped = Math.max(0, Math.min(MISSIONS.length - 1, index));
+    missionIdxRef.current = clamped;
     setMissionIdx(clamped);
+    if (window.innerWidth < 1024) return;
     const stage = document.getElementById("projects");
     if (!stage) return;
     const maxScroll = Math.max(stage.offsetHeight - window.innerHeight, 0);
@@ -519,42 +545,81 @@ export default function Home() {
 
   const activeMission = MISSIONS[missionIdx];
 
-  const onMissionTouchStart = (e: React.TouchEvent) => {
+  const onDeckTouchStart = (e: React.TouchEvent) => {
     swipeStartX.current = e.touches[0]?.clientX ?? null;
+    swipeStartY.current = e.touches[0]?.clientY ?? null;
+  };
+  const onSkillTouchEnd = (e: React.TouchEvent) => {
+    if (swipeStartX.current === null || swipeStartY.current === null) return;
+    const t = e.changedTouches[0];
+    const dx = (t?.clientX ?? swipeStartX.current) - swipeStartX.current;
+    const dy = (t?.clientY ?? swipeStartY.current) - swipeStartY.current;
+    swipeStartX.current = null;
+    swipeStartY.current = null;
+    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+    jumpToSkill(dx < 0 ? skillIdx + 1 : skillIdx - 1);
   };
   const onMissionTouchEnd = (e: React.TouchEvent) => {
-    if (swipeStartX.current === null) return;
-    const dx = (e.changedTouches[0]?.clientX ?? swipeStartX.current) - swipeStartX.current;
+    if (swipeStartX.current === null || swipeStartY.current === null) return;
+    const t = e.changedTouches[0];
+    const dx = (t?.clientX ?? swipeStartX.current) - swipeStartX.current;
+    const dy = (t?.clientY ?? swipeStartY.current) - swipeStartY.current;
     swipeStartX.current = null;
-    if (Math.abs(dx) < 48) return;
+    swipeStartY.current = null;
+    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
     jumpToMission(dx < 0 ? missionIdx + 1 : missionIdx - 1);
   };
 
-  // ANANTA-style sector cut transitions with a hard scroll stop on every page (desktop >= 1024px)
+  // ANANTA-style sector cut transitions & hard scroll stops on desktop, tablet, and mobile
   useEffect(() => {
-    const isDesktop = () =>
-      window.innerWidth >= 1024 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMotionOk = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isDesktop = () => window.innerWidth >= 1024 && isMotionOk();
+
+    const getSectorContext = () => {
+      const vh = window.innerHeight;
+      const y = window.scrollY;
+      const mid = y + vh * 0.45;
+      let curIdx = 0;
+      for (let i = 0; i < SECTOR_ORDER.length; i++) {
+        const el = document.getElementById(SECTOR_ORDER[i]);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + y;
+        if (mid >= top) curIdx = i;
+      }
+      const curId = SECTOR_ORDER[curIdx];
+      const curEl = document.getElementById(curId);
+      return { curIdx, curId, curEl, rect: curEl?.getBoundingClientRect() ?? null, vh, y };
+    };
 
     const triggerSectorCut = (id: string, enterFromEnd = false) => {
       const target = document.getElementById(id);
       if (!target || warpingRef.current) return;
 
       const vh = window.innerHeight;
+      const compact = window.innerWidth < 1024;
       const stageTop = id === "hero" ? 0 : target.getBoundingClientRect().top + window.scrollY;
-      // Entering #skills or #projects backwards via wheel/key lands on the LAST card/stop
+      // Entering #skills or #projects backwards lands on the LAST card/stop
       let destY = stageTop;
       if (enterFromEnd && id === "skills") {
-        const maxScroll = Math.max(target.offsetHeight - vh, 0);
-        destY = stageTop + maxScroll;
+        if (!compact) destY = stageTop + Math.max(target.offsetHeight - vh, 0);
+        skillIdxRef.current = SKILLS.length - 1;
         setSkillIdx(SKILLS.length - 1);
       } else if (enterFromEnd && id === "projects") {
-        const maxScroll = Math.max(target.offsetHeight - vh, 0);
         const last = MISSIONS.length - 1;
-        destY = stageTop + maxScroll * ((last + 0.5) / MISSIONS.length);
+        if (!compact) {
+          destY = stageTop + Math.max(target.offsetHeight - vh, 0) * ((last + 0.5) / MISSIONS.length);
+        }
+        missionIdxRef.current = last;
         setMissionIdx(last);
+      } else if (id === "education") {
+        const nextTab = enterFromEnd ? 1 : 0;
+        archiveTabRef.current = nextTab;
+        setArchiveTab(nextTab);
       } else if (id === "skills") {
+        skillIdxRef.current = 0;
         setSkillIdx(0);
       } else if (id === "projects") {
+        missionIdxRef.current = 0;
         setMissionIdx(0);
       }
 
@@ -563,19 +628,19 @@ export default function Home() {
         window.scrollTo({ top: destY, behavior: "instant" });
       };
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!isMotionOk()) {
         jumpNow();
         window.requestAnimationFrame(() => delete document.documentElement.dataset.warpJump);
         return;
       }
 
       const meta = SECTOR_META[id] ?? { label: id.toUpperCase(), fx: "warp" };
-      const leavingHero = window.scrollY < 10 && id !== "hero";
+      const leavingHero = window.scrollY < 48 && id !== "hero";
       const leadMs = leavingHero ? 280 : 0;
       warpingRef.current = true;
       stepLockRef.current = 0;
-      // Hard stop: optional hero globe zoom-in + 540ms cut + ~960ms arrival hold
-      wheelLockUntilRef.current = performance.now() + leadMs + 1500;
+      // Hard stop: optional hero globe zoom-in + 540ms cut + arrival hold so every entrance plays out
+      wheelLockUntilRef.current = performance.now() + leadMs + (compact ? 1150 : 1500);
       setMobileNavOpen(false);
 
       const startCut = () => {
@@ -601,57 +666,83 @@ export default function Home() {
     };
 
     const stepOrCut = (dir: 1 | -1) => {
-      const vh = window.innerHeight;
-      const y = window.scrollY;
-      const mid = y + vh * 0.45;
+      const { curIdx, curId, curEl, rect, vh, y } = getSectorContext();
+      if (!curEl || !rect) return;
+      const compact = window.innerWidth < 1024;
 
-      // Determine current sector from live DOM geometry (zero stale React state)
-      let curIdx = 0;
-      for (let i = 0; i < SECTOR_ORDER.length; i++) {
-        const el = document.getElementById(SECTOR_ORDER[i]);
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top + y;
-        if (mid >= top) curIdx = i;
-      }
-      const curId = SECTOR_ORDER[curIdx];
-      const curEl = document.getElementById(curId);
-      if (!curEl) return;
-
-      // Inside multi-stop pinned decks (#skills & #projects): stop cleanly on every card/slide
-      if (curId === "skills" || curId === "projects") {
-        const rect = curEl.getBoundingClientRect();
-        const count = curId === "skills" ? SKILLS.length : MISSIONS.length;
-        const maxScroll = Math.max(curEl.offsetHeight - vh, 1);
-        const rawP = Math.max(0, Math.min(1, -rect.top / maxScroll));
-        const domP = parseFloat(curEl.style.getPropertyValue("--p"));
-        const smoothP = Number.isFinite(domP) ? domP : rawP;
+      // Inside #education (04 // Field Archive): flip smoothly between Logs (0) & Certifications (1)
+      if (curId === "education") {
         const now = performance.now();
-
         if (now < stepLockRef.current) return;
-
-        const curStep =
-          curId === "skills"
-            ? Math.round(rawP * (count - 1))
-            : Math.min(count - 1, Math.floor(rawP * count));
-        const nextStep = curStep + dir;
-
-        if (nextStep >= 0 && nextStep < count) {
-          stepLockRef.current = now + 780;
-          const ratio =
-            curId === "skills" ? nextStep / (count - 1) : (nextStep + 0.5) / count;
-          const stageTop = rect.top + y;
-          if (curId === "skills") setSkillIdx(nextStep);
-          else setMissionIdx(nextStep);
-          window.scrollTo({ top: stageTop + maxScroll * ratio, behavior: "smooth" });
+        const nextTab = archiveTabRef.current + dir;
+        if (nextTab >= 0 && nextTab <= 1) {
+          stepLockRef.current = now + 520;
+          archiveTabRef.current = nextTab;
+          setArchiveTab(nextTab);
+          if (Math.abs(rect.top) > 16) {
+            window.scrollTo({ top: rect.top + y, behavior: "smooth" });
+          }
           return;
         }
+      }
 
-        // Wait until the final/first slide finishes settling before cutting out
-        const settled = Math.abs(smoothP - rawP) < 0.08;
-        const exitDown = curId === "skills" ? 0.92 : 0.86;
-        const exitUp = curId === "skills" ? 0.08 : 0.14;
-        if (!settled || (dir === 1 && smoothP < exitDown) || (dir === -1 && smoothP > exitUp)) {
-          return;
+      // Inside multi-stop decks (#skills & #projects): stop cleanly on every card/slide
+      if (curId === "skills" || curId === "projects") {
+        const count = curId === "skills" ? SKILLS.length : MISSIONS.length;
+        const now = performance.now();
+        if (now < stepLockRef.current) return;
+
+        if (compact) {
+          const curStep = curId === "skills" ? skillIdxRef.current : missionIdxRef.current;
+          const nextStep = curStep + dir;
+          if (nextStep >= 0 && nextStep < count) {
+            stepLockRef.current = now + 420;
+            if (curId === "skills") {
+              skillIdxRef.current = nextStep;
+              setSkillIdx(nextStep);
+            } else {
+              missionIdxRef.current = nextStep;
+              setMissionIdx(nextStep);
+            }
+            if (Math.abs(rect.top) > 16) {
+              window.scrollTo({ top: rect.top + y, behavior: "smooth" });
+            }
+            return;
+          }
+        } else {
+          const maxScroll = Math.max(curEl.offsetHeight - vh, 1);
+          const rawP = Math.max(0, Math.min(1, -rect.top / maxScroll));
+          const domP = parseFloat(curEl.style.getPropertyValue("--p"));
+          const smoothP = Number.isFinite(domP) ? domP : rawP;
+          const curStep =
+            curId === "skills"
+              ? Math.round(rawP * (count - 1))
+              : Math.min(count - 1, Math.floor(rawP * count));
+          const nextStep = curStep + dir;
+
+          if (nextStep >= 0 && nextStep < count) {
+            stepLockRef.current = now + 780;
+            const ratio =
+              curId === "skills" ? nextStep / (count - 1) : (nextStep + 0.5) / count;
+            const stageTop = rect.top + y;
+            if (curId === "skills") {
+              skillIdxRef.current = nextStep;
+              setSkillIdx(nextStep);
+            } else {
+              missionIdxRef.current = nextStep;
+              setMissionIdx(nextStep);
+            }
+            window.scrollTo({ top: stageTop + maxScroll * ratio, behavior: "smooth" });
+            return;
+          }
+
+          // Wait until the final/first slide finishes settling before cutting out
+          const settled = Math.abs(smoothP - rawP) < 0.08;
+          const exitDown = curId === "skills" ? 0.92 : 0.86;
+          const exitUp = curId === "skills" ? 0.08 : 0.14;
+          if (!settled || (dir === 1 && smoothP < exitDown) || (dir === -1 && smoothP > exitUp)) {
+            return;
+          }
         }
       }
 
@@ -659,6 +750,20 @@ export default function Home() {
       if (nextIdx >= 0 && nextIdx < SECTOR_ORDER.length) {
         triggerSectorCut(SECTOR_ORDER[nextIdx], dir === -1);
       }
+    };
+
+    // Edge-aware touch guard: lets tall sections scroll internally on small phones,
+    // while every viewport-fitting sector & deck edge fires the full cut animation + stop
+    const canTouchStepOrCut = (dir: 1 | -1) => {
+      const { curIdx, curEl, rect, vh } = getSectorContext();
+      if (!curEl || !rect) return false;
+      if (dir === 1 && curIdx === SECTOR_ORDER.length - 1) return false;
+      if (dir === -1 && curIdx === 0) return false;
+      if (window.innerWidth >= 1024) return true;
+      return (
+        curEl.offsetHeight <= vh + 28 ||
+        (dir === 1 ? rect.bottom <= vh + 28 : rect.top >= -28)
+      );
     };
 
     const onDocClick = (e: MouseEvent) => {
@@ -701,6 +806,55 @@ export default function Home() {
       stepOrCut(dir);
     };
 
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchActive = false;
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (!isMotionOk() || e.touches.length !== 1) {
+        touchActive = false;
+        return;
+      }
+      const el = e.target as HTMLElement | null;
+      if (el?.closest("input, textarea, select, [contenteditable]")) {
+        touchActive = false;
+        return;
+      }
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchActive = true;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!isMotionOk()) return;
+      if (warpingRef.current || performance.now() < wheelLockUntilRef.current) {
+        e.preventDefault();
+        return;
+      }
+      if (!touchActive || e.touches.length !== 1) return;
+      const dx = touchStartX - e.touches[0].clientX;
+      const dy = touchStartY - e.touches[0].clientY;
+      if (Math.abs(dx) > Math.abs(dy) * 1.1) return;
+      if (Math.abs(dy) < 10) return;
+      if (canTouchStepOrCut(dy > 0 ? 1 : -1)) {
+        e.preventDefault();
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (!touchActive) return;
+      touchActive = false;
+      if (!isMotionOk() || e.changedTouches.length === 0) return;
+      const t = e.changedTouches[0];
+      const dx = touchStartX - t.clientX;
+      const dy = touchStartY - t.clientY;
+      if (Math.abs(dy) < 42 || Math.abs(dx) > Math.abs(dy) * 1.15) return;
+      if (warpingRef.current || performance.now() < wheelLockUntilRef.current) return;
+      const dir: 1 | -1 = dy > 0 ? 1 : -1;
+      if (!canTouchStepOrCut(dir)) return;
+      stepOrCut(dir);
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || !isDesktop()) return;
       const el = e.target as HTMLElement | null;
@@ -733,10 +887,16 @@ export default function Home() {
 
     document.addEventListener("click", onDocClick);
     window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("click", onDocClick);
       window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
@@ -954,6 +1114,8 @@ export default function Home() {
                     src="/pfp.jpg"
                     alt="Subarno Mondal profile picture"
                     fill
+                    unoptimized
+                    loading="eager"
                     sizes="(max-width: 860px) 320px, 340px"
                     className="dossier-portrait__img"
                   />
@@ -1026,6 +1188,7 @@ export default function Home() {
           id="skills"
           data-scroll-stage="arsenal"
           data-scroll-mode="pin"
+          style={{ ["--skill-p" as string]: SKILLS.length > 1 ? skillIdx / (SKILLS.length - 1) : 1 }}
           aria-labelledby="skills-heading"
         >
           <div className="arsenal-pin">
@@ -1055,12 +1218,20 @@ export default function Home() {
               </nav>
             </div>
 
-            <div className="arsenal-viewport">
+            <div
+              className="arsenal-viewport"
+              onTouchStart={onDeckTouchStart}
+              onTouchEnd={onSkillTouchEnd}
+            >
               <div className="arsenal-track" data-h-track>
-                {SKILLS.map((cat) => {
+                {SKILLS.map((cat, idx) => {
                   const Emblem = cat.emblem;
                   return (
-                    <div key={cat.code} className="arsenal-slide" data-h-card>
+                    <div
+                      key={cat.code}
+                      className={`arsenal-slide${idx === skillIdx ? " is-active" : ""}`}
+                      data-h-card
+                    >
                       <TiltCard
                         className="arsenal-card"
                         maxTilt={6}
@@ -1183,6 +1354,10 @@ export default function Home() {
           id="projects"
           data-scroll-stage="mission"
           data-scroll-mode="pin"
+          style={{
+            ["--mission-p" as string]:
+              MISSIONS.length > 1 ? missionIdx / (MISSIONS.length - 1) : 1,
+          }}
           aria-labelledby="projects-heading"
         >
           <div className="mission-pin">
@@ -1191,7 +1366,7 @@ export default function Home() {
             <div className="wrap mission-spotlight-layout">
               <div
                 className="mission-spotlight-col"
-                onTouchStart={onMissionTouchStart}
+                onTouchStart={onDeckTouchStart}
                 onTouchEnd={onMissionTouchEnd}
               >
                 <div className="mission-head-compact">
@@ -1291,14 +1466,20 @@ export default function Home() {
                           ))}
                         </ul>
                         <div className="gh-card__links">
-                          <a
-                            href={activeMission.github}
-                            className="gh-card__link"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            GitHub →
-                          </a>
+                          {activeMission.github ? (
+                            <a
+                              href={activeMission.github}
+                              className="gh-card__link"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              GitHub →
+                            </a>
+                          ) : (
+                            <span className="gh-card__link gh-card__link--muted">
+                              Private · Academic
+                            </span>
+                          )}
                           {activeMission.live && (
                             <a
                               href={activeMission.live}
@@ -1350,65 +1531,113 @@ export default function Home() {
           className={`archive-section${activeSection === "education" ? " is-live" : ""}`}
           id="education"
           data-scroll-stage="archive"
+          style={{ ["--archive-p" as string]: archiveTab }}
           aria-labelledby="education-heading"
         >
           <div className="archive-halftone halftone-paper" aria-hidden="true" />
           <div className="wrap">
-            <div className="reveal">
-              <p className="kicker kicker--dark">04 // Field Archive</p>
-              <h2 className="chapter-heading chapter-heading--dark" id="education-heading">
-                Education & Experience
-              </h2>
-            </div>
-
-            <div className="archive-cols">
+            <div className="archive-head-row reveal">
               <div>
-                <h3 className="archive-col-head">
-                  Education <span>LOG.EDU</span>
-                </h3>
-                <ol className="spine-list" aria-label="Education history">
-                  {EDUCATION.map((item) => (
-                    <li key={item.title} className="spine-item reveal">
-                      <time className="spine-item__date">{item.date}</time>
-                      <strong className="spine-item__title">{item.title}</strong>
-                      <div className="spine-item__org">{item.org}</div>
-                      <p className="spine-item__desc">{item.desc}</p>
-                    </li>
-                  ))}
-                </ol>
+                <p className="kicker kicker--dark">04 // Field Archive</p>
+                <h2 className="chapter-heading chapter-heading--dark" id="education-heading">
+                  {archiveTab === 0 ? "Education & Experience" : "Verified Certifications"}
+                </h2>
               </div>
 
-              <div>
-                <h3 className="archive-col-head">
-                  Experience & Honors <span>LOG.OPS</span>
-                </h3>
-                <ol className="spine-list" aria-label="Work experience and achievements">
-                  {EXPERIENCE.map((item) => (
-                    <li key={item.title} className="spine-item reveal">
-                      <time className="spine-item__date">{item.date}</time>
-                      <strong className="spine-item__title">{item.title}</strong>
-                      <div className="spine-item__org">{item.org}</div>
-                      <p className="spine-item__desc">{item.desc}</p>
-                    </li>
-                  ))}
-                </ol>
+              <div className="archive-tabs" role="tablist" aria-label="Archive views">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={archiveTab === 0}
+                  className={`archive-tab${archiveTab === 0 ? " is-active" : ""}`}
+                  onClick={() => selectArchiveTab(0)}
+                >
+                  01 // Logs
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={archiveTab === 1}
+                  className={`archive-tab${archiveTab === 1 ? " is-active" : ""}`}
+                  onClick={() => selectArchiveTab(1)}
+                >
+                  02 // Certs ({String(CERTIFICATIONS.length).padStart(2, "0")})
+                </button>
               </div>
             </div>
 
-            <div className="certs-block">
-              <h3 className="archive-col-head" id="certifications-heading">
-                Certifications <span>{String(CERTIFICATIONS.length).padStart(2, "0")} VERIFIED</span>
-              </h3>
-              <ul className="certs-grid" aria-labelledby="certifications-heading" role="list">
-                {CERTIFICATIONS.map((cert, idx) => (
-                  <li key={cert} className="cert-card reveal">
-                    <span className="cert-card__code">
-                      CERT // {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <p>{cert}</p>
-                  </li>
-                ))}
-              </ul>
+            {archiveTab === 0 ? (
+              <div key="logs" className="archive-panel archive-cols" role="tabpanel">
+                <div>
+                  <h3 className="archive-col-head">
+                    Education <span>LOG.EDU</span>
+                  </h3>
+                  <ol className="spine-list" aria-label="Education history">
+                    {EDUCATION.map((item) => (
+                      <li key={item.title} className="spine-item">
+                        <time className="spine-item__date">{item.date}</time>
+                        <strong className="spine-item__title">{item.title}</strong>
+                        <div className="spine-item__org">{item.org}</div>
+                        <p className="spine-item__desc">{item.desc}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div>
+                  <h3 className="archive-col-head">
+                    Experience &amp; Honors <span>LOG.OPS</span>
+                  </h3>
+                  <ol className="spine-list" aria-label="Work experience and achievements">
+                    {EXPERIENCE.map((item) => (
+                      <li key={item.title} className="spine-item">
+                        <time className="spine-item__date">{item.date}</time>
+                        <strong className="spine-item__title">{item.title}</strong>
+                        <div className="spine-item__org">{item.org}</div>
+                        <p className="spine-item__desc">{item.desc}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            ) : (
+              <div key="certs" className="archive-panel certs-block" role="tabpanel">
+                <h3 className="archive-col-head" id="certifications-heading">
+                  Certifications <span>{String(CERTIFICATIONS.length).padStart(2, "0")} VERIFIED</span>
+                </h3>
+                <ul className="certs-grid" aria-labelledby="certifications-heading" role="list">
+                  {CERTIFICATIONS.map((cert, idx) => (
+                    <li key={cert} className="cert-card">
+                      <span className="cert-card__code">
+                        CERT // {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <p>{cert}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="archive-foot">
+              <button
+                type="button"
+                className="archive-nav-btn"
+                disabled={archiveTab === 0}
+                onClick={() => selectArchiveTab(0)}
+              >
+                ← Education &amp; Exp
+              </button>
+              <div className="archive-meter" aria-hidden="true">
+                <div className="archive-meter__fill" />
+              </div>
+              <button
+                type="button"
+                className="archive-nav-btn"
+                disabled={archiveTab === 1}
+                onClick={() => selectArchiveTab(1)}
+              >
+                Certifications →
+              </button>
             </div>
           </div>
         </section>

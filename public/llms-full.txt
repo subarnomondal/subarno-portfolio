@@ -33,7 +33,7 @@ Subarno Mondal (nickname: Rivu; born 28 December 2004) is a 4th-year B.Tech Comp
   - Built-in stdio MCP server and JSONL error logger.
 
 ### 3. AI-Driven Virtual Interview Simulator
-- **Repository:** https://github.com/subarnomondal
+- **Availability:** Academic project (repository not public)
 - **Language / Stack:** Python, PyTorch, CNN (FER-2013), NLP (Sentence Transformers), Speech-to-Text, Gemini API
 - **Window:** August — December 2025
 - **Recognition:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain)

@@ -156,6 +156,7 @@ export default function VTuberScene({ activeIdx }: VTuberSceneProps) {
   }, [activeIdx]);
 
   useEffect(() => {
+    if (isMobile) return;
     const host = hostRef.current;
     if (!host) return;
     if (window.matchMedia("(max-width: 1023px)").matches) return;
@@ -589,6 +590,8 @@ export default function VTuberScene({ activeIdx }: VTuberSceneProps) {
       };
     };
 
+    const rect = host.getBoundingClientRect();
+    const alreadyNear = rect.top < window.innerHeight + 450 && rect.bottom > -450;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -598,17 +601,21 @@ export default function VTuberScene({ activeIdx }: VTuberSceneProps) {
       },
       { rootMargin: "450px 0px" }
     );
-    io.observe(host);
+    if (alreadyNear) {
+      boot();
+    } else {
+      io.observe(host);
+    }
 
     return () => {
       disposed = true;
       io.disconnect();
       cleanupScene?.();
     };
-  }, []);
+  }, [isMobile]);
 
   const current = INTROS[activeIdx];
-  const showSpeech = isMobile || status === "ready";
+  const showSpeech = isMobile || status === "ready" || status === "error";
 
   return (
     <div className={`vtuber-stage ${isMobile ? "vtuber-stage--mobile" : ""}`} aria-hidden="true">

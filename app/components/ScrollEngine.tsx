@@ -183,14 +183,15 @@ export default function ScrollEngine({
         if (el.dataset.scrollStage === "hero" && root.dataset.heroPortal !== "1") {
           heroProgressRef.current = p;
         }
-        if (el.dataset.scrollStage === "arsenal" && onSkillStep) {
-          const step = Math.min(skillCount - 1, Math.floor(p * skillCount));
+        // Below 1024px, #skills & #projects run as compact swipeable decks controlled by React state
+        if (vw >= 1024 && el.dataset.scrollStage === "arsenal" && onSkillStep) {
+          const step = Math.min(skillCount - 1, Math.round(p * (skillCount - 1)));
           if (step !== lastSkill) {
             lastSkill = step;
             onSkillStep(step);
           }
         }
-        if (el.dataset.scrollStage === "mission" && onMissionStep) {
+        if (vw >= 1024 && el.dataset.scrollStage === "mission" && onMissionStep) {
           const step = Math.min(missionCount - 1, Math.floor(p * missionCount));
           if (step !== lastMission) {
             lastMission = step;

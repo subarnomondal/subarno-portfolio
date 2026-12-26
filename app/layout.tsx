@@ -321,7 +321,6 @@ const jsonLdGraph = {
             applicationCategory: "EducationalApplication",
             description:
               "Multimodal interview coach pairing FER-2013 CNN facial emotion detection with Sentence Transformers semantic answer scoring and hybrid rule-based + Gemini API coaching (92% evaluation alignment). First Runner-Up at LTIMindtree Ideathon 2025.",
-            url: "https://github.com/subarnomondal",
             author: { "@id": `${SITE_URL}/#person` },
           },
         },
