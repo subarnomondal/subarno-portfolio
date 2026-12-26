@@ -1,0 +1,74 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="cp-bg" cx="62%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#141e32"/>
+      <stop offset="55%" stop-color="#090b12"/>
+      <stop offset="100%" stop-color="#06070a"/>
+    </radialGradient>
+    <pattern id="cp-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#00f0ff" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#cp-bg)"/>
+  <rect width="800" height="450" fill="url(#cp-dots)"/>
+
+  <!-- Background Chromium browser frame -->
+  <g transform="translate(88 58)">
+    <rect width="624" height="334" fill="#0c111d" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="2"/>
+    <rect width="624" height="38" fill="#131b2d"/>
+    <line x1="0" y1="38" x2="624" y2="38" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="22" cy="19" r="5" fill="#ff2a6d"/>
+    <circle cx="40" cy="19" r="5" fill="#d8ff2a"/>
+    <circle cx="58" cy="19" r="5" fill="#00f0ff"/>
+    <rect x="84" y="10" width="320" height="18" fill="#080b12" stroke="#00f0ff" stroke-opacity="0.28"/>
+
+    <!-- Resizable Copilot sidebar -->
+    <rect x="444" y="38" width="180" height="296" fill="#080c14"/>
+    <line x1="444" y1="38" x2="444" y2="334" stroke="#d8ff2a" stroke-width="2.5"/>
+    <rect x="464" y="64" width="110" height="10" fill="#d8ff2a" fill-opacity="0.85"/>
+    <rect x="464" y="88" width="138" height="28" fill="#121a2b" stroke="#00f0ff" stroke-opacity="0.4"/>
+    <rect x="464" y="128" width="122" height="22" fill="#121a2b" stroke="#ff2a6d" stroke-opacity="0.55"/>
+    <rect x="464" y="162" width="140" height="62" fill="#0f1726" stroke="#00f0ff" stroke-opacity="0.35"/>
+    <rect x="476" y="176" width="90" height="6" fill="#00f0ff" fill-opacity="0.65"/>
+    <rect x="476" y="190" width="112" height="5" fill="#00f0ff" fill-opacity="0.3"/>
+    <rect x="476" y="202" width="76" height="5" fill="#d8ff2a" fill-opacity="0.65"/>
+    <rect x="464" y="274" width="140" height="36" fill="#06080f" stroke="#d8ff2a" stroke-opacity="0.7"/>
+
+    <!-- Live DOM tree node graph -->
+    <g stroke="#00f0ff" stroke-width="1.6" stroke-opacity="0.65">
+      <line x1="110" y1="116" x2="210" y2="96"/>
+      <line x1="110" y1="116" x2="210" y2="162"/>
+      <line x1="210" y1="96" x2="332" y2="128"/>
+      <line x1="210" y1="162" x2="332" y2="128"/>
+      <line x1="210" y1="162" x2="310" y2="238"/>
+      <line x1="110" y1="116" x2="144" y2="246"/>
+      <line x1="144" y1="246" x2="310" y2="238"/>
+    </g>
+    <rect x="74" y="100" width="72" height="32" fill="#121a2b" stroke="#00f0ff" stroke-width="1.8"/>
+    <rect x="176" y="80" width="68" height="32" fill="#121a2b" stroke="#00f0ff" stroke-width="1.8"/>
+    <rect x="176" y="146" width="68" height="32" fill="#121a2b" stroke="#d8ff2a" stroke-width="2"/>
+    <rect x="296" y="112" width="72" height="32" fill="#121a2b" stroke="#00f0ff" stroke-width="1.8"/>
+    <rect x="108" y="230" width="72" height="32" fill="#121a2b" stroke="#ff2a6d" stroke-width="1.8"/>
+    <rect x="274" y="222" width="72" height="32" fill="#121a2b" stroke="#d8ff2a" stroke-width="2"/>
+  </g>
+
+  <!-- Defensive security scan reticle -->
+  <g transform="translate(232 290)" stroke="#ff2a6d" stroke-width="2">
+    <circle r="44" stroke-dasharray="10 6" stroke-opacity="0.75"/>
+    <circle r="18" stroke-opacity="0.9"/>
+    <line x1="-58" y1="0" x2="-28" y2="0"/>
+    <line x1="28" y1="0" x2="58" y2="0"/>
+    <line x1="0" y1="-58" x2="0" y2="-28"/>
+    <line x1="0" y1="28" x2="0" y2="58"/>
+  </g>
+
+  <!-- Animated AI cursor slashing diagonally -->
+  <line x1="120" y1="420" x2="386" y2="216" stroke="#d8ff2a" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="394" cy="212" r="24" stroke="#d8ff2a" stroke-width="2" stroke-opacity="0.65"/>
+  <circle cx="394" cy="212" r="42" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.35"/>
+  <path d="M394 212L468 242L432 260L422 296L394 212Z" fill="#d8ff2a" stroke="#08090d" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Outer corner brackets -->
+  <path d="M24 54V24H54M746 24H776V54M776 396V426H746M54 426H24V396" stroke="#00f0ff" stroke-width="2.5"/>
+</svg>

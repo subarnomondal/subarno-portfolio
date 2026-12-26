@@ -1,0 +1,55 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="if-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11131b"/>
+      <stop offset="55%" stop-color="#090a0f"/>
+      <stop offset="100%" stop-color="#1a0d16"/>
+    </linearGradient>
+    <linearGradient id="if-slash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d8ff2a"/>
+      <stop offset="100%" stop-color="#00f0ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#if-bg)"/>
+
+  <!-- Dynamic kinetic diagonal bars -->
+  <polygon points="0,450 220,0 264,0 44,450" fill="#d8ff2a" fill-opacity="0.1"/>
+  <polygon points="560,450 780,0 800,0 800,60 610,450" fill="#ff2a6d" fill-opacity="0.18"/>
+  <polygon points="0,338 800,266 800,274 0,346" fill="url(#if-slash)" fill-opacity="0.72"/>
+
+  <!-- Brutalist floor perspective grid -->
+  <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.2">
+    <line x1="0" y1="350" x2="800" y2="350"/>
+    <line x1="0" y1="382" x2="800" y2="382"/>
+    <line x1="0" y1="422" x2="800" y2="422"/>
+    <line x1="400" y1="290" x2="60" y2="450"/>
+    <line x1="400" y1="290" x2="220" y2="450"/>
+    <line x1="400" y1="290" x2="400" y2="450"/>
+    <line x1="400" y1="290" x2="580" y2="450"/>
+    <line x1="400" y1="290" x2="740" y2="450"/>
+  </g>
+
+  <!-- Stylized heavy barbell & hex plates -->
+  <g>
+    <!-- Shaft -->
+    <rect x="120" y="206" width="560" height="16" fill="#1e2433" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="290" y="206" width="220" height="16" fill="#0d111a" stroke="#d8ff2a" stroke-opacity="0.7" stroke-width="1.5"/>
+
+    <!-- Left weight plates -->
+    <polygon points="184,126 226,126 226,302 184,302" fill="#0d1017" stroke="#d8ff2a" stroke-width="3"/>
+    <polygon points="234,146 266,146 266,282 234,282" fill="#0d1017" stroke="#00f0ff" stroke-width="2.5"/>
+    <polygon points="154,166 176,166 176,262 154,262" fill="#ff2a6d"/>
+
+    <!-- Right weight plates -->
+    <polygon points="574,126 616,126 616,302 574,302" fill="#0d1017" stroke="#d8ff2a" stroke-width="3"/>
+    <polygon points="534,146 566,146 566,282 534,282" fill="#0d1017" stroke="#00f0ff" stroke-width="2.5"/>
+    <polygon points="624,166 646,166 646,262 624,262" fill="#ff2a6d"/>
+  </g>
+
+  <!-- Energy heartbeat / rep-pulse arc above -->
+  <polyline points="220,96 310,96 336,52 368,142 396,68 424,126 446,96 580,96" stroke="#d8ff2a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Geometric outer frame brackets -->
+  <path d="M24 54V24H54M746 24H776V54M776 396V426H746M54 426H24V396" stroke="#ff2a6d" stroke-width="2.5"/>
+</svg>

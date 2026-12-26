@@ -1,65 +1,1138 @@
+"use client";
+
+import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
+import LoadingScreen from "./components/LoadingScreen";
+import ScrollEngine from "./components/ScrollEngine";
+import TiltCard from "./components/TiltCard";
+import TypeWriter from "./components/TypeWriter";
+import HeroCitySvg from "./components/HeroCitySvg";
+import InterviewSimSvg from "./components/InterviewSimSvg";
+import {
+  LanguagesEmblem,
+  AiMlEmblem,
+  WebDbEmblem,
+  ToolsEmblem,
+  SkillChipIcon,
+} from "./components/SkillIcons";
+
+const HeroScene = dynamic(() => import("./components/HeroScene"), {
+  ssr: false,
+});
+
+const VTuberScene = dynamic(() => import("./components/VTuberScene"), {
+  ssr: false,
+});
+
+/* ────────────────────────────────────────────
+   SVG ICONS
+   ──────────────────────────────────────────── */
+
+const GitHubIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+  </svg>
+);
+
+const LinkedInIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+  </svg>
+);
+
+const EmailIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+  </svg>
+);
+
+const PhoneIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const InstagramIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+
+const XIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+const WhatsAppIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 0 0 5.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.42zM12.07 21.84h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.69.97.99-3.6-.23-.37a9.87 9.87 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.86-9.95 9.86zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+  </svg>
+);
+
+const SOCIAL_ICONS: Record<string, React.FC> = {
+  GitHub: GitHubIcon,
+  LinkedIn: LinkedInIcon,
+  X: XIcon,
+  Instagram: InstagramIcon,
+  WhatsApp: WhatsAppIcon,
+  Email: EmailIcon,
+  Phone: PhoneIcon,
+};
+
+/* ────────────────────────────────────────────
+   DATA — Subarno Mondal
+   ──────────────────────────────────────────── */
+
+const PROFILE = {
+  firstName: "Subarno",
+  lastName: "Mondal",
+  nickname: "Rivu",
+  fullName: "Subarno Mondal",
+  role: "B.Tech CSE · AI/ML · IEM Kolkata",
+  tagline:
+    "Currently pursuing my B.Tech in Computer Science with a focus on AI and Machine Learning. I have a strong interest in database design, graph theory, cryptography, and systems analysis — blending precision with creativity to design solutions that are efficient and user-friendly.",
+  resumeLink: "#",
+};
+
+const CHAPTERS = [
+  { id: "hero", code: "00", label: "Intro" },
+  { id: "about", code: "01", label: "Dossier" },
+  { id: "skills", code: "02", label: "Arsenal" },
+  { id: "projects", code: "03", label: "Mission" },
+  { id: "education", code: "04", label: "Archive" },
+  { id: "contact", code: "05", label: "Uplink" },
+];
+
+const ABOUT = {
+  description: [
+    "I'm Subarno Mondal (also known as Rivu), a Computer Science & Engineering student at the Institute of Engineering and Management, Kolkata with a focus on Artificial Intelligence and Machine Learning.",
+    "Alongside academics, I enjoy solving technical problems and improving workflows — whether it's in backend systems, web development, or database optimization. I approach my studies with discipline and curiosity.",
+    "I have built projects integrating CNN-based facial emotion detection, NLP pipelines, local-first AI agents, and autonomous browser automation. I was also the First Runner-Up at the LTIMindtree Ideathon Contest in the AI Domain.",
+  ],
+  university: "Institute of Engineering and Management, Kolkata",
+  year: "4th Year (2023–2027)",
+  stats: [
+    { number: "7.5", label: "CGPA / 10", accent: "var(--volt)" },
+    { number: "10+", label: "Certifications", accent: "var(--cyan)" },
+    { number: "1ST", label: "Runner-Up · LTIMindtree", accent: "var(--coral)" },
+  ],
+};
+
+const SKILLS = [
+  {
+    code: "01",
+    title: "Programming Languages",
+    accent: "var(--volt)",
+    glow: "rgba(216, 255, 42, 0.16)",
+    emblem: LanguagesEmblem,
+    skills: ["Python", "Java", "TypeScript", "SQL"],
+  },
+  {
+    code: "02",
+    title: "AI & Machine Learning",
+    accent: "var(--cyan)",
+    glow: "rgba(0, 240, 255, 0.18)",
+    emblem: AiMlEmblem,
+    skills: ["PyTorch", "CNN", "NLP", "Sentence Transformers", "Gemini API", "Ollama", "MCP"],
+  },
+  {
+    code: "03",
+    title: "Web & Databases",
+    accent: "var(--coral)",
+    glow: "rgba(255, 42, 109, 0.16)",
+    emblem: WebDbEmblem,
+    skills: ["HTML/CSS", "React", "Next.js", "Tailwind CSS", "MySQL"],
+  },
+  {
+    code: "04",
+    title: "Tools & Software",
+    accent: "var(--volt)",
+    glow: "rgba(216, 255, 42, 0.16)",
+    emblem: ToolsEmblem,
+    skills: ["Git & GitHub", "Electron", "Three.js", "Unity", "Microsoft Excel", "Google Colab"],
+  },
+];
+
+interface MissionItem {
+  code: string;
+  date: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  accent: string;
+  desc: string;
+  highlights: string[];
+  tags: string[];
+  github: string;
+  live?: string;
+  stars?: number;
+  image?: string;
+  alt?: string;
+  liveHologram?: boolean;
+}
+
+const MISSIONS: MissionItem[] = [
+  {
+    code: "01",
+    date: "AUG — DEC 2025",
+    title: "AI Virtual Interview Simulator",
+    subtitle: "Academic Project · LTIMindtree Runner-Up",
+    badge: "92% ALIGNMENT",
+    accent: "var(--volt)",
+    liveHologram: true,
+    desc: "Multimodal interview coach pairing FER-2013 CNN facial emotion detection with Sentence Transformers semantic answer scoring and hybrid rule-based + Gemini API feedback.",
+    highlights: [
+      "Real-time facial emotion detection trained on FER-2013",
+      "Speech-to-text pipeline with semantic answer scoring",
+      "Hybrid rule-based + Gemini API coaching (92% alignment)",
+    ],
+    tags: ["Python", "PyTorch", "CNN", "NLP", "Gemini API"],
+    github: "https://github.com/subarnomondal",
+  },
+  {
+    code: "02",
+    date: "JUN 2026",
+    title: "IronForge Gym",
+    subtitle: "TypeScript · Production Web App",
+    badge: "LIVE ON VERCEL",
+    accent: "var(--coral)",
+    image: "/svg/project-ironforge.svg",
+    alt: "Custom vector artwork representing IronForge Gym web application",
+    stars: 1,
+    desc: "High-energy responsive landing experience engineered with Next.js 14, Tailwind CSS, TypeScript, and fluid Framer Motion choreography.",
+    highlights: [
+      "Next.js 14 App Router with responsive dark editorial UI",
+      "Smooth Framer Motion transitions and interactive sections",
+      "Deployed live on Vercel with clean TypeScript architecture",
+    ],
+    tags: ["Next.js 14", "React", "Tailwind CSS", "Framer Motion"],
+    github: "https://github.com/subarnomondal/ironforge-gym",
+    live: "https://ironforge-gym-eosin.vercel.app",
+  },
+  {
+    code: "03",
+    date: "DEC 2026",
+    title: "CLIO",
+    subtitle: "Python · Local AGI Desktop & VTuber Engine",
+    badge: "PRIVACY-FIRST",
+    accent: "var(--cyan)",
+    image: "/svg/project-clio.svg",
+    alt: "Custom vector artwork representing CLIO localized AI voice desktop assistant",
+    stars: 2,
+    desc: "Autonomous local desktop intelligence agent with a real-time Three.js 3D VRM VTuber avatar, persistent 7-day rolling memory, and Windows system automation via voice and text.",
+    highlights: [
+      "3D VRM avatar with FFT lip-sync, eye gaze & spring hair physics",
+      "LLM-directed emotions, gestures, and idle sleep cycles",
+      "Strict Privacy Mode: offline Regex LTM scanner (zero GPU)",
+      "OpenRouter / Groq / OpenAI + Playwright & yt-dlp automation",
+    ],
+    tags: ["Python", "Three.js", "VRM", "MCP", "Voice"],
+    github: "https://github.com/subarnomondal/CLIO",
+  },
+  {
+    code: "04",
+    date: "DEC 2026",
+    title: "CursorPilot",
+    subtitle: "Electron 35 · Autonomous AI Browser",
+    badge: "NO SCREENSHOTS",
+    accent: "var(--volt)",
+    image: "/svg/project-cursorpilot.svg",
+    alt: "Custom vector artwork representing CursorPilot autonomous AI Chromium browser agent",
+    stars: 1,
+    desc: "Autonomous AI Chromium browser with a resizable Copilot sidebar and visible eased AI cursor—navigating, running QA crawls, and auditing security directly via live DOM and CDP.",
+    highlights: [
+      "Live DOM & accessibility tree via Chrome DevTools Protocol",
+      "6 free-tier cloud LLMs + Ollama / LM Studio with key rotation",
+      "Slash commands: /test QA crawl & 7-stage /security audit",
+      "Stdio MCP server, multi-tab playback & JSONL error logger",
+    ],
+    tags: ["TypeScript", "Electron", "Chromium", "CDP", "Ollama"],
+    github: "https://github.com/subarnomondal/CursorPilot",
+  },
+];
+
+const EDUCATION = [
+  {
+    date: "2023 — 2027",
+    title: "B.Tech in Computer Science & Engineering",
+    org: "Institute of Engineering and Management, Kolkata",
+    desc: "CGPA: 7.5/10 · Specialisation in Artificial Intelligence and Machine Learning. Coursework includes database design, graph theory, cryptography, operating systems, and systems analysis.",
+  },
+  {
+    date: "2022",
+    title: "Class XII — Science (WBCHSE)",
+    org: "Bhastara Jajneswar High School",
+    desc: "Scored 80% in board examinations. Science stream with Mathematics and Computer Science.",
+  },
+  {
+    date: "2020",
+    title: "Class X (WBBSE)",
+    org: "Hanral G.B. High School",
+    desc: "Scored 75% in board examinations. Developed early interest in programming and technology.",
+  },
+];
+
+const EXPERIENCE = [
+  {
+    date: "2025",
+    title: "First Runner-Up — LTIMindtree Ideathon",
+    org: "LTIMindtree · AI Domain Contest",
+    desc: "Presented AI-Driven Virtual Interview Simulator with NLP-based assessment to a panel of industry judges. Competed against teams across India in the AI domain category.",
+  },
+  {
+    date: "Aug — Dec 2025",
+    title: "AI/ML Project Developer",
+    org: "Academic Project · IEM Kolkata",
+    desc: "Designed and built a full-stack AI interview simulator integrating computer vision (FER-2013), NLP (Sentence Transformers), and speech-to-text with 92% evaluation alignment.",
+  },
+];
+
+const CERTIFICATIONS = [
+  "Requirement Specifications for Autonomous Systems — Coursera, University of Colorado Boulder",
+  "Applied Cryptography Specialization — Symmetric, Asymmetric, Hash & Integrity",
+  "AI Foundations: Neural Networks — LinkedIn Learning",
+  "IoT Foundations — LinkedIn Learning",
+  "Operating Systems Fundamentals — LinkedIn Learning",
+  "Intro to Quantum Computing — LinkedIn Learning",
+  "Agile Software Development — LinkedIn Learning",
+  "Database Foundations — LinkedIn Learning",
+  "Intro to Telecommunications — LinkedIn Learning",
+];
+
+const WHATSAPP_NUMBER = "918420224011";
+
+const ASK_STEPS = [
+  {
+    key: "name" as const,
+    code: "01",
+    label: "What's your name?",
+    type: "text",
+    placeholder: "Type your name...",
+    autoComplete: "name",
+  },
+  {
+    key: "email" as const,
+    code: "02",
+    label: "What's your email?",
+    type: "email",
+    placeholder: "you@example.com",
+    autoComplete: "email",
+  },
+  {
+    key: "message" as const,
+    code: "03",
+    label: "What's your question?",
+    type: "textarea",
+    placeholder: "Ask about projects, internships, or collaborations...",
+    autoComplete: "off",
+  },
+];
+
+const SOCIALS = [
+  { label: "WhatsApp", href: `https://wa.me/${WHATSAPP_NUMBER}`, handle: "+91-8420224011" },
+  { label: "GitHub", href: "https://github.com/subarnomondal", handle: "@subarnomondal" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/subarno-mondal-6a067228a/", handle: "linkedin.com/in/subarno-mondal" },
+  { label: "X", href: "https://x.com/hiyoku016", handle: "@hiyoku016" },
+  { label: "Instagram", href: "https://www.instagram.com/username_not_found_v.2.3/", handle: "@username_not_found_v.2.3" },
+  { label: "Email", href: "mailto:subarnomonda042@gmail.com", handle: "subarnomonda042@gmail.com" },
+  { label: "Phone", href: "tel:+918420224011", handle: "+91-8420224011" },
+];
 
 export default function Home() {
+  const heroProgressRef = useRef(0);
+  const [activeSection, setActiveSection] = useState("hero");
+  const [scrollPct, setScrollPct] = useState(0);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [stepIdx, setStepIdx] = useState(0);
+  const [answers, setAnswers] = useState({ name: "", email: "", message: "" });
+  const [formNotice, setFormNotice] = useState<{ text: string; url?: string } | null>(null);
+
+  const currentStep = ASK_STEPS[stepIdx];
+  const isLastStep = stepIdx === ASK_STEPS.length - 1;
+
+  const advanceOrSend = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const val = answers[currentStep.key].trim();
+
+    if (!val) {
+      setFormNotice({ text: "Please answer this question first." });
+      return;
+    }
+    if (currentStep.key === "email" && !val.includes("@")) {
+      setFormNotice({ text: "Please enter a valid email address." });
+      return;
+    }
+
+    setFormNotice(null);
+
+    if (!isLastStep) {
+      setStepIdx((i) => i + 1);
+      return;
+    }
+
+    const name = answers.name.trim();
+    const email = answers.email.trim();
+    const text = encodeURIComponent(`Hi Subarno, I'm ${name} (${email}).\n\nQuestion:\n${val}`);
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setFormNotice({ text: "WhatsApp chat opened with your question.", url });
+  };
+
+  const resetWizard = () => {
+    setAnswers({ name: "", email: "", message: "" });
+    setStepIdx(0);
+    setFormNotice(null);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <LoadingScreen />
+      <ScrollEngine
+        heroProgressRef={heroProgressRef}
+        onActiveSection={setActiveSection}
+        onPercentChange={setScrollPct}
+      />
+
+      {/* ━━━━━━━━━━━ FIXED HUD NAVBAR ━━━━━━━━━━━ */}
+      <header>
+        <nav className="hud-nav" aria-label="Primary navigation">
+          <div className="wrap hud-nav__inner">
+            <a href="#hero" className="hud-brand" aria-label="Subarno Mondal Home">
+              <span className="hud-brand__dot" aria-hidden="true" />
+              SUBARNO<span className="hud-brand__sep">{"//"}</span>M
+            </a>
+
+            <ul className={`hud-links ${mobileNavOpen ? "open" : ""}`} role="list">
+              {CHAPTERS.slice(1).map((c) => (
+                <li key={c.id}>
+                  <a
+                    href={`#${c.id}`}
+                    className={activeSection === c.id ? "is-active" : ""}
+                    onClick={() => setMobileNavOpen(false)}
+                  >
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={PROFILE.resumeLink}
+                  className="hud-cta"
+                  aria-label="Download Subarno Mondal's resume"
+                >
+                  Resume ↗
+                </a>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              className="hud-mobile-toggle"
+              onClick={() => setMobileNavOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileNavOpen}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              {mobileNavOpen ? "CLOSE ✕" : "MENU ☰"}
+            </button>
+          </div>
+          <div className="hud-progress-bar" aria-hidden="true" />
+        </nav>
+      </header>
+
+      {/* ━━━━━━━━━━━ RIGHT-EDGE CHAPTER RAIL ━━━━━━━━━━━ */}
+      <aside className="chapter-rail" aria-label="Section scroll tracker">
+        <div className="chapter-rail__spine" aria-hidden="true">
+          <div className="chapter-rail__fill" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+        {CHAPTERS.map((c) => (
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            key={c.id}
+            href={`#${c.id}`}
+            className={`chapter-rail__item ${activeSection === c.id ? "is-active" : ""}`}
+            aria-label={`Jump to ${c.label}`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            <span className="chapter-rail__label">{c.label}</span>
+            <span className="chapter-rail__code">{c.code}</span>
+            <span className="chapter-rail__bar" aria-hidden="true" />
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        ))}
+        <span className="chapter-rail__pct" aria-live="polite">
+          {String(scrollPct).padStart(2, "0")}%
+        </span>
+      </aside>
+
+      <main id="main-content">
+        {/* ━━━━━━━━━━━ CHAPTER 00 — PINNED HERO ZOOM-PORTAL ━━━━━━━━━━━ */}
+        <section
+          className="hero-stage"
+          id="hero"
+          data-scroll-stage="hero"
+          data-scroll-mode="pin"
+          aria-labelledby="hero-heading"
+        >
+          <div className="hero-pin">
+            <div className="hero-bg-wrap" aria-hidden="true">
+              <HeroCitySvg />
+            </div>
+
+            <div className="hero-vignette" aria-hidden="true" />
+            <div className="hero-grid-layer grid-texture" aria-hidden="true" />
+            <HeroScene scrollProgressRef={heroProgressRef} />
+
+            <div className="hero-watermark" aria-hidden="true">
+              SUBARNO · AI/ML · SUBARNO
+            </div>
+
+            <div className="hero-shutter hero-shutter--left" aria-hidden="true" />
+            <div className="hero-shutter hero-shutter--right" aria-hidden="true" />
+
+            <div className="hero-mid-stamp" aria-hidden="true">
+              <span>{"ENTERING // DOSSIER 01"}</span>
+            </div>
+
+            <div className="wrap hero-content-wrap">
+              <div className="hero-content">
+                <div className="hero-status" role="status">
+                  <span className="hero-status__dot" aria-hidden="true" />
+                  AKA {PROFILE.nickname} · Open to opportunities · 2027 Batch
+                </div>
+
+                <h1 className="hero-title" id="hero-heading">
+                  {PROFILE.firstName}
+                  <span className="hero-title__accent">{PROFILE.lastName}</span>
+                </h1>
+
+                <div className="hero-role-strip">
+                  <span>{PROFILE.role}</span>
+                </div>
+
+                <p className="hero-tagline">
+                  <TypeWriter text={PROFILE.tagline} speed={16} delay={1100} />
+                </p>
+
+                <div className="hero-actions">
+                  <a
+                    href={PROFILE.resumeLink}
+                    className="btn-volt"
+                    id="btn-resume"
+                    aria-label="Download Subarno Mondal's resume"
+                  >
+                    Download Resume →
+                  </a>
+                  <a href="#contact" className="btn-outline-cyan" id="btn-contact">
+                    Contact Me
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="hero-cue" aria-hidden="true">
+              <span>22.5726° N · 88.3639° E // KOLKATA</span>
+              <div className="hero-cue__meter">
+                <span className="hero-cue__line" />
+                <span>Scroll to dive ↓</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━━━━━━━━━ SCRUBBED KINETIC MARQUEE ━━━━━━━━━━━ */}
+        <div
+          className="ticker-band"
+          data-scroll-stage="ticker"
+          aria-hidden="true"
+        >
+          <div className="ticker-strip ticker-strip--volt">
+            {"AI / ML // COMPUTER VISION // NLP // PYTORCH // SENTENCE TRANSFORMERS // GEMINI API // FULL-STACK // "}
+            {"AI / ML // COMPUTER VISION // NLP // PYTORCH // SENTENCE TRANSFORMERS // GEMINI API // FULL-STACK // "}
+          </div>
+          <div className="ticker-strip ticker-strip--dark">
+            {"LTIMINDTREE 1ST RUNNER-UP // IEM KOLKATA 2027 // 92% ALIGNMENT // OPEN TO INTERNSHIPS // "}
+            {"LTIMINDTREE 1ST RUNNER-UP // IEM KOLKATA 2027 // 92% ALIGNMENT // OPEN TO INTERNSHIPS // "}
+          </div>
         </div>
+
+        {/* ━━━━━━━━━━━ CHAPTER 01 — DOSSIER / ABOUT ━━━━━━━━━━━ */}
+        <section
+          className="dossier-section"
+          id="about"
+          data-scroll-stage="dossier"
+          aria-labelledby="about-heading"
+        >
+          <Image
+            src="/svg/cyber-radar.svg"
+            alt=""
+            width={260}
+            height={260}
+            unoptimized
+            className="dossier-radar"
+            aria-hidden="true"
+          />
+          <div className="wrap">
+            <div className="reveal">
+              <p className="kicker">
+                <span className="kicker__idx">01 //</span> Agent Dossier · {PROFILE.nickname}
+              </p>
+              <h2 className="chapter-heading" id="about-heading">
+                Who <span className="chapter-heading--stroke">I Am</span>
+              </h2>
+            </div>
+
+            <div className="dossier-grid">
+              <div className="dossier-frame">
+                <div className="dossier-portrait">
+                  <Image
+                    src="/pfp.jpg"
+                    alt="Subarno Mondal profile picture"
+                    fill
+                    sizes="(max-width: 860px) 320px, 340px"
+                    className="dossier-portrait__img"
+                  />
+                  <div className="dossier-portrait__scrim" aria-hidden="true" />
+                  <div className="dossier-portrait__scan" aria-hidden="true" />
+                  <div className="dossier-portrait__meta">
+                    <span>CSE · AI/ML</span>
+                    <span>2023—2027</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="dossier-copy">
+                <h3 className="dossier-bio-head reveal">
+                  <span>{ABOUT.year}</span> · {ABOUT.university}
+                </h3>
+                {ABOUT.description.map((para, i) => (
+                  <p key={i} className={`reveal reveal-delay-${i + 1}`}>
+                    {para}
+                  </p>
+                ))}
+
+                <dl className="telemetry-grid" aria-label="Key statistics">
+                  {ABOUT.stats.map((s) => (
+                    <div
+                      key={s.label}
+                      className="telemetry-card"
+                      style={{ ["--accent" as string]: s.accent }}
+                    >
+                      <dd className="telemetry-card__num" style={{ marginLeft: 0 }}>
+                        {s.number}
+                      </dd>
+                      <dt className="telemetry-card__label">{s.label}</dt>
+                      <div className="telemetry-card__bar" aria-hidden="true" />
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━━━━━━━━━ CHAPTER 02 — HORIZONTAL-SCROLL ARSENAL ━━━━━━━━━━━ */}
+        <section
+          className="arsenal-stage"
+          id="skills"
+          data-scroll-stage="arsenal"
+          data-scroll-mode="pin"
+          aria-labelledby="skills-heading"
+        >
+          <div className="arsenal-pin">
+            <div className="arsenal-bg-num" aria-hidden="true">02</div>
+
+            <div className="wrap arsenal-head">
+              <p className="kicker">
+                <span className="kicker__idx">02 //</span> Technical Arsenal
+              </p>
+              <h2 className="chapter-heading" id="skills-heading">
+                Skill <span className="chapter-heading--stroke">Loadout</span>
+              </h2>
+            </div>
+
+            <div className="arsenal-viewport">
+              <div className="arsenal-track" data-h-track>
+                {SKILLS.map((cat) => {
+                  const Emblem = cat.emblem;
+                  return (
+                    <div key={cat.code} className="arsenal-slide" data-h-card>
+                    <TiltCard
+                      className="arsenal-card"
+                      maxTilt={6}
+                      glowColor={cat.glow}
+                    >
+                      <div
+                        role="region"
+                        aria-label={cat.title}
+                        style={{ ["--card-accent" as string]: cat.accent }}
+                      >
+                        <div className="arsenal-card__ghost" aria-hidden="true">
+                          {cat.code}
+                        </div>
+                        <div className="arsenal-card__top">
+                          <span className="arsenal-card__idx">UNIT // {cat.code}</span>
+                          <span className="arsenal-card__emblem" aria-hidden="true">
+                            <Emblem />
+                          </span>
+                        </div>
+                        <h3 className="arsenal-card__title">{cat.title}</h3>
+                        <ul className="arsenal-chips" role="list">
+                          {cat.skills.map((skill) => (
+                            <li key={skill} className="arsenal-chip">
+                              <span className="arsenal-chip__icon" aria-hidden="true">
+                                <SkillChipIcon name={skill} />
+                              </span>
+                              <span>{skill}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </TiltCard>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="wrap arsenal-rail-foot" aria-hidden="true">
+              <span className="arsenal-rail-note">Scroll to glide ▸</span>
+              <div className="arsenal-meter">
+                <div className="arsenal-meter__fill" />
+              </div>
+              <span className="arsenal-rail-note">01 — 04</span>
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━━━━━━━━━ CHAPTER 03 — HORIZONTAL TIMELINE MISSIONS ━━━━━━━━━━━ */}
+        <section
+          className="mission-stage"
+          id="projects"
+          data-scroll-stage="mission"
+          data-scroll-mode="pin"
+          aria-labelledby="projects-heading"
+        >
+          <div className="mission-pin">
+            <div className="arsenal-bg-num" aria-hidden="true">03</div>
+            <VTuberScene />
+
+            <div className="wrap mission-head-row">
+              <div>
+                <p className="kicker">
+                  <span className="kicker__idx">03 //</span> Mission Timeline · 2025—2026
+                </p>
+                <h2 className="chapter-heading" id="projects-heading">
+                  Field <span className="chapter-heading--stroke">Missions</span>
+                </h2>
+              </div>
+              <Image
+                src="/svg/signal-wave.svg"
+                alt=""
+                width={320}
+                height={55}
+                unoptimized
+                className="mission-wave"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div className="mission-viewport">
+              <div className="mission-track" data-h-track>
+                <div className="mission-spine" aria-hidden="true" />
+                {MISSIONS.map((m) => (
+                  <div
+                    key={m.code}
+                    className="mission-stop"
+                    data-h-card
+                    style={{ ["--card-accent" as string]: m.accent }}
+                  >
+                    <div className="mission-stop__axis">
+                      <span className="mission-stop__node" aria-hidden="true" />
+                      <time className="mission-stop__date">{m.date}</time>
+                    </div>
+
+                    <TiltCard className="mission-tl-card" maxTilt={4}>
+                      <article aria-label={m.title}>
+                        <div className="mission-tl-card__visual">
+                          {m.liveHologram ? (
+                            <InterviewSimSvg />
+                          ) : (
+                            <Image
+                              src={m.image!}
+                              alt={m.alt!}
+                              fill
+                              unoptimized
+                              sizes="(max-width: 900px) 100vw, 500px"
+                              className="gh-card__img"
+                            />
+                          )}
+                          <span className="gh-card__code">MISSION // {m.code}</span>
+                          <span className="gh-card__stars">
+                            {m.stars ? `★ ${m.stars}` : m.badge}
+                          </span>
+                        </div>
+
+                        <div className="mission-tl-card__body">
+                          <div className="mission-tl-card__meta">
+                            <span>{m.subtitle}</span>
+                            {m.stars && <span className="mission-tl-card__badge">{m.badge}</span>}
+                          </div>
+                          <h3 className="mission-tl-card__title">{m.title}</h3>
+                          <p className="mission-tl-card__desc">{m.desc}</p>
+                          <ul className="mission-highlights" role="list">
+                            {m.highlights.map((h) => (
+                              <li key={h}>{h}</li>
+                            ))}
+                          </ul>
+                          <div className="mission-tl-card__foot">
+                            <ul className="mission-tags" role="list" aria-label="Technologies used">
+                              {m.tags.slice(0, 4).map((t) => (
+                                <li key={t}>{t}</li>
+                              ))}
+                            </ul>
+                            <div className="gh-card__links">
+                              <a
+                                href={m.github}
+                                className="gh-card__link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                GitHub →
+                              </a>
+                              {m.live && (
+                                <a
+                                  href={m.live}
+                                  className="gh-card__link gh-card__link--live"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  Live ↗
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    </TiltCard>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="wrap arsenal-rail-foot" aria-hidden="true">
+              <span className="arsenal-rail-note">Scroll timeline ▸</span>
+              <div className="arsenal-meter">
+                <div className="arsenal-meter__fill" />
+              </div>
+              <span className="arsenal-rail-note">2025 — 2026</span>
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━━━━━━━━━ DIAGONAL FLIP TO PAPER-LIGHT ARCHIVE ━━━━━━━━━━━ */}
+        <div className="world-wedge" aria-hidden="true" />
+
+        {/* ━━━━━━━━━━━ CHAPTER 04 — PAPER-LIGHT ARCHIVE ━━━━━━━━━━━ */}
+        <section
+          className="archive-section"
+          id="education"
+          data-scroll-stage="archive"
+          aria-labelledby="education-heading"
+        >
+          <div className="archive-halftone halftone-paper" aria-hidden="true" />
+          <div className="wrap">
+            <div className="reveal">
+              <p className="kicker kicker--dark">04 // Field Archive</p>
+              <h2 className="chapter-heading chapter-heading--dark" id="education-heading">
+                Education & Experience
+              </h2>
+            </div>
+
+            <div className="archive-cols">
+              <div>
+                <h3 className="archive-col-head">
+                  Education <span>LOG.EDU</span>
+                </h3>
+                <ol className="spine-list" aria-label="Education history">
+                  {EDUCATION.map((item) => (
+                    <li key={item.title} className="spine-item reveal">
+                      <time className="spine-item__date">{item.date}</time>
+                      <strong className="spine-item__title">{item.title}</strong>
+                      <div className="spine-item__org">{item.org}</div>
+                      <p className="spine-item__desc">{item.desc}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div>
+                <h3 className="archive-col-head">
+                  Experience & Honors <span>LOG.OPS</span>
+                </h3>
+                <ol className="spine-list" aria-label="Work experience and achievements">
+                  {EXPERIENCE.map((item) => (
+                    <li key={item.title} className="spine-item reveal">
+                      <time className="spine-item__date">{item.date}</time>
+                      <strong className="spine-item__title">{item.title}</strong>
+                      <div className="spine-item__org">{item.org}</div>
+                      <p className="spine-item__desc">{item.desc}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <div className="certs-block">
+              <h3 className="archive-col-head" id="certifications-heading">
+                Certifications <span>{String(CERTIFICATIONS.length).padStart(2, "0")} VERIFIED</span>
+              </h3>
+              <ul className="certs-grid" aria-labelledby="certifications-heading" role="list">
+                {CERTIFICATIONS.map((cert, idx) => (
+                  <li key={cert} className="cert-card reveal">
+                    <span className="cert-card__code">
+                      CERT // {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <p>{cert}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━━━━━━━━━ DIAGONAL FLIP BACK TO OBSIDIAN ━━━━━━━━━━━ */}
+        <div className="world-wedge world-wedge--reverse" aria-hidden="true" />
+
+        {/* ━━━━━━━━━━━ CHAPTER 05 — UPLINK / CONTACT ━━━━━━━━━━━ */}
+        <section
+          className="uplink-section"
+          id="contact"
+          data-scroll-stage="uplink"
+          aria-labelledby="contact-heading"
+        >
+          <div className="uplink-watermark" aria-hidden="true">
+            ASK // QUESTIONS // CONNECT
+          </div>
+
+          <div className="wrap">
+            <div className="reveal">
+              <p className="kicker">
+                <span className="kicker__idx">05 //</span> Ask Questions
+              </p>
+              <h2 className="chapter-heading" id="contact-heading">
+                Ask <span className="chapter-heading--stroke">Questions</span>
+              </h2>
+            </div>
+
+            <div className="uplink-grid">
+              <form
+                className="uplink-form reveal"
+                onSubmit={advanceOrSend}
+                aria-label="Ask questions via WhatsApp"
+                noValidate
+              >
+                <div className="wizard-header">
+                  <div className="wizard-status">
+                    <span className="wizard-status__dot" aria-hidden="true" />
+                    <span>WHATSAPP // DIRECT</span>
+                  </div>
+                  <span className="wizard-count">
+                    STEP {currentStep.code} / 0{ASK_STEPS.length}
+                  </span>
+                </div>
+
+                <div className="wizard-segments" aria-hidden="true">
+                  {ASK_STEPS.map((s, idx) => (
+                    <span
+                      key={s.key}
+                      className={`wizard-seg ${idx <= stepIdx || formNotice?.url ? "is-lit" : ""}`}
+                    />
+                  ))}
+                </div>
+
+                {formNotice?.url ? (
+                  <div className="wizard-step" key="sent">
+                    <p className="wizard-prompt-tag">READY TO SEND</p>
+                    <p className="wizard-q">Chat opened on WhatsApp!</p>
+                    <p className="form-status" role="status">
+                      {formNotice.text}{" "}
+                      <a
+                        href={formNotice.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="wizard-link"
+                      >
+                        Open WhatsApp ↗
+                      </a>
+                    </p>
+                    <div className="wizard-foot">
+                      <span className="wizard-hint">Prefilled with your answers</span>
+                      <button type="button" className="btn-outline-cyan" onClick={resetWizard}>
+                        Ask another ↺
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="wizard-step" key={currentStep.key}>
+                    {(answers.name.trim() || answers.email.trim()) && stepIdx > 0 && (
+                      <div className="wizard-crumbs" aria-label="Previous answers">
+                        {ASK_STEPS.slice(0, stepIdx).map((prev, idx) => (
+                          <button
+                            key={prev.key}
+                            type="button"
+                            className="wizard-crumb"
+                            onClick={() => {
+                              setFormNotice(null);
+                              setStepIdx(idx);
+                            }}
+                          >
+                            <span>{prev.key}:</span> {answers[prev.key]}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <label htmlFor={`ask-${currentStep.key}`} className="wizard-q">
+                      {currentStep.label}
+                    </label>
+
+                    {currentStep.type === "textarea" ? (
+                      <textarea
+                        id={`ask-${currentStep.key}`}
+                        className="wizard-input wizard-textarea"
+                        name={currentStep.key}
+                        value={answers[currentStep.key]}
+                        onChange={(e) =>
+                          setAnswers((prev) => ({ ...prev, [currentStep.key]: e.target.value }))
+                        }
+                        placeholder={currentStep.placeholder}
+                        required
+                      />
+                    ) : (
+                      <input
+                        id={`ask-${currentStep.key}`}
+                        className="wizard-input"
+                        name={currentStep.key}
+                        type={currentStep.type}
+                        value={answers[currentStep.key]}
+                        onChange={(e) =>
+                          setAnswers((prev) => ({ ...prev, [currentStep.key]: e.target.value }))
+                        }
+                        placeholder={currentStep.placeholder}
+                        autoComplete={currentStep.autoComplete}
+                        required
+                      />
+                    )}
+
+                    {formNotice && (
+                      <p className="form-status" role="status">
+                        {formNotice.text}
+                      </p>
+                    )}
+
+                    <div className="wizard-foot">
+                      <span className="wizard-hint">
+                        {isLastStep ? "Opens WhatsApp pre-filled" : "Press Enter ↵"}
+                      </span>
+                      <div className="wizard-actions">
+                        {stepIdx > 0 && (
+                          <button
+                            type="button"
+                            className="btn-wizard-back"
+                            onClick={() => {
+                              setFormNotice(null);
+                              setStepIdx((i) => i - 1);
+                            }}
+                          >
+                            ← Back
+                          </button>
+                        )}
+                        <button type="submit" className="btn-volt" id="btn-send">
+                          {isLastStep ? "Ask on WhatsApp →" : "Next →"}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </form>
+
+              <address className="uplink-info reveal reveal-delay-1" style={{ fontStyle: "normal" }}>
+                <h3>Let&apos;s build together</h3>
+                <p>
+                  Open to internships and entry-level roles in AI/ML and software
+                  development. Ask a question or reach out directly below.
+                </p>
+
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  className="social-hero"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp: +91-8420224011"
+                >
+                  <div className="social-tile__left">
+                    <span className="social-hero__icon" aria-hidden="true">
+                      <WhatsAppIcon />
+                    </span>
+                    <div>
+                      <span className="social-hero__tag">FASTEST REPLY</span>
+                      <span className="social-tile__name">WhatsApp</span>
+                      <span className="social-tile__handle">+91-8420224011</span>
+                    </div>
+                  </div>
+                  <span className="social-hero__cta" aria-hidden="true">
+                    CHAT ↗
+                  </span>
+                </a>
+
+                <nav className="social-row" aria-label="Social media links">
+                  {SOCIALS.filter((s) =>
+                    ["GitHub", "LinkedIn", "X", "Instagram"].includes(s.label)
+                  ).map((s) => {
+                    const Icon = SOCIAL_ICONS[s.label];
+                    return (
+                      <a
+                        key={s.label}
+                        href={s.href}
+                        className="social-pill"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${s.label}: ${s.handle}`}
+                        title={s.handle}
+                      >
+                        <span className="social-tile__icon" aria-hidden="true">
+                          {Icon ? <Icon /> : null}
+                        </span>
+                        <span>{s.label}</span>
+                      </a>
+                    );
+                  })}
+                </nav>
+
+                <div className="direct-meta">
+                  <a href="mailto:subarnomonda042@gmail.com">subarnomonda042@gmail.com</a>
+                  <span aria-hidden="true">·</span>
+                  <a href="tel:+918420224011">+91-8420224011</a>
+                </div>
+              </address>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="site-footer" role="contentinfo">
+        <div className="wrap site-footer__inner">
+          <span>
+            © {new Date().getFullYear()} {PROFILE.fullName} · Built with{" "}
+            <a href="https://nextjs.org" target="_blank" rel="noopener noreferrer">
+              Next.js
+            </a>
+          </span>
+          <a href="#hero">Back to top ↑</a>
+        </div>
+      </footer>
+    </>
   );
 }
