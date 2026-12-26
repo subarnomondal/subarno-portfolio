@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Space_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-// ── UPDATE THIS when you deploy ──────────────────────────────────────────
-const SITE_URL = "https://subarnomondal.dev";
-// ─────────────────────────────────────────────────────────────────────────
+// Set NEXT_PUBLIC_SITE_URL on Vercel/hosting to override without editing code
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://subarnomondal.dev";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-display",
@@ -24,18 +23,39 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  // ── metadataBase enables absolute URLs for OG images, canonical, etc. ──
-  metadataBase: new URL(SITE_URL),
+export const viewport: Viewport = {
+  themeColor: "#08090d",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
 
+// Only emit verification meta tags when real tokens are supplied via env vars
+const verification: Metadata["verification"] = {
+  ...(process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION }
+    : {}),
+  ...(process.env.NEXT_PUBLIC_YANDEX_VERIFICATION
+    ? { yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION }
+    : {}),
+  other: {
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : {}),
+    ...(process.env.NEXT_PUBLIC_BAIDU_VERIFICATION
+      ? { "baidu-site-verification": process.env.NEXT_PUBLIC_BAIDU_VERIFICATION }
+      : {}),
+  },
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Subarno Mondal — AI/ML Engineer | Software Developer | IEM Kolkata",
+    default: "Subarno Mondal (Rivu) — AI/ML Engineer | Software Developer | IEM Kolkata",
     template: "%s | Subarno Mondal",
   },
   description:
-    "Portfolio of Subarno Mondal — B.Tech CSE student at IEM Kolkata specializing in AI/ML, NLP, Computer Vision, and Full-Stack Development. First Runner-Up at LTIMindtree Ideathon 2025. Open to internships and full-time roles in Software Engineering, AI Research, Data Science, and Machine Learning.",
-
-  // ── Canonical URL (prevents duplicate-content penalty across all search engines) ──
+    "Portfolio of Subarno 'Rivu' Mondal — B.Tech CSE (AI/ML) student at IEM Kolkata specializing in AI/ML, local desktop agents (CLIO), autonomous browsers (CursorPilot), NLP, Computer Vision, and Full-Stack Development. First Runner-Up at LTIMindtree Ideathon 2025. Open to internships and entry-level roles.",
   alternates: {
     canonical: "/",
     languages: {
@@ -43,105 +63,83 @@ export const metadata: Metadata = {
       "en-US": "/",
       "en-GB": "/",
     },
+    types: {
+      "text/plain": `${SITE_URL}/llms.txt`,
+    },
   },
-
-  // ── Broad keyword coverage ──
   keywords: [
     "Subarno Mondal",
+    "Rivu",
     "Subarno Mondal portfolio",
-    "Subarno Mondal developer",
+    "CLIO VTuber AI",
+    "CursorPilot",
+    "AI Virtual Interview Simulator",
+    "IronForge Gym",
     "IEM Kolkata",
     "Institute of Engineering and Management",
     "AI Engineer",
     "Machine Learning Engineer",
-    "ML Engineer",
     "AI/ML Intern",
-    "AI Research Intern",
     "Deep Learning Engineer",
     "NLP Engineer",
-    "Natural Language Processing",
     "Computer Vision Engineer",
     "Generative AI",
     "LLM Engineer",
-    "Data Scientist",
-    "Data Analyst",
-    "Data Engineer",
+    "AI Agent Developer",
+    "MCP Server",
+    "Ollama",
     "Software Engineer",
     "Software Developer",
-    "Backend Developer",
     "Full Stack Developer",
-    "Frontend Developer",
-    "Web Developer",
-    "Research Intern",
-    "Research Engineer",
     "Python",
     "Java",
+    "TypeScript",
     "SQL",
     "PyTorch",
-    "TensorFlow",
     "CNN",
     "Sentence Transformers",
     "Gemini API",
-    "Hugging Face",
     "Next.js",
     "React",
+    "Electron",
+    "Three.js",
+    "VRM",
+    "Tailwind CSS",
     "MySQL",
-    "Git",
-    "GitHub",
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Deep Learning",
-    "Cryptography",
-    "Database Design",
-    "Internship",
-    "Fresher",
-    "Entry Level",
     "B.Tech CSE",
     "2027 Batch",
-    "LTIMindtree",
+    "LTIMindtree Ideathon",
     "Open to work",
   ],
-
-  // ── Attribution ──
   authors: [{ name: "Subarno Mondal", url: SITE_URL }],
   creator: "Subarno Mondal",
   publisher: "Subarno Mondal",
-
-  // ── Open Graph — works on Facebook, LinkedIn, Discord, Slack, WhatsApp, Telegram ──
   openGraph: {
     type: "profile",
     locale: "en_IN",
     alternateLocale: ["en_US", "en_GB"],
     url: SITE_URL,
-    title: "Subarno Mondal — AI/ML Engineer | Software Developer",
+    title: "Subarno Mondal (Rivu) — AI/ML Engineer | Software Developer",
     description:
-      "B.Tech CSE student at IEM Kolkata. AI/ML, NLP, Computer Vision, Full-Stack. First Runner-Up LTIMindtree Ideathon 2025. Open to SWE, Data Science, and AI internships.",
+      "B.Tech CSE (AI/ML) at IEM Kolkata. Creator of CLIO, CursorPilot, AI Virtual Interview Simulator (92% alignment, LTIMindtree Runner-Up), and IronForge Gym.",
     siteName: "Subarno Mondal Portfolio",
     firstName: "Subarno",
     lastName: "Mondal",
     username: "subarnomondal",
     gender: "male",
   },
-
-  // ── Twitter / X Card ──
   twitter: {
     card: "summary_large_image",
     site: "@hiyoku016",
     creator: "@hiyoku016",
-    title: "Subarno Mondal — AI/ML Engineer | Software Developer",
+    title: "Subarno Mondal (Rivu) — AI/ML Engineer | Software Developer",
     description:
-      "B.Tech CSE student at IEM Kolkata. Specialises in AI/ML, NLP, and Computer Vision. Open to internships and entry-level roles.",
+      "B.Tech CSE (AI/ML) at IEM Kolkata. Creator of CLIO, CursorPilot, and AI Virtual Interview Simulator. Open to internships and entry-level roles.",
   },
-
-  // ── App / Browser-level tags ──
-  // theme-color: Chrome, Edge, Safari, Samsung Internet toolbar colour
-  // apple-mobile-web-app: Safari "Add to Home Screen" behaviour
   applicationName: "Subarno Mondal Portfolio",
   category: "technology",
   classification: "portfolio",
   referrer: "origin-when-cross-origin",
-
-  // ── Robots — all search engines ──
   robots: {
     index: true,
     follow: true,
@@ -153,128 +151,235 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-video-preview": -1,
     },
-    // Bing, Yahoo, DuckDuckGo (bingbot), Yandex, Baidu all respect standard directives
   },
-
-  // ── Verification placeholders (add real tokens after deployment) ──
-  verification: {
-    google:  "REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN",
-    yandex:  "REPLACE_WITH_YANDEX_WEBMASTER_TOKEN",
-    other: {
-      // Bing Webmaster Tools
-      "msvalidate.01": "REPLACE_WITH_BING_WEBMASTER_TOKEN",
-      // Baidu verification
-      "baidu-site-verification": "REPLACE_WITH_BAIDU_TOKEN",
-    },
-  },
+  ...(Object.keys(verification).some((k) => {
+    const v = verification[k as keyof typeof verification];
+    return typeof v === "string" || (v && typeof v === "object" && Object.keys(v).length > 0);
+  })
+    ? { verification }
+    : {}),
 };
 
-// ── Structured Data (JSON-LD) ─────────────────────────────────────────────
-// Schema.org is read by Google, Bing, Yahoo, Yandex, DuckDuckGo, and AI engines
-const jsonLdPerson = {
+// Linked Schema.org @graph for Google, Bing, Yandex, DuckDuckGo & AI/Agentic answer engines
+const jsonLdGraph = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": `${SITE_URL}/#person`,
-  name: "Subarno Mondal",
-  alternateName: "Rivu",
-  jobTitle: [
-    "AI/ML Engineer",
-    "Software Developer",
-    "Data Scientist",
-    "Computer Science & Engineering Student",
-  ],
-  description:
-    "B.Tech CSE student at IEM Kolkata specialising in Artificial Intelligence, Machine Learning, NLP, and Computer Vision. First Runner-Up at LTIMindtree Ideathon 2025. Open to internships and full-time roles in software engineering, AI/ML, and data science.",
-  affiliation: {
-    "@type": "EducationalOrganization",
-    name: "Institute of Engineering and Management, Kolkata",
-    url: "https://iemcal.com",
-  },
-  email: "subarnomonda042@gmail.com",
-  telephone: "+91-8420224011",
-  url: SITE_URL,
-  sameAs: [
-    "https://github.com/subarnomondal",
-    "https://www.linkedin.com/in/subarno-mondal-6a067228a/",
-    "https://x.com/hiyoku016",
-    "https://www.instagram.com/username_not_found_v.2.3/",
-  ],
-  knowsAbout: [
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Deep Learning",
-    "Natural Language Processing",
-    "Computer Vision",
-    "Generative AI",
-    "Large Language Models",
-    "PyTorch",
-    "Python",
-    "Java",
-    "SQL",
-    "Next.js",
-    "React",
-    "REST APIs",
-    "Cryptography",
-    "Database Design",
-    "Graph Theory",
-    "Agile Development",
-    "Systems Analysis",
-    "IoT",
-    "Quantum Computing",
-    "Data Science",
-    "Backend Development",
-    "Full Stack Development",
-  ],
-  hasOccupation: {
-    "@type": "Occupation",
-    name: "Software Engineer / AI-ML Engineer",
-    occupationLocation: { "@type": "Country", name: "India" },
-    skills: "Python, PyTorch, NLP, CNN, Sentence Transformers, SQL, Next.js, React, Git",
-  },
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: "Institute of Engineering and Management, Kolkata",
-  },
-  award: "First Runner-Up — LTIMindtree Ideathon 2025, AI Domain",
-};
-
-// WebSite schema — enables Sitelinks Search Box on Google, Bing, and Yandex
-const jsonLdWebsite = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${SITE_URL}/#website`,
-  name: "Subarno Mondal Portfolio",
-  url: SITE_URL,
-  description:
-    "Portfolio of Subarno Mondal — AI/ML Engineer and B.Tech CSE student at IEM Kolkata.",
-  author: { "@id": `${SITE_URL}/#person` },
-  inLanguage: "en-IN",
-};
-
-// WebPage schema — helps all search engines understand the page purpose
-const jsonLdWebpage = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "@id": `${SITE_URL}/#webpage`,
-  name: "Subarno Mondal — AI/ML Engineer & CSE Student Portfolio",
-  url: SITE_URL,
-  description:
-    "Personal portfolio page of Subarno Mondal, showcasing AI/ML projects, technical skills, education, and contact details.",
-  isPartOf: { "@id": `${SITE_URL}/#website` },
-  about: { "@id": `${SITE_URL}/#person` },
-  dateModified: new Date().toISOString(),
-  inLanguage: "en-IN",
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Subarno Mondal",
+      alternateName: "Rivu",
+      birthDate: "2004-12-28",
+      image: `${SITE_URL}/pfp.jpg`,
+      jobTitle: [
+        "AI/ML Engineer",
+        "Software Developer",
+        "Full-Stack Developer",
+        "Computer Science & Engineering Student",
+      ],
+      description:
+        "B.Tech CSE (AI/ML) student at IEM Kolkata building multimodal AI/ML pipelines, privacy-first local desktop agents (CLIO), autonomous CDP browsers (CursorPilot), and full-stack web apps. First Runner-Up at LTIMindtree Ideathon 2025.",
+      affiliation: {
+        "@type": "EducationalOrganization",
+        name: "Institute of Engineering and Management, Kolkata",
+        url: "https://iemcal.com",
       },
-    ],
-  },
+      alumniOf: {
+        "@type": "EducationalOrganization",
+        name: "Institute of Engineering and Management, Kolkata",
+      },
+      email: "subarnomonda042@gmail.com",
+      telephone: "+91-8420224011",
+      url: SITE_URL,
+      sameAs: [
+        "https://github.com/subarnomondal",
+        "https://www.linkedin.com/in/subarno-mondal-6a067228a/",
+        "https://x.com/hiyoku016",
+        "https://www.instagram.com/username_not_found_v.2.3/",
+      ],
+      knowsAbout: [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Deep Learning",
+        "Natural Language Processing",
+        "Computer Vision",
+        "AI Agents",
+        "Model Context Protocol (MCP)",
+        "Large Language Models",
+        "Python",
+        "Java",
+        "TypeScript",
+        "SQL",
+        "PyTorch",
+        "Electron",
+        "Three.js",
+        "VRM",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "MySQL",
+        "Cryptography",
+        "Database Design",
+        "Graph Theory",
+        "Operating Systems",
+      ],
+      hasOccupation: {
+        "@type": "Occupation",
+        name: "AI/ML Engineer & Software Developer",
+        occupationLocation: { "@type": "Country", name: "India" },
+        skills:
+          "Python, Java, TypeScript, SQL, PyTorch, CNN, NLP, Sentence Transformers, Gemini API, Ollama, MCP, Electron, Three.js, React, Next.js, MySQL",
+      },
+      award: "First Runner-Up — LTIMindtree Ideathon 2025, AI Domain",
+      hasCredential: [
+        "Requirement Specifications for Autonomous Systems — University of Colorado Boulder (Coursera)",
+        "Applied Cryptography Specialization",
+        "AI Foundations: Neural Networks — LinkedIn Learning",
+        "IoT Foundations — LinkedIn Learning",
+        "Operating Systems Fundamentals — LinkedIn Learning",
+        "Intro to Quantum Computing — LinkedIn Learning",
+        "Agile Software Development — LinkedIn Learning",
+        "Database Foundations — LinkedIn Learning",
+        "Intro to Telecommunications — LinkedIn Learning",
+      ].map((name) => ({
+        "@type": "EducationalOccupationalCredential",
+        name,
+        credentialCategory: "certificate",
+      })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Subarno Mondal (Rivu) Portfolio",
+      url: SITE_URL,
+      description:
+        "Interactive portfolio of Subarno Mondal — AI/ML Engineer & B.Tech CSE student at IEM Kolkata.",
+      author: { "@id": `${SITE_URL}/#person` },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#webpage`,
+      name: "Subarno Mondal (Rivu) — AI/ML Engineer & Software Developer Portfolio",
+      url: SITE_URL,
+      description:
+        "Personal portfolio showcasing Subarno Mondal's flagship AI/ML, desktop agent, browser automation, and web engineering projects.",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#person` },
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+      dateModified: new Date().toISOString(),
+      inLanguage: "en-IN",
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+        ],
+      },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/#projects`,
+      name: "Featured Projects by Subarno Mondal",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          item: {
+            "@type": "SoftwareSourceCode",
+            name: "CLIO",
+            description:
+              "Autonomous local desktop intelligence agent with a real-time Three.js 3D VRM VTuber avatar, FFT lip-sync, 7-day rolling memory, zero-GPU offline Regex privacy mode, and Playwright/yt-dlp automation.",
+            programmingLanguage: ["Python", "TypeScript"],
+            codeRepository: "https://github.com/subarnomondal/CLIO",
+            author: { "@id": `${SITE_URL}/#person` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          item: {
+            "@type": "SoftwareSourceCode",
+            name: "CursorPilot",
+            description:
+              "Autonomous AI Chromium browser built with Electron 35 reading live DOM via Chrome DevTools Protocol (no screenshots) for QA crawls, 7-stage security audits, and stdio MCP tool use.",
+            programmingLanguage: "TypeScript",
+            codeRepository: "https://github.com/subarnomondal/CursorPilot",
+            author: { "@id": `${SITE_URL}/#person` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          item: {
+            "@type": "SoftwareApplication",
+            name: "AI Virtual Interview Simulator",
+            applicationCategory: "EducationalApplication",
+            description:
+              "Multimodal interview coach pairing FER-2013 CNN facial emotion detection with Sentence Transformers semantic answer scoring and hybrid rule-based + Gemini API coaching (92% evaluation alignment). First Runner-Up at LTIMindtree Ideathon 2025.",
+            url: "https://github.com/subarnomondal",
+            author: { "@id": `${SITE_URL}/#person` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          item: {
+            "@type": "WebApplication",
+            name: "IronForge Gym",
+            applicationCategory: "BusinessApplication",
+            description:
+              "High-energy dark editorial fitness web app engineered with Next.js 14, Tailwind CSS, TypeScript, and Framer Motion.",
+            url: "https://ironforge-gym-eosin.vercel.app",
+            sameAs: "https://github.com/subarnomondal/ironforge-gym",
+            author: { "@id": `${SITE_URL}/#person` },
+          },
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Who is Subarno Mondal (Rivu)?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Subarno Mondal (nickname: Rivu) is a 4th-year B.Tech CSE (AI/ML) student at IEM Kolkata (2023–2027 batch) and First Runner-Up at the LTIMindtree Ideathon 2025 in the AI Domain.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What roles is Subarno Mondal open to?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "He is open to internships and entry-level roles in AI/ML Engineering, Software Engineering, Data Science, Backend, and Full-Stack Development.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are Subarno Mondal's flagship projects?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "CLIO (local Python desktop agent with 3D VRM VTuber avatar and zero-GPU privacy mode), CursorPilot (autonomous Electron 35 AI browser using CDP live DOM and MCP), AI Virtual Interview Simulator (92% alignment, LTIMindtree Runner-Up), and IronForge Gym (live Next.js 14 app).",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can recruiters or collaborators contact Subarno Mondal?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Fastest contact is WhatsApp (+91-8420224011, https://wa.me/918420224011), email (subarnomonda042@gmail.com), LinkedIn, GitHub (@subarnomondal), or X (@hiyoku016).",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -289,25 +394,17 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* ── Browser & search engine meta tags ── */}
-        {/* Chrome, Edge, Samsung Internet — toolbar / tab colour */}
-        <meta name="theme-color" content="#08090d" />
-        {/* Edge / IE tile colour */}
-        <meta name="msapplication-TileColor" content="#08090d" />
-        <meta name="msapplication-navbutton-color" content="#08090d" />
-        {/* Safari / iOS "Add to Home Screen" */}
-        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Subarno Mondal" />
-        {/* Firefox / generic */}
-        <meta name="color-scheme" content="dark" />
-        {/* Format detection — prevent iOS auto-linking numbers */}
         <meta name="format-detection" content="telephone=no" />
-
-        {/* ── JSON-LD structured data (all major search engines) ── */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPerson) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebsite) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebpage) }} />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Summary" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM Full Profile" />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
+        />
       </head>
       <body>{children}</body>
     </html>

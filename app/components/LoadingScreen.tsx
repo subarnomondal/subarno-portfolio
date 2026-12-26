@@ -15,8 +15,8 @@ export default function LoadingScreen() {
       return () => clearTimeout(doneNow);
     }
 
-    const openTimer = setTimeout(() => setPhase("open"), 550);
-    const doneTimer = setTimeout(() => setPhase("done"), 1150);
+    const openTimer = setTimeout(() => setPhase("open"), 260);
+    const doneTimer = setTimeout(() => setPhase("done"), 620);
     return () => {
       clearTimeout(openTimer);
       clearTimeout(doneTimer);

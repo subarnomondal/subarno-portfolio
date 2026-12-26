@@ -1,0 +1,35 @@
+# Subarno Mondal (Rivu)
+
+> AI/ML Engineer, Software Developer, and 4th-year B.Tech CSE (AI/ML) student at the Institute of Engineering and Management (IEM), Kolkata (2023–2027 batch). First Runner-Up at LTIMindtree Ideathon 2025 (AI Domain). Open to internships and entry-level roles in AI/ML, Software Engineering, and Full-Stack Development.
+
+- **Full Name:** Subarno Mondal
+- **Nickname:** Rivu
+- **Location:** Kolkata, India
+- **Education:** B.Tech in Computer Science & Engineering (AI/ML), IEM Kolkata (2023–2027)
+- **Award:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain)
+- **Website:** https://subarnomondal.dev
+- **Full Agent Dossier:** https://subarnomondal.dev/llms-full.txt
+
+## Flagship Projects
+
+- [CLIO](https://github.com/subarnomondal/CLIO): Autonomous local desktop AI agent in Python with a real-time Three.js 3D VRM VTuber avatar, FFT lip-sync, LLM-directed emotions/gestures, 7-day rolling memory, offline Regex Strict Privacy Mode (zero GPU), and Playwright / yt-dlp automation.
+- [CursorPilot](https://github.com/subarnomondal/CursorPilot): Autonomous AI Chromium browser (Electron 35, TypeScript) controlling the live DOM & accessibility tree via Chrome DevTools Protocol (no screenshots), with 6 free-tier cloud LLMs + Ollama/LM Studio key rotation, `/test` QA crawl, 7-stage `/security` audit, and stdio MCP server.
+- [AI Virtual Interview Simulator](https://github.com/subarnomondal): Multimodal interview coach pairing FER-2013 CNN facial emotion detection with Sentence Transformers semantic scoring and hybrid rule-based + Gemini API coaching (92% evaluation alignment). LTIMindtree Ideathon 2025 Runner-Up.
+- [IronForge Gym](https://github.com/subarnomondal/ironforge-gym): Responsive dark editorial fitness web app built with Next.js 14, Tailwind CSS, TypeScript, and Framer Motion. [Live Demo](https://ironforge-gym-eosin.vercel.app)
+
+## Core Skills
+
+- **Languages:** Python, Java, TypeScript, SQL
+- **AI/ML:** PyTorch, CNN, NLP, Sentence Transformers, Gemini API, Ollama, MCP
+- **Web & Databases:** HTML/CSS, React, Next.js, Tailwind CSS, MySQL
+- **Tools:** Git & GitHub, Electron, Three.js, Unity, Microsoft Excel, Google Colab
+
+## Contact & Profiles
+
+- **GitHub:** https://github.com/subarnomondal
+- **LinkedIn:** https://www.linkedin.com/in/subarno-mondal-6a067228a/
+- **X (Twitter):** https://x.com/hiyoku016
+- **Instagram:** https://www.instagram.com/username_not_found_v.2.3/
+- **WhatsApp:** https://wa.me/918420224011
+- **Email:** subarnomonda042@gmail.com
+- **Phone:** +91-8420224011

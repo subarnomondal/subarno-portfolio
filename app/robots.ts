@@ -1,52 +1,76 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
-// ── UPDATE THIS when you deploy ──────────────────────────────────────────
-const SITE_URL = "https://subarnomondal.dev";
-// ─────────────────────────────────────────────────────────────────────────
+// Set NEXT_PUBLIC_SITE_URL on Vercel/hosting to override without code changes
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://subarnomondal.dev";
 
 export default function robots(): MetadataRoute.Robots {
+  const approvedBots = [
+    // Traditional search & indexing
+    "Googlebot",
+    "Googlebot-Image",
+    "Googlebot-Video",
+    "Storebot-Google",
+    "bingbot",
+    "msnbot",
+    "adidxbot",
+    "BingPreview",
+    "YandexBot",
+    "YandexImages",
+    "Baiduspider",
+    "Baiduspider-image",
+    "DuckDuckBot",
+    "Applebot",
+    "Slurp",
+    "BraveBot",
+    "Qwantify",
+    // Social / link preview crawlers
+    "facebookexternalhit",
+    "LinkedInBot",
+    "Twitterbot",
+    "WhatsApp",
+    "TelegramBot",
+    "Slackbot",
+    "Discordbot",
+    "Pinterestbot",
+    // AI search, answer engines & agentic crawlers
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-Web",
+    "anthropic-ai",
+    "Google-Extended",
+    "GoogleOther",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Applebot-Extended",
+    "Meta-ExternalAgent",
+    "Meta-ExternalFetcher",
+    "FacebookBot",
+    "Amazonbot",
+    "cohere-ai",
+    "cohere-training-data-crawler",
+    "YouBot",
+    "CCBot",
+    "DuckAssistBot",
+    "MistralAI-User",
+    "Bytespider",
+    "Diffbot",
+    "PetalBot",
+  ];
+
   return {
     rules: [
-      // ── All crawlers (Google, Bing, Yahoo, DuckDuckGo, Yandex, Baidu, etc.) ──
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/_next/", "/private/"],
+        // Keep /_next/ allowed so search & AI renderers can fetch JS/CSS bundles
+        allow: ["/", "/llms.txt", "/llms-full.txt"],
+        disallow: ["/api/", "/private/"],
       },
-      // ── Google ──
-      { userAgent: "Googlebot",       allow: "/" },
-      { userAgent: "Googlebot-Image", allow: "/" },
-      { userAgent: "Googlebot-Video", allow: "/" },
-      { userAgent: "Storebot-Google", allow: "/" },
-      // ── Bing / Microsoft / Yahoo / DuckDuckGo (use Bing's index) ──
-      { userAgent: "bingbot",         allow: "/" },
-      { userAgent: "msnbot",          allow: "/" },
-      { userAgent: "adidxbot",        allow: "/" },
-      { userAgent: "BingPreview",     allow: "/" },
-      // ── Yandex ──
-      { userAgent: "YandexBot",       allow: "/" },
-      { userAgent: "YandexImages",    allow: "/" },
-      // ── Baidu ──
-      { userAgent: "Baiduspider",     allow: "/" },
-      { userAgent: "Baiduspider-image", allow: "/" },
-      // ── DuckDuckGo ──
-      { userAgent: "DuckDuckBot",     allow: "/" },
-      // ── Apple — used by Spotlight, Siri Suggestions, Safari Reader ──
-      { userAgent: "Applebot",        allow: "/" },
-      // ── Social / Preview crawlers ──
-      { userAgent: "facebookexternalhit", allow: "/" },
-      { userAgent: "LinkedInBot",     allow: "/" },
-      { userAgent: "Twitterbot",      allow: "/" },
-      { userAgent: "WhatsApp",        allow: "/" },
-      { userAgent: "TelegramBot",     allow: "/" },
-      { userAgent: "Slackbot",        allow: "/" },
-      { userAgent: "Discordbot",      allow: "/" },
-      // ── AI crawlers ──
-      { userAgent: "GPTBot",          allow: "/" },
-      { userAgent: "anthropic-ai",    allow: "/" },
-      { userAgent: "PerplexityBot",   allow: "/" },
-      { userAgent: "YouBot",          allow: "/" },
-      { userAgent: "cohere-ai",       allow: "/" },
+      ...approvedBots.map((userAgent) => ({
+        userAgent,
+        allow: ["/", "/llms.txt", "/llms-full.txt"],
+      })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

@@ -9,6 +9,7 @@ import TiltCard from "./components/TiltCard";
 import TypeWriter from "./components/TypeWriter";
 import HeroCitySvg from "./components/HeroCitySvg";
 import InterviewSimSvg from "./components/InterviewSimSvg";
+import ProjectMapSvg from "./components/ProjectMapSvg";
 import {
   LanguagesEmblem,
   AiMlEmblem,
@@ -22,6 +23,10 @@ const HeroScene = dynamic(() => import("./components/HeroScene"), {
 });
 
 const VTuberScene = dynamic(() => import("./components/VTuberScene"), {
+  ssr: false,
+});
+
+const RivuCompanion = dynamic(() => import("./components/RivuCompanion"), {
   ssr: false,
 });
 
@@ -117,7 +122,7 @@ const ABOUT = {
   university: "Institute of Engineering and Management, Kolkata",
   year: "4th Year (2023–2027)",
   stats: [
-    { number: "7.5", label: "CGPA / 10", accent: "var(--volt)" },
+    { number: "04", label: "Featured Builds", accent: "var(--volt)" },
     { number: "10+", label: "Certifications", accent: "var(--cyan)" },
     { number: "1ST", label: "Runner-Up · LTIMindtree", accent: "var(--coral)" },
   ],
@@ -174,9 +179,27 @@ interface MissionItem {
   image?: string;
   alt?: string;
   liveHologram?: boolean;
+  isMap?: boolean;
+  isEnd?: boolean;
 }
 
 const MISSIONS: MissionItem[] = [
+  {
+    code: "00",
+    date: "START HERE",
+    title: "Rivu's Project Map",
+    subtitle: "Guided Tour · Hosted by CLIO",
+    badge: "4 BUILDS",
+    accent: "var(--cyan)",
+    isMap: true,
+    desc: "Overview map linking Subarno 'Rivu' Mondal's flagship AI/ML, desktop agent, browser automation, and web builds from 2025 to 2026.",
+    highlights: [
+      "Click any sector pin above to jump straight to that mission",
+      "Or keep scrolling — CLIO explains every build step by step",
+    ],
+    tags: ["AI/ML", "Desktop Agents", "Web Apps", "Open Source"],
+    github: "https://github.com/subarnomondal",
+  },
   {
     code: "01",
     date: "AUG — DEC 2025",
@@ -254,6 +277,23 @@ const MISSIONS: MissionItem[] = [
     tags: ["TypeScript", "Electron", "Chromium", "CDP", "Ollama"],
     github: "https://github.com/subarnomondal/CursorPilot",
   },
+  {
+    code: "05",
+    date: "TOUR COMPLETE",
+    title: "Thanks for Visiting!",
+    subtitle: "End of Tour · Let's Build Together",
+    badge: "OUTRO",
+    accent: "var(--volt)",
+    isEnd: true,
+    desc: "You've seen all four builds — from multimodal AI/ML systems and Next.js web craft to local 3D desktop agents and autonomous browser security.",
+    highlights: [
+      "Open to AI/ML, Software Engineering & Full-Stack roles",
+      "Scroll down to Ask Questions directly via WhatsApp",
+      "Or replay the tour starting back at the Project Map",
+    ],
+    tags: ["2027 Batch", "IEM Kolkata", "Open to Work"],
+    github: "https://github.com/subarnomondal",
+  },
 ];
 
 const EDUCATION = [
@@ -261,7 +301,7 @@ const EDUCATION = [
     date: "2023 — 2027",
     title: "B.Tech in Computer Science & Engineering",
     org: "Institute of Engineering and Management, Kolkata",
-    desc: "CGPA: 7.5/10 · Specialisation in Artificial Intelligence and Machine Learning. Coursework includes database design, graph theory, cryptography, operating systems, and systems analysis.",
+    desc: "Specialisation in Artificial Intelligence and Machine Learning. Coursework includes database design, graph theory, cryptography, operating systems, and systems analysis.",
   },
   {
     date: "2022",
@@ -345,9 +385,11 @@ const SOCIALS = [
 
 export default function Home() {
   const heroProgressRef = useRef(0);
+  const swipeStartX = useRef<number | null>(null);
   const [activeSection, setActiveSection] = useState("hero");
-  const [scrollPct, setScrollPct] = useState(0);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [warpingTop, setWarpingTop] = useState(false);
+  const [missionIdx, setMissionIdx] = useState(0);
   const [stepIdx, setStepIdx] = useState(0);
   const [answers, setAnswers] = useState({ name: "", email: "", message: "" });
   const [formNotice, setFormNotice] = useState<{ text: string; url?: string } | null>(null);
@@ -389,13 +431,63 @@ export default function Home() {
     setFormNotice(null);
   };
 
+  const jumpToMission = (index: number) => {
+    const clamped = Math.max(0, Math.min(MISSIONS.length - 1, index));
+    setMissionIdx(clamped);
+    const stage = document.getElementById("projects");
+    if (!stage) return;
+    const maxScroll = Math.max(stage.offsetHeight - window.innerHeight, 0);
+    // Land dead-center inside slice `clamped` so ScrollEngine and CLIO stay locked 1:1
+    const ratio = (clamped + 0.5) / MISSIONS.length;
+    const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: stageTop + maxScroll * ratio, behavior: "smooth" });
+  };
+
+  const activeMission = MISSIONS[missionIdx];
+
+  const onMissionTouchStart = (e: React.TouchEvent) => {
+    swipeStartX.current = e.touches[0]?.clientX ?? null;
+  };
+  const onMissionTouchEnd = (e: React.TouchEvent) => {
+    if (swipeStartX.current === null) return;
+    const dx = (e.changedTouches[0]?.clientX ?? swipeStartX.current) - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(dx) < 48) return;
+    jumpToMission(dx < 0 ? missionIdx + 1 : missionIdx - 1);
+  };
+
+  const handleBackToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (warpingTop) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    setWarpingTop(true);
+    window.setTimeout(() => {
+      document.documentElement.dataset.warpJump = "1";
+      window.scrollTo({ top: 0, behavior: "instant" });
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          delete document.documentElement.dataset.warpJump;
+        });
+      });
+    }, 150);
+    window.setTimeout(() => {
+      setWarpingTop(false);
+    }, 460);
+  };
+
   return (
     <>
       <LoadingScreen />
+      <div className={`warp-top${warpingTop ? " is-active" : ""}`} aria-hidden="true" />
+      <RivuCompanion />
       <ScrollEngine
         heroProgressRef={heroProgressRef}
         onActiveSection={setActiveSection}
-        onPercentChange={setScrollPct}
+        onMissionStep={setMissionIdx}
+        missionCount={MISSIONS.length}
       />
 
       {/* ━━━━━━━━━━━ FIXED HUD NAVBAR ━━━━━━━━━━━ */}
@@ -461,10 +553,25 @@ export default function Home() {
             <span className="chapter-rail__bar" aria-hidden="true" />
           </a>
         ))}
-        <span className="chapter-rail__pct" aria-live="polite">
-          {String(scrollPct).padStart(2, "0")}%
+        <span className="chapter-rail__pct" data-scroll-pct aria-live="polite">
+          00%
         </span>
       </aside>
+
+      {/* ━━━━━━━━━━━ MOBILE THUMB HUD BAR ━━━━━━━━━━━ */}
+      <nav className="mobile-hud" aria-label="Mobile section navigation">
+        {CHAPTERS.map((c) => (
+          <a
+            key={c.id}
+            href={`#${c.id}`}
+            className={`mobile-hud__btn ${activeSection === c.id ? "is-active" : ""}`}
+            aria-label={`Jump to ${c.label}`}
+          >
+            {c.code}
+          </a>
+        ))}
+        <span className="mobile-hud__pct" data-scroll-pct>00%</span>
+      </nav>
 
       <main id="main-content">
         {/* ━━━━━━━━━━━ CHAPTER 00 — PINNED HERO ZOOM-PORTAL ━━━━━━━━━━━ */}
@@ -548,12 +655,24 @@ export default function Home() {
           aria-hidden="true"
         >
           <div className="ticker-strip ticker-strip--volt">
-            {"AI / ML // COMPUTER VISION // NLP // PYTORCH // SENTENCE TRANSFORMERS // GEMINI API // FULL-STACK // "}
-            {"AI / ML // COMPUTER VISION // NLP // PYTORCH // SENTENCE TRANSFORMERS // GEMINI API // FULL-STACK // "}
+            <div className="ticker-track ticker-track--left">
+              <span>
+                {"AI / ML // COMPUTER VISION // NLP // PYTORCH // SENTENCE TRANSFORMERS // GEMINI API // FULL-STACK // "}
+              </span>
+              <span>
+                {"AI / ML // COMPUTER VISION // NLP // PYTORCH // SENTENCE TRANSFORMERS // GEMINI API // FULL-STACK // "}
+              </span>
+            </div>
           </div>
           <div className="ticker-strip ticker-strip--dark">
-            {"LTIMINDTREE 1ST RUNNER-UP // IEM KOLKATA 2027 // 92% ALIGNMENT // OPEN TO INTERNSHIPS // "}
-            {"LTIMINDTREE 1ST RUNNER-UP // IEM KOLKATA 2027 // 92% ALIGNMENT // OPEN TO INTERNSHIPS // "}
+            <div className="ticker-track ticker-track--right">
+              <span>
+                {"LTIMINDTREE 1ST RUNNER-UP // IEM KOLKATA 2027 // 92% ALIGNMENT // OPEN TO INTERNSHIPS // "}
+              </span>
+              <span>
+                {"LTIMINDTREE 1ST RUNNER-UP // IEM KOLKATA 2027 // 92% ALIGNMENT // OPEN TO INTERNSHIPS // "}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -597,7 +716,7 @@ export default function Home() {
                   <div className="dossier-portrait__scan" aria-hidden="true" />
                   <div className="dossier-portrait__meta">
                     <span>CSE · AI/ML</span>
-                    <span>2023—2027</span>
+                    <span>DOB 28.12.2004</span>
                   </div>
                 </div>
               </div>
@@ -706,7 +825,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━ CHAPTER 03 — HORIZONTAL TIMELINE MISSIONS ━━━━━━━━━━━ */}
+        {/* ━━━━━━━━━━━ CHAPTER 03 — ONE-AT-A-TIME GUIDED MISSION SPOTLIGHT ━━━━━━━━━━━ */}
         <section
           className="mission-stage"
           id="projects"
@@ -716,118 +835,158 @@ export default function Home() {
         >
           <div className="mission-pin">
             <div className="arsenal-bg-num" aria-hidden="true">03</div>
-            <VTuberScene />
 
-            <div className="wrap mission-head-row">
-              <div>
-                <p className="kicker">
-                  <span className="kicker__idx">03 //</span> Mission Timeline · 2025—2026
-                </p>
-                <h2 className="chapter-heading" id="projects-heading">
-                  Field <span className="chapter-heading--stroke">Missions</span>
-                </h2>
-              </div>
-              <Image
-                src="/svg/signal-wave.svg"
-                alt=""
-                width={320}
-                height={55}
-                unoptimized
-                className="mission-wave"
-                aria-hidden="true"
-              />
-            </div>
+            <div className="wrap mission-spotlight-layout">
+              <div
+                className="mission-spotlight-col"
+                onTouchStart={onMissionTouchStart}
+                onTouchEnd={onMissionTouchEnd}
+              >
+                <div className="mission-head-compact">
+                  <p className="kicker">
+                    <span className="kicker__idx">03 //</span> Mission Map · 2025—2026
+                  </p>
+                  <h2 className="chapter-heading" id="projects-heading">
+                    Field <span className="chapter-heading--stroke">Missions</span>
+                  </h2>
+                </div>
 
-            <div className="mission-viewport">
-              <div className="mission-track" data-h-track>
-                <div className="mission-spine" aria-hidden="true" />
-                {MISSIONS.map((m) => (
-                  <div
-                    key={m.code}
-                    className="mission-stop"
-                    data-h-card
-                    style={{ ["--card-accent" as string]: m.accent }}
+                <nav className="mission-steps" aria-label="Mission timeline steps">
+                  {MISSIONS.map((m, idx) => (
+                    <button
+                      key={m.code}
+                      type="button"
+                      className={`mission-step-btn ${idx === missionIdx ? "is-active" : ""}`}
+                      style={{ ["--step-accent" as string]: m.accent }}
+                      onClick={() => jumpToMission(idx)}
+                      aria-current={idx === missionIdx ? "step" : undefined}
+                    >
+                      <span className="mission-step-btn__dot" aria-hidden="true" />
+                      <span>{m.code}</span>
+                    </button>
+                  ))}
+                </nav>
+
+                <TiltCard className="mission-single-card" maxTilt={3}>
+                  <article
+                    key={activeMission.code}
+                    className="mission-single-inner"
+                    style={{ ["--card-accent" as string]: activeMission.accent }}
+                    aria-label={activeMission.title}
                   >
-                    <div className="mission-stop__axis">
-                      <span className="mission-stop__node" aria-hidden="true" />
-                      <time className="mission-stop__date">{m.date}</time>
+                    <div className="mission-single-visual">
+                      {activeMission.isMap ? (
+                        <ProjectMapSvg onJump={jumpToMission} />
+                      ) : activeMission.isEnd ? (
+                        <div className="mission-end-banner">
+                          <span className="mission-end-banner__tag">TOUR // 05 OF 05 COMPLETE</span>
+                          <p className="mission-end-banner__big">
+                            READY TO <span>BUILD?</span>
+                          </p>
+                          <div className="mission-end-banner__actions">
+                            <a href="#contact" className="btn-volt">
+                              Ask on WhatsApp →
+                            </a>
+                            <button
+                              type="button"
+                              className="btn-outline-cyan"
+                              onClick={() => jumpToMission(0)}
+                            >
+                              Replay Map ↺
+                            </button>
+                          </div>
+                        </div>
+                      ) : activeMission.liveHologram ? (
+                        <InterviewSimSvg />
+                      ) : (
+                        <Image
+                          src={activeMission.image!}
+                          alt={activeMission.alt!}
+                          fill
+                          unoptimized
+                          sizes="(max-width: 1023px) 100vw, 640px"
+                          className="gh-card__img"
+                        />
+                      )}
+                      <span className="gh-card__code">
+                        {activeMission.isMap
+                          ? "MAP // 00"
+                          : activeMission.isEnd
+                            ? "OUTRO // 05"
+                            : `MISSION // ${activeMission.code}`}
+                      </span>
+                      <span className="gh-card__stars">
+                        {activeMission.stars ? `★ ${activeMission.stars}` : activeMission.badge}
+                      </span>
                     </div>
 
-                    <TiltCard className="mission-tl-card" maxTilt={4}>
-                      <article aria-label={m.title}>
-                        <div className="mission-tl-card__visual">
-                          {m.liveHologram ? (
-                            <InterviewSimSvg />
-                          ) : (
-                            <Image
-                              src={m.image!}
-                              alt={m.alt!}
-                              fill
-                              unoptimized
-                              sizes="(max-width: 900px) 100vw, 500px"
-                              className="gh-card__img"
-                            />
+                    <div className="mission-tl-card__body">
+                      <div className="mission-tl-card__meta">
+                        <span>{activeMission.subtitle}</span>
+                        <time className="mission-stop__date">{activeMission.date}</time>
+                      </div>
+                      <h3 className="mission-tl-card__title">{activeMission.title}</h3>
+                      <p className="mission-tl-card__desc">{activeMission.desc}</p>
+                      <ul className="mission-highlights" role="list">
+                        {activeMission.highlights.map((h) => (
+                          <li key={h}>{h}</li>
+                        ))}
+                      </ul>
+                      <div className="mission-tl-card__foot">
+                        <ul className="mission-tags" role="list" aria-label="Technologies used">
+                          {activeMission.tags.slice(0, 4).map((t) => (
+                            <li key={t}>{t}</li>
+                          ))}
+                        </ul>
+                        <div className="gh-card__links">
+                          <a
+                            href={activeMission.github}
+                            className="gh-card__link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            GitHub →
+                          </a>
+                          {activeMission.live && (
+                            <a
+                              href={activeMission.live}
+                              className="gh-card__link gh-card__link--live"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Live ↗
+                            </a>
                           )}
-                          <span className="gh-card__code">MISSION // {m.code}</span>
-                          <span className="gh-card__stars">
-                            {m.stars ? `★ ${m.stars}` : m.badge}
-                          </span>
                         </div>
+                      </div>
+                    </div>
+                  </article>
+                </TiltCard>
 
-                        <div className="mission-tl-card__body">
-                          <div className="mission-tl-card__meta">
-                            <span>{m.subtitle}</span>
-                            {m.stars && <span className="mission-tl-card__badge">{m.badge}</span>}
-                          </div>
-                          <h3 className="mission-tl-card__title">{m.title}</h3>
-                          <p className="mission-tl-card__desc">{m.desc}</p>
-                          <ul className="mission-highlights" role="list">
-                            {m.highlights.map((h) => (
-                              <li key={h}>{h}</li>
-                            ))}
-                          </ul>
-                          <div className="mission-tl-card__foot">
-                            <ul className="mission-tags" role="list" aria-label="Technologies used">
-                              {m.tags.slice(0, 4).map((t) => (
-                                <li key={t}>{t}</li>
-                              ))}
-                            </ul>
-                            <div className="gh-card__links">
-                              <a
-                                href={m.github}
-                                className="gh-card__link"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                GitHub →
-                              </a>
-                              {m.live && (
-                                <a
-                                  href={m.live}
-                                  className="gh-card__link gh-card__link--live"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                >
-                                  Live ↗
-                                </a>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      </article>
-                    </TiltCard>
+                <div className="mission-nav-bar">
+                  <button
+                    type="button"
+                    className="btn-wizard-back"
+                    disabled={missionIdx === 0}
+                    onClick={() => jumpToMission(missionIdx - 1)}
+                  >
+                    ← Prev
+                  </button>
+                  <div className="arsenal-meter">
+                    <div className="arsenal-meter__fill" />
                   </div>
-                ))}
+                  <button
+                    type="button"
+                    className="btn-wizard-back"
+                    disabled={missionIdx === MISSIONS.length - 1}
+                    onClick={() => jumpToMission(missionIdx + 1)}
+                  >
+                    Next →
+                  </button>
+                </div>
               </div>
             </div>
-
-            <div className="wrap arsenal-rail-foot" aria-hidden="true">
-              <span className="arsenal-rail-note">Scroll timeline ▸</span>
-              <div className="arsenal-meter">
-                <div className="arsenal-meter__fill" />
-              </div>
-              <span className="arsenal-rail-note">2025 — 2026</span>
-            </div>
+            <VTuberScene activeIdx={missionIdx} />
           </div>
         </section>
 
@@ -1130,7 +1289,9 @@ export default function Home() {
               Next.js
             </a>
           </span>
-          <a href="#hero">Back to top ↑</a>
+          <a href="#hero" onClick={handleBackToTop}>
+            Back to top ↑
+          </a>
         </div>
       </footer>
     </>

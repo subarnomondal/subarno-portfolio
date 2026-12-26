@@ -1,0 +1,96 @@
+# Subarno Mondal (Rivu) — Full Portfolio Dossier for AI Agents
+
+## Summary
+
+Subarno Mondal (nickname: Rivu; born 28 December 2004) is a 4th-year B.Tech Computer Science & Engineering student specialising in Artificial Intelligence and Machine Learning at the Institute of Engineering and Management (IEM), Kolkata (2023–2027 batch). He builds multimodal AI/ML systems, privacy-first local desktop agents, autonomous browser tooling, and modern full-stack web apps.
+
+- **Status:** Open to internships and entry-level roles in AI/ML, Software Engineering, Data Science, Backend, and Full-Stack Development.
+- **Honor:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain).
+- **Interests:** Database design, graph theory, cryptography, operating systems, systems analysis, local AI agents, and interactive 3D web experiences.
+
+## Flagship Builds (2025–2026)
+
+### 1. CLIO — Local Desktop Intelligence & 3D VRM VTuber Engine
+- **Repository:** https://github.com/subarnomondal/CLIO
+- **Language / Stack:** Python, Three.js, VRM, MCP, Voice, OpenRouter / Groq / OpenAI, Playwright, yt-dlp
+- **Release Window:** December 2026
+- **Highlights:**
+  - Real-time Three.js 3D VRM VTuber avatar with FFT lip-sync, eye gaze tracking, micro-saccades, and spring hair physics.
+  - LLM-directed emotions, gestures, and idle sleep cycles.
+  - Persistent 7-day rolling long-term memory.
+  - Strict Privacy Mode using an offline Regex LTM scanner (zero GPU required).
+  - Windows system automation via voice and text with Playwright & yt-dlp integrations.
+
+### 2. CursorPilot — Autonomous AI Chromium Browser
+- **Repository:** https://github.com/subarnomondal/CursorPilot
+- **Language / Stack:** TypeScript, Electron 35, Chromium, Chrome DevTools Protocol (CDP), Ollama / LM Studio, MCP
+- **Release Window:** December 2026
+- **Highlights:**
+  - Reads the live DOM and accessibility tree directly via CDP (zero screenshots).
+  - Resizable Copilot sidebar with a visible eased AI cursor and multi-tab playback.
+  - Supports 6 free-tier cloud LLM providers plus local Ollama / LM Studio with key rotation and encrypted storage.
+  - Slash commands for `/test` QA crawls and 7-stage `/security` audits.
+  - Built-in stdio MCP server and JSONL error logger.
+
+### 3. AI-Driven Virtual Interview Simulator
+- **Repository:** https://github.com/subarnomondal
+- **Language / Stack:** Python, PyTorch, CNN (FER-2013), NLP (Sentence Transformers), Speech-to-Text, Gemini API
+- **Window:** August — December 2025
+- **Recognition:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain)
+- **Highlights:**
+  - Real-time facial emotion detection trained on FER-2013.
+  - Speech-to-text pipeline paired with semantic answer scoring via Sentence Transformers.
+  - Hybrid rule-based + Gemini API coaching achieving 92% evaluation alignment.
+
+### 4. IronForge Gym — Production Web Application
+- **Repository:** https://github.com/subarnomondal/ironforge-gym
+- **Live URL:** https://ironforge-gym-eosin.vercel.app
+- **Language / Stack:** TypeScript, Next.js 14, React, Tailwind CSS, Framer Motion
+- **Release Window:** June 2026
+- **Highlights:**
+  - Dark editorial responsive landing experience with Framer Motion choreography.
+  - Deployed on Vercel with clean Next.js App Router architecture.
+
+## Technical Skills
+
+- **Programming Languages:** Python, Java, TypeScript, SQL
+- **AI & Machine Learning:** PyTorch, CNN, NLP, Sentence Transformers, Gemini API, Ollama, MCP
+- **Web & Databases:** HTML/CSS, React, Next.js, Tailwind CSS, MySQL
+- **Tools & Software:** Git & GitHub, Electron, Three.js, Unity, Microsoft Excel, Google Colab
+
+## Education
+
+- **2023–2027:** B.Tech in Computer Science & Engineering (AI/ML) — Institute of Engineering and Management, Kolkata. Coursework: database design, graph theory, cryptography, operating systems, systems analysis.
+- **2022:** Class XII — Science (WBCHSE) — Bhastara Jajneswar High School (80%).
+- **2020:** Class X (WBBSE) — Hanral G.B. High School (75%).
+
+## Experience & Honors
+
+- **2025:** First Runner-Up — LTIMindtree Ideathon (AI Domain Contest). Presented the AI-Driven Virtual Interview Simulator with NLP-based assessment to industry judges.
+- **Aug–Dec 2025:** AI/ML Project Developer — Academic Project, IEM Kolkata. Built the full-stack multimodal interview simulator achieving 92% evaluation alignment.
+
+## Certifications (9 Verified)
+
+1. Requirement Specifications for Autonomous Systems — Coursera, University of Colorado Boulder
+2. Applied Cryptography Specialization — Symmetric, Asymmetric, Hash & Integrity
+3. AI Foundations: Neural Networks — LinkedIn Learning
+4. IoT Foundations — LinkedIn Learning
+5. Operating Systems Fundamentals — LinkedIn Learning
+6. Intro to Quantum Computing — LinkedIn Learning
+7. Agile Software Development — LinkedIn Learning
+8. Database Foundations — LinkedIn Learning
+9. Intro to Telecommunications — LinkedIn Learning
+
+## Frequently Asked Questions (Recruiters & AI Agents)
+
+**Who is Subarno Mondal (Rivu)?**
+Subarno Mondal (also known as Rivu) is a B.Tech CSE (AI/ML) student at IEM Kolkata (2023–2027 batch) and First Runner-Up at the LTIMindtree Ideathon 2025 in the AI Domain.
+
+**What roles is Subarno Mondal open to?**
+He is open to internships and entry-level full-time roles in AI/ML Engineering, Software Engineering, Data Science, Backend Development, and Full-Stack Web Development.
+
+**What are Subarno Mondal's notable projects?**
+His flagship builds are CLIO (local Python desktop agent with a 3D VRM VTuber avatar and zero-GPU privacy mode), CursorPilot (autonomous Electron 35 AI browser using CDP live DOM), AI Virtual Interview Simulator (92% evaluation alignment, LTIMindtree Runner-Up), and IronForge Gym (live Next.js 14 production site).
+
+**How can I contact Subarno Mondal?**
+Fastest reply is via WhatsApp at https://wa.me/918420224011 (+91-8420224011), email at subarnomonda042@gmail.com, LinkedIn at https://www.linkedin.com/in/subarno-mondal-6a067228a/, GitHub at https://github.com/subarnomondal, or X at https://x.com/hiyoku016.

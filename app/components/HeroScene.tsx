@@ -35,7 +35,7 @@ export default function HeroScene({ scrollProgressRef }: HeroSceneProps) {
       alpha: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -159,10 +159,10 @@ export default function HeroScene({ scrollProgressRef }: HeroSceneProps) {
     };
     window.addEventListener("resize", onResize, { passive: true });
 
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const renderFrame = () => {
-      const elapsed = prefersReduced ? 0 : clock.getElapsedTime();
+      const elapsed = prefersReduced ? 0 : (performance.now() - startTime) / 1000;
       const targetP = scrollProgressRef.current;
       smoothP += (targetP - smoothP) * 0.12;
 
@@ -204,21 +204,35 @@ export default function HeroScene({ scrollProgressRef }: HeroSceneProps) {
       animate();
     }
 
-    const handleVisibility = () => {
+    let inView = true;
+    const syncRun = () => {
       if (prefersReduced) return;
-      if (document.hidden) {
-        running = false;
-        cancelAnimationFrame(raf);
-      } else {
+      const shouldRun = !document.hidden && inView;
+      if (shouldRun && !running) {
         running = true;
         animate();
+      } else if (!shouldRun && running) {
+        running = false;
+        cancelAnimationFrame(raf);
       }
     };
+    const handleVisibility = syncRun;
     document.addEventListener("visibilitychange", handleVisibility);
+
+    // Pause hero WebGL completely when scrolled past #hero
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        syncRun();
+      },
+      { rootMargin: "150px 0px" }
+    );
+    io.observe(container);
 
     return () => {
       running = false;
       cancelAnimationFrame(raf);
+      io.disconnect();
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", handleVisibility);

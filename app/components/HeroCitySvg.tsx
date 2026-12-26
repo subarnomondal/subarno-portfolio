@@ -122,16 +122,16 @@ export default function HeroCitySvg() {
 
       {/* ── LAYER 2: SWEEPING CYAN SEARCHLIGHTS ── */}
       <g className="hc-beams-layer">
-        <g className="hc-beam-1" transform-origin="965 510">
+        <g className="hc-beam-1">
           <polygon points="955,510 980,510 620,0 440,0" fill="url(#hc-beam)" />
         </g>
-        <g className="hc-beam-2" transform-origin="1040 500">
+        <g className="hc-beam-2">
           <polygon points="1030,500 1054,500 845,0 690,0" fill="url(#hc-beam)" />
         </g>
-        <g className="hc-beam-3" transform-origin="1165 490">
+        <g className="hc-beam-3">
           <polygon points="1156,490 1178,490 1135,0 990,0" fill="url(#hc-beam)" />
         </g>
-        <g className="hc-beam-4" transform-origin="1280 480">
+        <g className="hc-beam-4">
           <polygon points="1272,480 1292,480 1440,0 1300,0" fill="url(#hc-beam)" />
         </g>
       </g>
