@@ -270,6 +270,14 @@ export const SkillChipIcon = ({ name }: { name: string }) => {
           <circle cx="18" cy="13" r="1" fill="currentColor" stroke="none" />
         </svg>
       );
+    case "Coding for Fun":
+      return (
+        <svg {...iconProps}>
+          <polyline points="8 7 3 12 8 17" />
+          <polyline points="16 7 21 12 16 17" />
+          <line x1="14" y1="5" x2="10" y2="19" />
+        </svg>
+      );
     case "Node.js":
     case "Express":
     case "Socket.IO":

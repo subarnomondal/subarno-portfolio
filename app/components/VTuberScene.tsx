@@ -97,7 +97,7 @@ const INTROS: IntroLine[] = [
   {
     code: "04",
     title: "CursorPilot",
-    line: "Stop 04: CursorPilot — an Electron 35 AI browser reading live DOM via CDP (no screenshots!) to run QA crawls, 7-stage security audits, and MCP tools.",
+    line: "Stop 04: CursorPilot — a Windows-ready Electron 35 AI browser reading live DOM via CDP (no screenshots!) to run QA crawls, 7-stage security audits, and MCP tools.",
     clip: "Thinking",
     thumb: "/project-cursorpilot.jpg",
     yaw: -0.26,

@@ -123,19 +123,20 @@ const SECTOR_META: Record<string, { label: string; fx: string }> = {
   hero: { label: "00 // INTRO", fx: "warp" },
   about: { label: "01 // DOSSIER", fx: "slash" },
   skills: { label: "02 // ARSENAL", fx: "shutter" },
-  hobbies: { label: "OFF-DUTY // HOBBIES", fx: "glitch" },
-  projects: { label: "03 // MISSION", fx: "zoom" },
-  education: { label: "04 // ARCHIVE", fx: "paper" },
-  contact: { label: "05 // UPLINK", fx: "signal" },
+  hobbies: { label: "03 // HOBBIES", fx: "glitch" },
+  projects: { label: "04 // MISSION", fx: "zoom" },
+  education: { label: "05 // ARCHIVE", fx: "paper" },
+  contact: { label: "06 // UPLINK", fx: "signal" },
 };
 
 const CHAPTERS = [
   { id: "hero", code: "00", label: "Intro" },
   { id: "about", code: "01", label: "Dossier" },
   { id: "skills", code: "02", label: "Arsenal" },
-  { id: "projects", code: "03", label: "Mission" },
-  { id: "education", code: "04", label: "Archive" },
-  { id: "contact", code: "05", label: "Uplink" },
+  { id: "hobbies", code: "03", label: "Hobbies" },
+  { id: "projects", code: "04", label: "Mission" },
+  { id: "education", code: "05", label: "Archive" },
+  { id: "contact", code: "06", label: "Uplink" },
 ];
 
 const ABOUT = {
@@ -231,30 +232,47 @@ const HOBBIES = [
   {
     code: "01",
     title: "Reading Books",
+    mood: "DEEP FOCUS",
     note: "Stories, big ideas & quiet deep-focus sessions.",
     accent: "var(--volt)",
-    glow: "rgba(216, 255, 42, 0.18)",
+    glow: "rgba(216, 255, 42, 0.22)",
+    bars: [94, 82, 68],
   },
   {
     code: "02",
     title: "Watching Anime",
+    mood: "ART & MOTION",
     note: "Art direction, pacing & motion that inspires my UI.",
     accent: "var(--cyan)",
-    glow: "rgba(0, 240, 255, 0.18)",
+    glow: "rgba(0, 240, 255, 0.22)",
+    bars: [76, 96, 84],
   },
   {
     code: "03",
     title: "Listening to Music",
+    mood: "NIGHT FLOW",
     note: "Soundtracks that fuel late-night building streaks.",
     accent: "var(--coral)",
-    glow: "rgba(255, 42, 109, 0.18)",
+    glow: "rgba(255, 42, 109, 0.22)",
+    bars: [88, 86, 94],
   },
   {
     code: "04",
     title: "Gaming",
+    mood: "REFLEX & DESIGN",
     note: "Game worlds, mechanics & snappy interactive feel.",
     accent: "var(--volt)",
-    glow: "rgba(216, 255, 42, 0.18)",
+    glow: "rgba(216, 255, 42, 0.22)",
+    bars: [82, 90, 96],
+  },
+  {
+    code: "05",
+    title: "Coding for Fun",
+    mood: "SANDBOX LAB",
+    note: "Late-night experiments, tiny tools & weird ideas.",
+    accent: "var(--cyan)",
+    glow: "rgba(0, 240, 255, 0.22)",
+    bars: [92, 98, 90],
   },
 ];
 
@@ -356,20 +374,20 @@ const MISSIONS: MissionItem[] = [
     code: "04",
     date: "DEC 2026",
     title: "CursorPilot",
-    subtitle: "Electron 35 · Autonomous AI Browser",
-    badge: "NO SCREENSHOTS",
+    subtitle: "Electron 35 · Windows Installer & AI Browser",
+    badge: "WIN .EXE · NO SCREENSHOTS",
     accent: "var(--volt)",
     image: "/svg/project-cursorpilot.svg",
     alt: "Custom vector artwork representing CursorPilot autonomous AI Chromium browser agent",
     stars: 1,
-    desc: "Autonomous AI Chromium browser with a resizable Copilot sidebar and visible eased AI cursor—navigating, running QA crawls, and auditing security directly via live DOM and CDP.",
+    desc: "Autonomous AI Chromium browser for Windows desktop (NSIS .exe installer) with a resizable Copilot sidebar and visible eased AI cursor—navigating, running QA crawls, and auditing security directly via live DOM and CDP.",
     highlights: [
       "Live DOM & accessibility tree via Chrome DevTools Protocol",
       "6 free-tier cloud LLMs + Ollama / LM Studio with key rotation",
       "Slash commands: /test QA crawl & 7-stage /security audit",
-      "Stdio MCP server, multi-tab playback & JSONL error logger",
+      "Windows one-click .exe installer, stdio MCP & JSONL logs",
     ],
-    tags: ["TypeScript", "Electron", "Chromium", "CDP", "Ollama"],
+    tags: ["TypeScript", "Electron", "Windows", "CDP", "Ollama"],
     github: "https://github.com/subarnomondal/CursorPilot",
   },
   {
@@ -504,6 +522,8 @@ export default function Home() {
   const wheelLockUntilRef = useRef(0);
   const stepLockRef = useRef(0);
   const [skillIdx, setSkillIdx] = useState(0);
+  const [hobbyIdx, setHobbyIdx] = useState(0);
+  const [hobbyPaused, setHobbyPaused] = useState(false);
   const [missionIdx, setMissionIdx] = useState(0);
   const [archiveTab, setArchiveTab] = useState(0);
   const skillIdxRef = useRef(0);
@@ -595,6 +615,18 @@ export default function Home() {
     const stageTop = stage.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: stageTop + maxScroll * ratio, behavior: "smooth" });
   };
+
+  const activeHobby = HOBBIES[hobbyIdx];
+
+  // Gently cycle Hobbies spotlight while #hobbies is active (pauses on hover/tap or reduced motion)
+  useEffect(() => {
+    if (activeSection !== "hobbies" || hobbyPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      setHobbyIdx((i) => (i + 1) % HOBBIES.length);
+    }, 4000);
+    return () => window.clearInterval(id);
+  }, [activeSection, hobbyPaused]);
 
   const activeMission = MISSIONS[missionIdx];
 
@@ -1392,18 +1424,21 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━ INTERLUDE — DEDICATED HOBBIES BAND ━━━━━━━━━━━ */}
+        {/* ━━━━━━━━━━━ CHAPTER 03 — INTERACTIVE HOBBIES ENERGY DECK ━━━━━━━━━━━ */}
         <section
           className={`hobby-band${activeSection === "hobbies" ? " is-live" : ""}`}
           id="hobbies"
           data-scroll-stage="hobbies"
+          style={{ ["--hobby-accent" as string]: activeHobby.accent }}
           aria-labelledby="hobbies-heading"
+          onMouseEnter={() => setHobbyPaused(true)}
+          onMouseLeave={() => setHobbyPaused(false)}
         >
           <div className="wrap hobby-inner">
             <div className="hobby-head reveal">
               <div>
                 <p className="kicker">
-                  <span className="kicker__idx">OFF-DUTY //</span> Beyond the Terminal
+                  <span className="kicker__idx">03 //</span> Beyond the Terminal
                 </p>
                 <h2 className="chapter-heading" id="hobbies-heading">
                   Hobbies &amp; <span className="chapter-heading--stroke">Fuel</span>
@@ -1414,35 +1449,116 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hobby-grid">
-              {HOBBIES.map((h, i) => (
-                <TiltCard
-                  key={h.code}
-                  className={`hobby-tile reveal reveal-delay-${Math.min(i + 1, 3)}`}
-                  maxTilt={6}
-                  glowColor={h.glow}
-                >
-                  <div
-                    className="hobby-tile__inner"
-                    style={{ ["--hobby-accent" as string]: h.accent }}
-                  >
-                    <div className="hobby-tile__top">
-                      <span className="hobby-tile__code">MODE // {h.code}</span>
-                      <span className="hobby-tile__icon" aria-hidden="true">
+            <div className="hobby-deck">
+              <div className="hobby-selector" role="tablist" aria-label="Choose a hobby">
+                {HOBBIES.map((h, i) => {
+                  const isOn = i === hobbyIdx;
+                  return (
+                    <button
+                      key={h.code}
+                      type="button"
+                      role="tab"
+                      aria-selected={isOn}
+                      className={`hobby-sel-btn${isOn ? " is-active" : ""}`}
+                      style={{ ["--hobby-accent" as string]: h.accent }}
+                      onClick={() => {
+                        setHobbyPaused(true);
+                        setHobbyIdx(i);
+                      }}
+                      onMouseEnter={() => setHobbyIdx(i)}
+                    >
+                      <span className="hobby-sel-btn__code">{h.code}</span>
+                      <span className="hobby-sel-btn__icon" aria-hidden="true">
                         <SkillChipIcon name={h.title} />
                       </span>
-                    </div>
-                    <h3 className="hobby-tile__title">{h.title}</h3>
-                    <p className="hobby-tile__note">{h.note}</p>
-                    <span className="hobby-tile__bar" aria-hidden="true" />
+                      <span className="hobby-sel-btn__text">
+                        <strong>{h.title}</strong>
+                        <small>{h.mood}</small>
+                      </span>
+                      <span className="hobby-sel-btn__arrow" aria-hidden="true">→</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <TiltCard
+                className="hobby-arena"
+                maxTilt={6}
+                glowColor={activeHobby.glow}
+              >
+                <div
+                  key={activeHobby.code}
+                  className="hobby-arena__inner"
+                  role="tabpanel"
+                  style={{ ["--hobby-accent" as string]: activeHobby.accent }}
+                >
+                  <span className="hobby-arena__ghost" aria-hidden="true">
+                    {activeHobby.code}
+                  </span>
+
+                  <div className="hobby-arena__orb" aria-hidden="true">
+                    <span className="hobby-orb__ring hobby-orb__ring--a" />
+                    <span className="hobby-orb__ring hobby-orb__ring--b" />
+                    <span className="hobby-orb__core">
+                      <SkillChipIcon name={activeHobby.title} />
+                    </span>
                   </div>
-                </TiltCard>
-              ))}
+
+                  <div className="hobby-arena__copy">
+                    <span className="hobby-arena__tag">
+                      MODE // {activeHobby.code} · {activeHobby.mood}
+                    </span>
+                    <h3 className="hobby-arena__title">{activeHobby.title}</h3>
+                    <p className="hobby-arena__note">{activeHobby.note}</p>
+
+                    <div className="hobby-stats" aria-label="Energy profile">
+                      {(["FOCUS", "CREATIVITY", "FLOW"] as const).map((label, idx) => (
+                        <div key={label} className="hobby-stat">
+                          <span className="hobby-stat__label">{label}</span>
+                          <div className="hobby-stat__track">
+                            <span
+                              className="hobby-stat__fill"
+                              style={{ width: `${activeHobby.bars[idx]}%` }}
+                            />
+                          </div>
+                          <span className="hobby-stat__val">{activeHobby.bars[idx]}%</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="hobby-arena__nav">
+                      <button
+                        type="button"
+                        className="btn-wizard-back"
+                        onClick={() => {
+                          setHobbyPaused(true);
+                          setHobbyIdx((i) => (i - 1 + HOBBIES.length) % HOBBIES.length);
+                        }}
+                      >
+                        ← Prev
+                      </button>
+                      <span className="hobby-arena__count">
+                        {activeHobby.code} / 0{HOBBIES.length}
+                      </span>
+                      <button
+                        type="button"
+                        className="btn-wizard-back"
+                        onClick={() => {
+                          setHobbyPaused(true);
+                          setHobbyIdx((i) => (i + 1) % HOBBIES.length);
+                        }}
+                      >
+                        Next →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </TiltCard>
             </div>
           </div>
         </section>
 
-        {/* ━━━━━━━━━━━ CHAPTER 03 — ONE-AT-A-TIME GUIDED MISSION SPOTLIGHT ━━━━━━━━━━━ */}
+        {/* ━━━━━━━━━━━ CHAPTER 04 — ONE-AT-A-TIME GUIDED MISSION SPOTLIGHT ━━━━━━━━━━━ */}
         <section
           className={`mission-stage${activeSection === "projects" ? " is-live" : ""}`}
           id="projects"
@@ -1455,7 +1571,7 @@ export default function Home() {
           aria-labelledby="projects-heading"
         >
           <div className="mission-pin">
-            <div className="arsenal-bg-num" aria-hidden="true">03</div>
+            <div className="arsenal-bg-num" aria-hidden="true">04</div>
 
             <div className="wrap mission-spotlight-layout">
               <div
@@ -1465,7 +1581,7 @@ export default function Home() {
               >
                 <div className="mission-head-compact">
                   <p className="kicker">
-                    <span className="kicker__idx">03 //</span> Mission Map · 2025—2026
+                    <span className="kicker__idx">04 //</span> Mission Map · 2025—2026
                   </p>
                   <h2 className="chapter-heading" id="projects-heading">
                     Field <span className="chapter-heading--stroke">Missions</span>
@@ -1658,7 +1774,7 @@ export default function Home() {
           <div className="wrap">
             <div className="archive-head-row reveal">
               <div>
-                <p className="kicker kicker--dark">04 // Field Archive</p>
+                <p className="kicker kicker--dark">05 // Field Archive</p>
                 <h2 className="chapter-heading chapter-heading--dark" id="education-heading">
                   {archiveTab === 0 ? "Education & Experience" : "Verified Certifications"}
                 </h2>
@@ -1779,7 +1895,7 @@ export default function Home() {
           <div className="wrap">
             <div className="reveal">
               <p className="kicker">
-                <span className="kicker__idx">05 //</span> Ask Questions
+                <span className="kicker__idx">06 //</span> Ask Questions
               </p>
               <h2 className="chapter-heading" id="contact-heading">
                 Ask <span className="chapter-heading--stroke">Questions</span>

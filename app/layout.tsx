@@ -306,7 +306,7 @@ const jsonLdGraph = {
             "@type": "SoftwareSourceCode",
             name: "CursorPilot",
             description:
-              "Autonomous AI Chromium browser built with Electron 35 reading live DOM via Chrome DevTools Protocol (no screenshots) for QA crawls, 7-stage security audits, and stdio MCP tool use.",
+              "Autonomous AI Chromium browser built with Electron 35 (with a Windows one-click NSIS .exe installer) reading live DOM via Chrome DevTools Protocol (no screenshots) for QA crawls, 7-stage security audits, and stdio MCP tool use.",
             programmingLanguage: "TypeScript",
             codeRepository: "https://github.com/subarnomondal/CursorPilot",
             author: { "@id": `${SITE_URL}/#person` },
