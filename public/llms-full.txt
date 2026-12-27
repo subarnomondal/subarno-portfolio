@@ -52,12 +52,21 @@ Subarno Mondal (nickname: Rivu; born 28 December 2004) is a 4th-year B.Tech Comp
   - Dark editorial responsive landing experience with Framer Motion choreography.
   - Deployed on Vercel with clean Next.js App Router architecture.
 
+### 5. Project // [CLASSIFIED] — Stealth Build (Closed Beta · NDA)
+- **Availability:** Private closed beta (details undisclosed under NDA)
+- **Highlights:**
+  - Private full-stack SaaS platform engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security.
+
 ## Technical Skills
 
 - **Programming Languages:** Python, Java, TypeScript, SQL
-- **AI & Machine Learning:** PyTorch, CNN, NLP, Sentence Transformers, Gemini API, Ollama, MCP
-- **Web & Databases:** HTML/CSS, React, Next.js, Tailwind CSS, MySQL
-- **Tools & Software:** Git & GitHub, Electron, Three.js, Unity, Microsoft Excel, Google Colab
+- **AI & Machine Learning:** PyTorch, CNN, NLP, Sentence Transformers, Gemini API, OpenRouter, Ollama, RAG, ONNX / WASM, MCP
+- **Web & Databases:** HTML/CSS, React, Next.js, Vite, Tailwind CSS, Node.js, Express, Socket.IO, MongoDB, Redis, MySQL, PWA
+- **Tools & Software:** Git & GitHub, Docker, Jest, GitHub Actions, WebRTC, Electron, Three.js, Unity, Microsoft Excel, Google Colab
+
+## Search Keywords & Aliases
+
+Subarno Mondal, Subarno, Rivu, Hiyoku016, subarnomondal, IEM Kolkata, Institute of Engineering and Management, Kolkata, West Bengal, India, AI/ML Engineer, Software Developer, Full-Stack Developer, AI Browser, Desktop AI Agent, CLIO VTuber AI, CursorPilot Windows installer, AI Virtual Interview Simulator, IronForge Gym, LTIMindtree Ideathon 2025.
 
 ## Education
 
