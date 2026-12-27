@@ -1757,6 +1757,20 @@ export default function Home() {
             </div>
             <VTuberScene activeIdx={missionIdx} />
           </div>
+          {/* Complete SSR index of all missions for screen readers & non-JS AI agents */}
+          <div className="sr-only">
+            <h3>All Featured Projects</h3>
+            <ul>
+              {MISSIONS.filter((m) => !m.isMap && !m.isEnd).map((m) => (
+                <li key={m.code}>
+                  <strong>{m.title}</strong> ({m.date}) — {m.desc}{" "}
+                  Tech: {m.tags.join(", ")}.
+                  {m.github ? ` GitHub: ${m.github}` : ""}
+                  {m.live ? ` Live: ${m.live}` : ""}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* ━━━━━━━━━━━ DIAGONAL FLIP TO PAPER-LIGHT ARCHIVE ━━━━━━━━━━━ */}
@@ -1876,6 +1890,16 @@ export default function Home() {
               </button>
             </div>
           </div>
+          {archiveTab === 0 && (
+            <div className="sr-only">
+              <h3>All Verified Certifications</h3>
+              <ul>
+                {CERTIFICATIONS.map((cert) => (
+                  <li key={cert}>{cert}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
         {/* ━━━━━━━━━━━ DIAGONAL FLIP BACK TO OBSIDIAN ━━━━━━━━━━━ */}

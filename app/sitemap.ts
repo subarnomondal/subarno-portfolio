@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 // Set NEXT_PUBLIC_SITE_URL on Vercel/hosting to override without code changes
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://subarnomondal.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://subarno-portfolio.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

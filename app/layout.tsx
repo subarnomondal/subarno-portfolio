@@ -3,7 +3,7 @@ import { Barlow_Condensed, Space_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 // Set NEXT_PUBLIC_SITE_URL on Vercel/hosting to override without editing code
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://subarnomondal.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://subarno-portfolio.vercel.app";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-display",

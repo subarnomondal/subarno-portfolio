@@ -7,8 +7,8 @@
 - **Location:** Kolkata, India
 - **Education:** B.Tech in Computer Science & Engineering (AI/ML), IEM Kolkata (2023–2027)
 - **Award:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain)
-- **Website:** https://subarnomondal.dev
-- **Full Agent Dossier:** https://subarnomondal.dev/llms-full.txt
+- **Website:** https://subarno-portfolio.vercel.app
+- **Full Agent Dossier:** https://subarno-portfolio.vercel.app/llms-full.txt
 
 ## Flagship Projects
 
@@ -16,13 +16,14 @@
 - [CursorPilot](https://github.com/subarnomondal/CursorPilot): Autonomous AI Chromium browser (Electron 35, TypeScript, Windows `.exe` installer) controlling the live DOM & accessibility tree via Chrome DevTools Protocol (no screenshots), with 6 free-tier cloud LLMs + Ollama/LM Studio key rotation, `/test` QA crawl, 7-stage `/security` audit, and stdio MCP server.
 - **AI Virtual Interview Simulator** *(academic project, repo not public)*: Multimodal interview coach pairing FER-2013 CNN facial emotion detection with Sentence Transformers semantic scoring and hybrid rule-based + Gemini API coaching (92% evaluation alignment). LTIMindtree Ideathon 2025 Runner-Up.
 - [IronForge Gym](https://github.com/subarnomondal/ironforge-gym): Responsive dark editorial fitness web app built with Next.js 14, Tailwind CSS, TypeScript, and Framer Motion. [Live Demo](https://ironforge-gym-eosin.vercel.app)
+- **Project // [CLASSIFIED]** *(closed beta, NDA)*: Private full-stack SaaS platform engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security.
 
 ## Core Skills
 
 - **Languages:** Python, Java, TypeScript, SQL
-- **AI/ML:** PyTorch, CNN, NLP, Sentence Transformers, Gemini API, Ollama, MCP
-- **Web & Databases:** HTML/CSS, React, Next.js, Tailwind CSS, MySQL
-- **Tools:** Git & GitHub, Electron, Three.js, Unity, Microsoft Excel, Google Colab
+- **AI/ML:** PyTorch, CNN, NLP, Sentence Transformers, Gemini API, OpenRouter, Ollama, RAG, ONNX / WASM, MCP
+- **Web & Databases:** HTML/CSS, React, Next.js, Vite, Tailwind CSS, Node.js, Express, Socket.IO, MongoDB, Redis, MySQL, PWA
+- **Tools:** Git & GitHub, Docker, Jest, GitHub Actions, WebRTC, Electron, Three.js, Unity, Microsoft Excel, Google Colab
 
 ## Contact & Profiles
 
