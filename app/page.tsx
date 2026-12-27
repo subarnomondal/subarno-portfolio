@@ -890,7 +890,8 @@ export default function Home() {
     };
 
     const onTouchStart = (e: TouchEvent) => {
-      if (!isMotionOk() || e.touches.length !== 1) {
+      // Phones (< 768px) glide with live 60fps 3D scroll-linked animations instead of edge-locked cuts
+      if (window.innerWidth < 768 || !isMotionOk() || e.touches.length !== 1) {
         touchActive = false;
         return;
       }
@@ -998,6 +999,11 @@ export default function Home() {
       >
         {warp && <span className="warp-top__label">{warp.label}</span>}
       </div>
+      {activeSection !== "hero" && !warp && SECTOR_META[activeSection] && (
+        <div key={activeSection} className="mob-chapter-toast" aria-hidden="true">
+          <span>{SECTOR_META[activeSection].label}</span>
+        </div>
+      )}
       {SHOW_RIVU && <RivuCompanion />}
       <ScrollEngine
         heroProgressRef={heroProgressRef}

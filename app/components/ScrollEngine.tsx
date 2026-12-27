@@ -57,7 +57,9 @@ export default function ScrollEngine({
     const revealEls = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
     const pctEls = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-pct]"));
 
-    // Early one-shot reveal: triggers 320px BEFORE entering viewport and never re-hides
+    // On phones (< 768px), reveal elements right as they enter view so scroll animations play live;
+    // on tablets/desktop, reveal 320px early so fast cuts never flash blank.
+    const isPhone = window.innerWidth < 768;
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -67,9 +69,9 @@ export default function ScrollEngine({
           }
         }
       },
-      { threshold: 0, rootMargin: "320px 0px 320px 0px" }
+      { threshold: 0, rootMargin: isPhone ? "0px 0px -4% 0px" : "320px 0px 320px 0px" }
     );
-    const foldEdge = window.innerHeight + 320;
+    const foldEdge = isPhone ? window.innerHeight * 0.96 : window.innerHeight + 320;
     for (const el of revealEls) {
       if (prefersReduced || el.getBoundingClientRect().top <= foldEdge) {
         el.classList.add("is-in");
@@ -215,6 +217,16 @@ export default function ScrollEngine({
           const focus = 1 - Math.abs(cx);
           card.el.style.setProperty("--cx", cx.toFixed(3));
           card.el.style.setProperty("--focus", focus.toFixed(3));
+        }
+      }
+
+      // Mobile safety net: never leave elements skipped by an anchor cut stuck hidden
+      if (isPhone && !prefersReduced) {
+        for (const el of revealEls) {
+          if (!el.classList.contains("is-in") && el.getBoundingClientRect().top <= vh * 0.96) {
+            el.classList.add("is-in");
+            io.unobserve(el);
+          }
         }
       }
 

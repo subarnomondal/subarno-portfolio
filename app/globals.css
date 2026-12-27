@@ -5178,3 +5178,181 @@ body {
   0%   { transform: scale(0.5); opacity: 0.9; }
   100% { transform: scale(1.9); opacity: 0; }
 }
+
+/* ══════════════════════════════════════
+   MOBILE-ONLY 3D SCROLL CHOREOGRAPHY (< 768px)
+   Desktop & tablet remain 100% untouched.
+   ══════════════════════════════════════ */
+
+@keyframes mob-card-flip {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(38px, 12px, 0) rotateY(-14deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+/* Mobile-only floating HUD chapter toast (hidden on tablet/desktop) */
+.mob-chapter-toast {
+  display: none;
+}
+
+@keyframes mob-toast-flash {
+  0%   { opacity: 0; transform: translate3d(-50%, -18px, 0) scale(0.92); }
+  16%  { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+  72%  { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(-50%, -10px, 0) scale(0.96); }
+}
+
+@media (max-width: 767px) {
+  /* Restore pinned 3D scroll-zoom portal travel on phones (< 768px) */
+  .hero-stage {
+    height: 165vh;
+    height: 165dvh;
+  }
+
+  /* Non-blocking neon chapter badge that flashes in when scrolling into a new section */
+  .mob-chapter-toast {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    left: 50%;
+    z-index: 108;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    background: rgba(8, 9, 13, 0.92);
+    border: 1px solid var(--cyan);
+    border-left: 3px solid var(--volt);
+    clip-path: var(--cut-btn);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--volt);
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 8px 28px rgba(0, 240, 255, 0.22);
+    animation: mob-toast-flash 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  /* Dramatic live 3D scroll-in reveals as each element enters the phone viewport */
+  .reveal {
+    opacity: 0;
+    transform: perspective(800px) translate3d(0, 56px, 0) scale(0.88) rotateX(14deg);
+    transition:
+      opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.64s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: perspective(800px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.06s; }
+  .reveal-delay-2 { transition-delay: 0.12s; }
+  .reveal-delay-3 { transition-delay: 0.18s; }
+
+  /* Bold velocity-driven 3D lean on cards while thumb-scrolling (decays cleanly to 0 at rest) */
+  .dossier-frame,
+  .arsenal-card,
+  .mission-single-card,
+  .uplink-form,
+  .social-hero {
+    transform:
+      perspective(900px)
+      translate3d(0, calc(var(--scroll-v, 0) * -18px), 0)
+      rotateX(calc(var(--scroll-v, 0) * -11deg));
+    will-change: transform;
+  }
+
+  /* Alternating live parallax slide + velocity tilt on Hobby tiles */
+  .hobby-tile:nth-child(odd) {
+    transform:
+      perspective(900px)
+      translate3d(calc((var(--p, 0.5) - 0.5) * -36px), calc(var(--scroll-v, 0) * -12px), 0)
+      rotateY(calc((var(--p, 0.5) - 0.5) * 12deg))
+      rotateX(calc(var(--scroll-v, 0) * -9deg));
+  }
+
+  .hobby-tile:nth-child(even) {
+    transform:
+      perspective(900px)
+      translate3d(calc((var(--p, 0.5) - 0.5) * 36px), calc(var(--scroll-v, 0) * -12px), 0)
+      rotateY(calc((var(--p, 0.5) - 0.5) * -12deg))
+      rotateX(calc(var(--scroll-v, 0) * -9deg));
+  }
+
+  /* Live scroll depth on telemetry & cert cards */
+  .telemetry-card {
+    transform:
+      perspective(800px)
+      translate3d(0, calc((var(--p, 0.5) - 0.5) * -28px), 0)
+      rotateX(calc(var(--scroll-v, 0) * -9deg));
+  }
+
+  .cert-card {
+    transform:
+      perspective(800px)
+      translate3d(0, calc(var(--scroll-v, 0) * -12px), 0)
+      rotateX(calc(var(--scroll-v, 0) * -8deg));
+  }
+
+  /* Snappy 3D collector-card flip when swiping or stepping #skills & #projects */
+  .arsenal-slide.is-active,
+  .mission-single-inner {
+    animation: mob-card-flip 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Live scroll-progress neon bar integrated across top of floating bottom HUD */
+  .mobile-hud {
+    overflow: hidden;
+  }
+
+  .mobile-hud::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--volt), var(--coral));
+    transform-origin: left center;
+    transform: scaleX(var(--page-p, 0));
+    will-change: transform;
+  }
+
+  /* Slightly richer entrance pacing on mobile .is-live arrivals */
+  .dossier-section.is-live .chapter-heading,
+  .arsenal-stage.is-live .arsenal-head,
+  .hobby-band.is-live .hobby-head,
+  .mission-stage.is-live .mission-head-compact,
+  .uplink-section.is-live .chapter-heading {
+    animation-duration: 0.62s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mob-chapter-toast,
+    .reveal,
+    .reveal.is-in,
+    .dossier-frame,
+    .arsenal-card,
+    .mission-single-card,
+    .uplink-form,
+    .social-hero,
+    .hobby-tile:nth-child(odd),
+    .hobby-tile:nth-child(even),
+    .telemetry-card,
+    .cert-card {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
