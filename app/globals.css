@@ -5607,15 +5607,27 @@ body {
    ══════════════════════════════════════ */
 
 @keyframes mob-cut-curtain {
-  0%   { opacity: 0; transform: translate3d(0, 14px, 0); }
-  20%  { opacity: 1; transform: translate3d(0, 0, 0); }
-  62%  { opacity: 1; transform: translate3d(0, 0, 0); }
-  100% { opacity: 0; transform: translate3d(0, -14px, 0); }
+  0%   { opacity: 0; }
+  18%  { opacity: 1; }
+  68%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes mob-cut-label {
+  0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); }
+  24%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  66%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.98); }
 }
 
 @media (max-width: 767px) {
-  /* Smooth GPU-only curtain cut for phones (< 768px) — replaces clip-path/steps(6) jitter.
-     Reaches solid opacity:1 by 20% (~104ms) and holds to 62% (~322ms), hiding the 190ms scroll jump. */
+  /* Full-bleed solid curtain for phones (< 768px) — zero top/bottom gap during address-bar shifts,
+     and solid opacity:1 from ~94ms to ~354ms completely covers the 190ms scroll jump. */
+  .warp-top {
+    inset: -8vh -2px;
+    background: var(--ink-void);
+  }
+
   .warp-top.is-active,
   .warp-fx--slash,
   .warp-fx--shutter,
@@ -5631,9 +5643,20 @@ body {
     background: var(--paper);
   }
 
+  .warp-top.is-active .warp-top__label {
+    animation: mob-cut-label 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
   .warp-top.is-active::before,
   .warp-top.is-active::after {
     display: none;
+  }
+
+  /* Prevent card/entrance animations from bleeding vertically into neighboring sections on phones */
+  .hero-stage,
+  .arsenal-stage,
+  .mission-stage {
+    overflow: clip;
   }
 
   /* Disable heavy per-frame blur & SVG filter/dash repaints on phones (< 768px) */
