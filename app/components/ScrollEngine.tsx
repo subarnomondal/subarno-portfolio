@@ -281,5 +281,154 @@ export default function ScrollEngine({
     };
   }, [heroProgressRef, onActiveSection, onMissionStep, missionCount, onSkillStep, skillCount]);
 
+  // Live canvas-driven tab favicon animation for Chrome/Edge/Firefox (browsers ignore SVG tab animations).
+  // Skips Safari/iPadOS & prefers-reduced-motion; pauses automatically when the tab is hidden.
+  useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ua = navigator.userAgent;
+    const isAppleMobile =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.maxTouchPoints > 1 && /Safari/.test(ua) && !/Chrome|Edg|Firefox/.test(ua));
+    if (prefersReduced || isAppleMobile) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Update every link[rel~="icon"] in place on each tick so Next.js 16 streaming
+    // metadata can never re-insert /icon.svg or /favicon.ico over our live frame.
+    const savedIcons = new Map<
+      HTMLLinkElement,
+      { href: string; type: string | null; sizes: string | null }
+    >();
+    let fallbackLink: HTMLLinkElement | null = null;
+
+    const drawFrame = (t: number) => {
+      ctx.clearRect(0, 0, 64, 64);
+
+      // Matte obsidian chamfered plate with calm thin hairline frame
+      ctx.beginPath();
+      ctx.moveTo(10, 2);
+      ctx.lineTo(54, 2);
+      ctx.lineTo(62, 10);
+      ctx.lineTo(62, 54);
+      ctx.lineTo(54, 62);
+      ctx.lineTo(10, 62);
+      ctx.lineTo(2, 54);
+      ctx.lineTo(2, 10);
+      ctx.closePath();
+      ctx.fillStyle = "#08090d";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(0, 240, 255, 0.55)";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Smooth 2.4s wave: brackets expand/contract clearly at 16x16 while energy travels < -> / -> >
+      const cyc = (t % 2.4) / 2.4;
+      const spread = (Math.sin(cyc * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5) * 4.5;
+      const pulse = (center: number) => {
+        const d = Math.min(Math.abs(cyc - center), 1 - Math.abs(cyc - center));
+        return Math.max(0, 1 - d / 0.2);
+      };
+      const lGlow = pulse(0.18);
+      const mGlow = pulse(0.5);
+      const rGlow = pulse(0.82);
+
+      // Left bracket (<) slides left/right and flashes bright cyan -> white
+      ctx.lineWidth = 6.5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = lGlow > 0.35 ? "#d6fcff" : "#00f0ff";
+      ctx.globalAlpha = 0.65 + lGlow * 0.35;
+      ctx.beginPath();
+      ctx.moveTo(21 - spread, 21);
+      ctx.lineTo(10 - spread, 32);
+      ctx.lineTo(21 - spread, 43);
+      ctx.stroke();
+
+      // Right bracket (>) slides right/left and flashes coral -> white
+      ctx.strokeStyle = rGlow > 0.35 ? "#ffd4e1" : "#ff2a6d";
+      ctx.globalAlpha = 0.65 + rGlow * 0.35;
+      ctx.beginPath();
+      ctx.moveTo(43 + spread, 21);
+      ctx.lineTo(54 + spread, 32);
+      ctx.lineTo(43 + spread, 43);
+      ctx.stroke();
+
+      // Bold center acid-volt slash (anchored brand core, flares bright on beat)
+      const sScale = 1 + mGlow * 0.1;
+      ctx.save();
+      ctx.translate(32, 32);
+      ctx.scale(sScale, sScale);
+      ctx.translate(-32, -32);
+      ctx.globalAlpha = 0.8 + mGlow * 0.2;
+      ctx.fillStyle = mGlow > 0.35 ? "#f5ffaa" : "#d8ff2a";
+      ctx.beginPath();
+      ctx.moveTo(35, 11);
+      ctx.lineTo(45, 11);
+      ctx.lineTo(29, 53);
+      ctx.lineTo(19, 53);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+      ctx.globalAlpha = 1;
+
+      // Update every existing icon link in place (never removes React-owned nodes)
+      const dataUrl = canvas.toDataURL("image/png");
+      const iconLinks = Array.from(
+        document.head.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')
+      );
+      if (iconLinks.length === 0) {
+        if (!fallbackLink) {
+          fallbackLink = document.createElement("link");
+          fallbackLink.rel = "icon";
+          fallbackLink.dataset.animFavicon = "1";
+          document.head.appendChild(fallbackLink);
+        }
+        iconLinks.push(fallbackLink);
+      }
+      for (const el of iconLinks) {
+        if (el !== fallbackLink && !savedIcons.has(el)) {
+          savedIcons.set(el, {
+            href: el.getAttribute("href") ?? "",
+            type: el.getAttribute("type"),
+            sizes: el.getAttribute("sizes"),
+          });
+        }
+        if (el.getAttribute("type") !== "image/png") el.setAttribute("type", "image/png");
+        if (el.getAttribute("sizes") !== "64x64") el.setAttribute("sizes", "64x64");
+        el.href = dataUrl;
+      }
+    };
+
+    const start = performance.now();
+    const tick = () => {
+      if (document.hidden) return;
+      drawFrame((performance.now() - start) / 1000);
+    };
+    const onVis = () => {
+      if (!document.hidden) tick();
+    };
+
+    tick();
+    const timer = window.setInterval(tick, 140);
+    document.addEventListener("visibilitychange", onVis);
+
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVis);
+      fallbackLink?.remove();
+      for (const [el, prev] of savedIcons) {
+        el.setAttribute("href", prev.href);
+        if (prev.type !== null) el.setAttribute("type", prev.type);
+        else el.removeAttribute("type");
+        if (prev.sizes !== null) el.setAttribute("sizes", prev.sizes);
+        else el.removeAttribute("sizes");
+      }
+    };
+  }, []);
+
   return null;
 }
