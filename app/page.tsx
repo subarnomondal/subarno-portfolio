@@ -676,28 +676,33 @@ export default function Home() {
       if (!target || warpingRef.current) return;
 
       const compact = window.innerWidth < 1024;
-      // Entering #skills or #projects backwards lands on the LAST card/stop
-      if (enterFromEnd && id === "skills") {
-        skillIdxRef.current = SKILLS.length - 1;
-        setSkillIdx(SKILLS.length - 1);
-      } else if (enterFromEnd && id === "projects") {
-        const last = MISSIONS.length - 1;
-        missionIdxRef.current = last;
-        setMissionIdx(last);
-      } else if (id === "education") {
-        const nextTab = enterFromEnd ? 1 : 0;
-        archiveTabRef.current = nextTab;
-        setArchiveTab(nextTab);
-      } else if (id === "skills") {
-        skillIdxRef.current = 0;
-        setSkillIdx(0);
-      } else if (id === "projects") {
-        missionIdxRef.current = 0;
-        setMissionIdx(0);
-      }
+      // Apply deck index changes inside jumpNow() (behind the solid cut curtain at 190ms)
+      // so forward, back-to-front, and middle-to-front jumps never flash the next card early.
+      const applyDeckState = () => {
+        if (enterFromEnd && id === "skills") {
+          skillIdxRef.current = SKILLS.length - 1;
+          setSkillIdx(SKILLS.length - 1);
+        } else if (enterFromEnd && id === "projects") {
+          const last = MISSIONS.length - 1;
+          missionIdxRef.current = last;
+          setMissionIdx(last);
+        } else if (id === "education") {
+          const nextTab = enterFromEnd ? 1 : 0;
+          archiveTabRef.current = nextTab;
+          setArchiveTab(nextTab);
+        } else if (id === "skills") {
+          skillIdxRef.current = 0;
+          setSkillIdx(0);
+        } else if (id === "projects") {
+          missionIdxRef.current = 0;
+          setMissionIdx(0);
+        }
+      };
 
       // Compute destination fresh at jump time so mobile viewport bar shifts never misalign cuts
       const jumpNow = () => {
+        applyDeckState();
+        if (id === "hero") heroProgressRef.current = 0;
         const liveTarget = document.getElementById(id);
         let liveDestY = 0;
         if (liveTarget && id !== "hero") {
@@ -774,8 +779,11 @@ export default function Home() {
           stepLockRef.current = now + 520;
           archiveTabRef.current = nextTab;
           setArchiveTab(nextTab);
-          if (Math.abs(rect.top) > 16) {
-            window.scrollTo({ top: rect.top + y, behavior: compact ? "instant" : "smooth" });
+          if (Math.abs(rect.top) > (window.innerWidth < 768 ? 48 : 16)) {
+            window.scrollTo({
+              top: rect.top + y,
+              behavior: compact && window.innerWidth >= 768 ? "instant" : "smooth",
+            });
           }
           return;
         }
@@ -799,8 +807,11 @@ export default function Home() {
               missionIdxRef.current = nextStep;
               setMissionIdx(nextStep);
             }
-            if (Math.abs(rect.top) > 16) {
-              window.scrollTo({ top: rect.top + y, behavior: "instant" });
+            if (Math.abs(rect.top) > (window.innerWidth < 768 ? 48 : 16)) {
+              window.scrollTo({
+                top: rect.top + y,
+                behavior: compact && window.innerWidth >= 768 ? "instant" : "smooth",
+              });
             }
             return;
           }
@@ -995,7 +1006,9 @@ export default function Home() {
     };
 
     const onTouchScrollGuard = () => {
-      if (touchWatchUntil <= 0 || window.innerWidth >= 1024) return;
+      // Keep momentum-crossing hijack on iPad portrait (768–1023px) only;
+      // on phones (< 768px), mid-fling instant scrollTo causes visible jumping.
+      if (touchWatchUntil <= 0 || window.innerWidth < 768 || window.innerWidth >= 1024) return;
       const now = performance.now();
       if (now > touchWatchUntil) {
         touchWatchUntil = 0;

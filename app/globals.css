@@ -5606,7 +5606,36 @@ body {
    Layout & chapter-cut choreography now match tablet portrait (768–1023px).
    ══════════════════════════════════════ */
 
+@keyframes mob-cut-curtain {
+  0%   { opacity: 0; transform: translate3d(0, 14px, 0); }
+  20%  { opacity: 1; transform: translate3d(0, 0, 0); }
+  62%  { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(0, -14px, 0); }
+}
+
 @media (max-width: 767px) {
+  /* Smooth GPU-only curtain cut for phones (< 768px) — replaces clip-path/steps(6) jitter.
+     Reaches solid opacity:1 by 20% (~104ms) and holds to 62% (~322ms), hiding the 190ms scroll jump. */
+  .warp-top.is-active,
+  .warp-fx--slash,
+  .warp-fx--shutter,
+  .warp-fx--glitch,
+  .warp-fx--zoom,
+  .warp-fx--paper,
+  .warp-fx--signal {
+    animation: mob-cut-curtain 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    background: var(--ink-void);
+  }
+
+  .warp-fx--paper {
+    background: var(--paper);
+  }
+
+  .warp-top.is-active::before,
+  .warp-top.is-active::after {
+    display: none;
+  }
+
   /* Disable heavy per-frame blur & SVG filter/dash repaints on phones (< 768px) */
   .hud-nav,
   .mobile-hud {
