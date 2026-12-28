@@ -4,7 +4,6 @@
 
 - **Full Name:** Subarno Mondal
 - **Nickname:** Rivu
-- **Location:** Kolkata, India
 - **Education:** B.Tech in Computer Science & Engineering (AI/ML), IEM Kolkata (2023–2027)
 - **Award:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain)
 - **Website:** https://subarno-portfolio.vercel.app

@@ -33,7 +33,7 @@ export default function LoadingScreen() {
       <div className="shutter-loader__half shutter-loader__half--top" />
       <div className="shutter-loader__half shutter-loader__half--bottom" />
       <div className="shutter-loader__core">
-        <span className="shutter-loader__tag">SYS.INIT // KOLKATA 22.57°N</span>
+        <span className="shutter-loader__tag">SYS.INIT // ONLINE</span>
         <div className="shutter-loader__mark">
           SM<span className="shutter-loader__slash">{"//"}</span>27
         </div>

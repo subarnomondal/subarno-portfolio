@@ -75,9 +75,6 @@ export const metadata: Metadata = {
     "subarnomondal",
     "Subarno Mondal portfolio",
     "Subarno Mondal IEM Kolkata",
-    "Kolkata",
-    "West Bengal",
-    "India",
     "IEM Kolkata",
     "Institute of Engineering and Management",
     "IEM Kolkata AI ML",
@@ -90,7 +87,6 @@ export const metadata: Metadata = {
     "AI Virtual Interview Simulator",
     "IronForge Gym",
     "AI Engineer",
-    "AI Engineer Kolkata",
     "Machine Learning Engineer",
     "AI/ML Intern",
     "Deep Learning Engineer",
@@ -112,7 +108,6 @@ export const metadata: Metadata = {
     "Software Engineer",
     "Software Developer",
     "Full Stack Developer",
-    "Full Stack Developer Kolkata",
     "Python",
     "Java",
     "TypeScript",
@@ -205,10 +200,6 @@ const jsonLdGraph = {
       "@id": `${SITE_URL}/#person`,
       name: "Subarno Mondal",
       alternateName: ["Rivu", "Hiyoku016", "subarnomondal"],
-      homeLocation: {
-        "@type": "Place",
-        name: "Kolkata, West Bengal, India",
-      },
       image: `${SITE_URL}/pfp.jpg`,
       jobTitle: [
         "AI/ML Engineer",
@@ -285,7 +276,6 @@ const jsonLdGraph = {
       hasOccupation: {
         "@type": "Occupation",
         name: "AI/ML Engineer & Software Developer",
-        occupationLocation: { "@type": "Country", name: "India" },
         skills:
           "Python, Java, TypeScript, SQL, PyTorch, CNN, NLP, Sentence Transformers, Gemini API, OpenRouter, Ollama, RAG, ONNX / WASM, MCP, Node.js, Express, Socket.IO, MongoDB, Redis, MySQL, React, Next.js, Vite, Tailwind CSS, PWA, Docker, Jest, GitHub Actions, WebRTC, Electron, Three.js",
       },

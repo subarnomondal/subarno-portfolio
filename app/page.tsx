@@ -899,15 +899,18 @@ export default function Home() {
 
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchStartScrollY = 0;
     let touchActive = false;
+    let touchTriggered = false;
     let touchCurIdx = 0;
     let touchFits = false;
     let touchAtTop = false;
     let touchAtBottom = false;
     let touchAxis: "none" | "x" | "y" = "none";
+    let touchWatchUntil = 0;
 
     // Snapshot sector edge at touchstart so the VERY FIRST touchmove can preventDefault
-    // before iOS Safari / Chrome Android commits the gesture to native compositor scroll
+    // before iPadOS Safari commits the gesture to native compositor scroll
     const canStartTouchCut = (dir: 1 | -1) => {
       if (dir === 1 && touchCurIdx === SECTOR_ORDER.length - 1) return false;
       if (dir === -1 && touchCurIdx === 0) return false;
@@ -919,22 +922,27 @@ export default function Home() {
       // Phones (< 768px) glide with live 60fps 3D scroll-linked animations instead of edge-locked cuts
       if (window.innerWidth < 768 || !isMotionOk() || e.touches.length !== 1) {
         touchActive = false;
+        touchWatchUntil = 0;
         return;
       }
       const el = e.target as HTMLElement | null;
       if (el?.closest("input, textarea, select, [contenteditable]")) {
         touchActive = false;
+        touchWatchUntil = 0;
         return;
       }
       const ctx = getSectorContext();
       touchCurIdx = ctx.curIdx;
-      touchFits = ctx.curEl ? ctx.curEl.offsetHeight <= ctx.vh + 32 : false;
-      touchAtTop = ctx.rect ? ctx.rect.top >= -32 : false;
-      touchAtBottom = ctx.rect ? ctx.rect.bottom <= ctx.vh + 32 : false;
+      touchFits = ctx.curEl ? ctx.curEl.offsetHeight <= ctx.vh + 48 : false;
+      touchAtTop = ctx.rect ? ctx.rect.top >= -56 : false;
+      touchAtBottom = ctx.rect ? ctx.rect.bottom <= ctx.vh + 56 : false;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
+      touchStartScrollY = window.scrollY;
       touchAxis = "none";
+      touchTriggered = false;
       touchActive = true;
+      touchWatchUntil = 0;
     };
 
     const onTouchMove = (e: TouchEvent) => {
@@ -947,27 +955,58 @@ export default function Home() {
       const dx = touchStartX - e.touches[0].clientX;
       const dy = touchStartY - e.touches[0].clientY;
       if (touchAxis === "none") {
+        // Lock the very first move on viewport-fitting sectors & iPad landscape before WebKit
+        // commits the gesture to native compositor scroll
+        if ((window.innerWidth >= 1024 || touchFits) && e.cancelable) {
+          e.preventDefault();
+        }
         if (Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
         touchAxis = Math.abs(dx) > Math.abs(dy) * 1.1 ? "x" : "y";
       }
       if (touchAxis === "x") return;
-      if (canStartTouchCut(dy > 0 ? 1 : -1) && e.cancelable) {
-        e.preventDefault();
+      const dir: 1 | -1 = dy > 0 ? 1 : -1;
+      if (canStartTouchCut(dir)) {
+        if (e.cancelable) e.preventDefault();
+        // Fire the cut immediately once the swipe intent is clear so Safari can't swallow touchend
+        if (!touchTriggered && Math.abs(dy) >= 34) {
+          touchTriggered = true;
+          touchActive = false;
+          stepOrCut(dir);
+        }
+      } else if (window.innerWidth < 1024) {
+        // Tall section on iPad portrait: let it scroll internally, but catch momentum crossing out
+        touchWatchUntil = performance.now() + 1400;
       }
     };
 
     const onTouchEnd = (e: TouchEvent) => {
       if (!touchActive) return;
       touchActive = false;
-      if (!isMotionOk() || touchAxis !== "y" || e.changedTouches.length === 0) return;
+      if (touchTriggered || !isMotionOk() || touchAxis !== "y" || e.changedTouches.length === 0) return;
       const t = e.changedTouches[0];
       const dx = touchStartX - t.clientX;
       const dy = touchStartY - t.clientY;
-      if (Math.abs(dy) < 38 || Math.abs(dx) > Math.abs(dy) * 1.15) return;
+      if (Math.abs(dy) < 34 || Math.abs(dx) > Math.abs(dy) * 1.15) return;
       if (warpingRef.current || performance.now() < wheelLockUntilRef.current) return;
       const dir: 1 | -1 = dy > 0 ? 1 : -1;
       if (!canStartTouchCut(dir) && !canTouchStepOrCut(dir)) return;
       stepOrCut(dir);
+    };
+
+    const onTouchScrollGuard = () => {
+      if (touchWatchUntil <= 0 || window.innerWidth < 768 || window.innerWidth >= 1024) return;
+      const now = performance.now();
+      if (now > touchWatchUntil) {
+        touchWatchUntil = 0;
+        return;
+      }
+      if (warpingRef.current || now < wheelLockUntilRef.current) return;
+      const { curIdx } = getSectorContext();
+      if (curIdx === touchCurIdx) return;
+      touchWatchUntil = 0;
+      const dir: 1 | -1 = window.scrollY >= touchStartScrollY ? 1 : -1;
+      const nextIdx = Math.max(0, Math.min(SECTOR_ORDER.length - 1, touchCurIdx + dir));
+      triggerSectorCut(SECTOR_ORDER[nextIdx], dir === -1);
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -1005,6 +1044,7 @@ export default function Home() {
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("scroll", onTouchScrollGuard, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("click", onDocClick);
@@ -1012,6 +1052,7 @@ export default function Home() {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("scroll", onTouchScrollGuard);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
@@ -1192,7 +1233,7 @@ export default function Home() {
             </div>
 
             <div className="hero-cue" aria-hidden="true">
-              <span>22.5726° N · 88.3639° E // KOLKATA</span>
+              <span>SYSTEM ONLINE // BUILD 2026</span>
               <div className="hero-cue__meter">
                 <span className="hero-cue__line" />
                 <span>Scroll to dive ↓</span>
@@ -1245,7 +1286,7 @@ export default function Home() {
                 <div className="dossier-idbar" aria-hidden="true">
                   <span className="dossier-idbar__status">
                     <span className="dossier-idbar__dot" />
-                    ACTIVE // KOLKATA
+                    ACTIVE // ONLINE
                   </span>
                   <span className="dossier-eq">
                     <span />
@@ -1263,7 +1304,6 @@ export default function Home() {
                 </h3>
                 <ul className="dossier-tags reveal reveal-delay-1" aria-label="Quick profile facts" role="list">
                   <li>RIVU</li>
-                  <li>KOLKATA, IN</li>
                   <li>IEM &apos;27</li>
                   <li>AI/ML + AGENTS</li>
                   <li className="is-hot">OPEN TO WORK</li>
