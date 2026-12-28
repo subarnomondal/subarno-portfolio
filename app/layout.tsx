@@ -51,11 +51,11 @@ const verification: Metadata["verification"] = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Subarno Mondal (Rivu) — AI/ML Engineer | Software Developer | IEM Kolkata",
+    default: "Subarno Mondal (Rivu) — AI/ML Engineer | IEM Kolkata",
     template: "%s | Subarno Mondal",
   },
   description:
-    "Portfolio of Subarno 'Rivu' Mondal — B.Tech CSE (AI/ML) student at IEM Kolkata specializing in AI/ML, local desktop agents (CLIO), autonomous browsers (CursorPilot), NLP, Computer Vision, and Full-Stack Development. First Runner-Up at LTIMindtree Ideathon 2025. Open to internships and entry-level roles.",
+    "Subarno 'Rivu' Mondal — AI/ML Engineer & B.Tech CSE student at IEM Kolkata. Creator of CLIO, CursorPilot & LTIMindtree 2025 Runner-Up interview AI.",
   alternates: {
     canonical: "/",
     languages: {

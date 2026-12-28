@@ -1214,15 +1214,7 @@ export default function Home() {
           data-scroll-stage="dossier"
           aria-labelledby="about-heading"
         >
-          <Image
-            src="/svg/cyber-radar.svg"
-            alt=""
-            width={260}
-            height={260}
-            unoptimized
-            className="dossier-radar"
-            aria-hidden="true"
-          />
+          <div className="dossier-radar" aria-hidden="true" />
           <div className="wrap">
             <div className="reveal">
               <p className="kicker">

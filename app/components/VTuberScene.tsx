@@ -668,7 +668,7 @@ export default function VTuberScene({ activeIdx }: VTuberSceneProps) {
 
           {!isMobile && current.thumb && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={current.thumb} alt="" className="vtuber-speech__thumb" />
+            <img src={current.thumb} alt={`${current.title} preview`} className="vtuber-speech__thumb" />
           )}
 
           <p className="vtuber-speech__title">{current.title}</p>

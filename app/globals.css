@@ -1089,6 +1089,7 @@ body {
   right: max(20px, 5vw);
   width: 220px;
   height: 220px;
+  background: url("/svg/cyber-radar.svg") center / contain no-repeat;
   pointer-events: none;
   opacity: 0.76;
   animation: dossier-radar-spin 22s linear infinite;
