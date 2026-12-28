@@ -162,17 +162,17 @@ export default function ScrollEngine({
             : clamp01((vh - rect.top) / Math.max(vh + rect.height, 1));
 
         const prevP = smoothStageP.get(el);
-        // Only apply damped inertia to multi-stop horizontal/guided decks (#skills, #projects);
-        // #hero and regular bands track scroll 1:1 so they never jump when unpinning!
+        // Only apply damped inertia to multi-stop horizontal/guided decks (#skills, #projects) on desktop;
+        // #hero, compact swipe decks (< 1024px), and regular bands track scroll 1:1 with zero stale drift
         const stageName = el.dataset.scrollStage;
         const useInertia =
-          !isWarp && (stageName === "arsenal" || stageName === "mission");
+          !isWarp && vw >= 1024 && (stageName === "arsenal" || stageName === "mission");
         let p: number;
         if (prevP === undefined || !useInertia) {
           p = targetP;
         } else {
-          const ease = 1 - Math.exp(-dt * 6.2);
-          const maxStep = dt * 0.95;
+          const ease = 1 - Math.exp(-dt * 9.5);
+          const maxStep = dt * 1.6;
           const rawDelta = (targetP - prevP) * ease;
           const step = Math.max(-maxStep, Math.min(maxStep, rawDelta));
           p = Math.abs(targetP - prevP) < 0.0008 ? targetP : prevP + step;
@@ -251,6 +251,11 @@ export default function ScrollEngine({
     };
 
     const schedule = () => {
+      if (root.dataset.warpJump === "1") {
+        if (raf) cancelAnimationFrame(raf);
+        update();
+        return;
+      }
       if (!raf) {
         lastTime = performance.now();
         raf = requestAnimationFrame(update);

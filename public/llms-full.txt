@@ -2,7 +2,7 @@
 
 ## Summary
 
-Subarno Mondal (nickname: Rivu; born 28 December 2004) is a 4th-year B.Tech Computer Science & Engineering student specialising in Artificial Intelligence and Machine Learning at the Institute of Engineering and Management (IEM), Kolkata (2023–2027 batch). He builds multimodal AI/ML systems, privacy-first local desktop agents, autonomous browser tooling, and modern full-stack web apps.
+Subarno Mondal (nickname: Rivu) is a 4th-year B.Tech Computer Science & Engineering student specialising in Artificial Intelligence and Machine Learning at the Institute of Engineering and Management (IEM), Kolkata (2023–2027 batch). He builds multimodal AI/ML systems, privacy-first local desktop agents, autonomous browser tooling, and modern full-stack web apps.
 
 - **Status:** Open to internships and entry-level roles in AI/ML, Software Engineering, Data Science, Backend, and Full-Stack Development.
 - **Honor:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain).
@@ -10,7 +10,17 @@ Subarno Mondal (nickname: Rivu; born 28 December 2004) is a 4th-year B.Tech Comp
 
 ## Flagship Builds (2025–2026)
 
-### 1. CLIO — Local Desktop Intelligence & 3D VRM VTuber Engine
+### 1. AI-Driven Virtual Interview Simulator
+- **Availability:** Academic project (repository not public)
+- **Language / Stack:** Python, PyTorch, CNN (FER-2013), NLP (Sentence Transformers), Speech-to-Text, Gemini API
+- **Window:** August — December 2025
+- **Recognition:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain)
+- **Highlights:**
+  - Real-time facial emotion detection trained on FER-2013.
+  - Speech-to-text pipeline paired with semantic answer scoring via Sentence Transformers.
+  - Hybrid rule-based + Gemini API coaching achieving 92% evaluation alignment.
+
+### 2. CLIO — Local Desktop Intelligence & 3D VRM VTuber Engine
 - **Repository:** https://github.com/subarnomondal/CLIO
 - **Language / Stack:** Python, Three.js, VRM, MCP, Voice, OpenRouter / Groq / OpenAI, Playwright, yt-dlp
 - **Release Window:** December 2026
@@ -21,7 +31,7 @@ Subarno Mondal (nickname: Rivu; born 28 December 2004) is a 4th-year B.Tech Comp
   - Strict Privacy Mode using an offline Regex LTM scanner (zero GPU required).
   - Windows system automation via voice and text with Playwright & yt-dlp integrations.
 
-### 2. CursorPilot — Autonomous AI Chromium Browser
+### 3. CursorPilot — Autonomous AI Chromium Browser
 - **Repository:** https://github.com/subarnomondal/CursorPilot
 - **Language / Stack:** TypeScript, Electron 35, Chromium, Chrome DevTools Protocol (CDP), Ollama / LM Studio, MCP
 - **Release Window:** December 2026
@@ -33,17 +43,12 @@ Subarno Mondal (nickname: Rivu; born 28 December 2004) is a 4th-year B.Tech Comp
   - Built-in stdio MCP server and JSONL error logger.
   - Packaged with a Windows one-click NSIS installer (`CursorPilot Setup 1.0.1.exe` via `deploy.bat`).
 
-### 3. AI-Driven Virtual Interview Simulator
-- **Availability:** Academic project (repository not public)
-- **Language / Stack:** Python, PyTorch, CNN (FER-2013), NLP (Sentence Transformers), Speech-to-Text, Gemini API
-- **Window:** August — December 2025
-- **Recognition:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain)
+### 4. Project // [CLASSIFIED] — Stealth Build (Closed Beta · Private Repo)
+- **Availability:** Private closed beta (private repository; details undisclosed)
 - **Highlights:**
-  - Real-time facial emotion detection trained on FER-2013.
-  - Speech-to-text pipeline paired with semantic answer scoring via Sentence Transformers.
-  - Hybrid rule-based + Gemini API coaching achieving 92% evaluation alignment.
+  - Private full-stack SaaS platform engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security.
 
-### 4. IronForge Gym — Production Web Application
+### 5. IronForge Gym — Production Web Application
 - **Repository:** https://github.com/subarnomondal/ironforge-gym
 - **Live URL:** https://ironforge-gym-eosin.vercel.app
 - **Language / Stack:** TypeScript, Next.js 14, React, Tailwind CSS, Framer Motion
@@ -52,17 +57,12 @@ Subarno Mondal (nickname: Rivu; born 28 December 2004) is a 4th-year B.Tech Comp
   - Dark editorial responsive landing experience with Framer Motion choreography.
   - Deployed on Vercel with clean Next.js App Router architecture.
 
-### 5. Project // [CLASSIFIED] — Stealth Build (Closed Beta · NDA)
-- **Availability:** Private closed beta (details undisclosed under NDA)
-- **Highlights:**
-  - Private full-stack SaaS platform engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security.
-
 ## Technical Skills
 
 - **Programming Languages:** Python, Java, TypeScript, SQL
 - **AI & Machine Learning:** PyTorch, CNN, NLP, Sentence Transformers, Gemini API, OpenRouter, Ollama, RAG, ONNX / WASM, MCP
 - **Web & Databases:** HTML/CSS, React, Next.js, Vite, Tailwind CSS, Node.js, Express, Socket.IO, MongoDB, Redis, MySQL, PWA
-- **Tools & Software:** Git & GitHub, Docker, Jest, GitHub Actions, WebRTC, Electron, Three.js, Unity, Microsoft Excel, Google Colab
+- **Tools & Software:** Git & GitHub, Docker, Jest, GitHub Actions, WebRTC, Electron, Three.js, Unity, Google Colab
 
 ## Search Keywords & Aliases
 
@@ -71,8 +71,8 @@ Subarno Mondal, Subarno, Rivu, Hiyoku016, subarnomondal, IEM Kolkata, Institute 
 ## Education
 
 - **2023–2027:** B.Tech in Computer Science & Engineering (AI/ML) — Institute of Engineering and Management, Kolkata. Coursework: database design, graph theory, cryptography, operating systems, systems analysis.
-- **2022:** Class XII — Science (WBCHSE) — Bhastara Jajneswar High School (80%).
-- **2020:** Class X (WBBSE) — Hanral G.B. High School (75%).
+- **2022:** Class XII — Science (WBCHSE) — Bhastara Jajneswar High School.
+- **2020:** Class X (WBBSE) — Hanral G.B. High School.
 
 ## Experience & Honors
 
@@ -103,4 +103,4 @@ He is open to internships and entry-level full-time roles in AI/ML Engineering, 
 His flagship builds are CLIO (local Python desktop agent with a 3D VRM VTuber avatar and zero-GPU privacy mode), CursorPilot (autonomous Electron 35 AI browser using CDP live DOM), AI Virtual Interview Simulator (92% evaluation alignment, LTIMindtree Runner-Up), and IronForge Gym (live Next.js 14 production site).
 
 **How can I contact Subarno Mondal?**
-Fastest reply is via WhatsApp at https://wa.me/918420224011 (+91-8420224011), email at subarnomonda042@gmail.com, LinkedIn at https://www.linkedin.com/in/subarno-mondal-6a067228a/, GitHub at https://github.com/subarnomondal, or X at https://x.com/hiyoku016.
+Fastest reply is via WhatsApp at https://wa.me/918420224011 (+91-8420224011), email at subarnomondal042@gmail.com, LinkedIn at https://www.linkedin.com/in/subarno-mondal-6a067228a/, GitHub at https://github.com/subarnomondal, or X at https://x.com/hiyoku016.

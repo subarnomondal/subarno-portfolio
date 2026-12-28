@@ -149,7 +149,7 @@ const ABOUT = {
   year: "4th Year (2023–2027)",
   stats: [
     { number: "05", label: "Featured Builds", accent: "var(--volt)" },
-    { number: "10+", label: "Certifications", accent: "var(--cyan)" },
+    { number: "09", label: "Certifications", accent: "var(--cyan)" },
     { number: "1ST", label: "Runner-Up · LTIMindtree", accent: "var(--coral)" },
   ],
 };
@@ -222,7 +222,6 @@ const SKILLS = [
       "Electron",
       "Three.js",
       "Unity",
-      "Microsoft Excel",
       "Google Colab",
     ],
   },
@@ -236,7 +235,6 @@ const HOBBIES = [
     note: "Stories, big ideas & quiet deep-focus sessions.",
     accent: "var(--volt)",
     glow: "rgba(216, 255, 42, 0.22)",
-    bars: [94, 82, 68],
   },
   {
     code: "02",
@@ -245,7 +243,6 @@ const HOBBIES = [
     note: "Art direction, pacing & motion that inspires my UI.",
     accent: "var(--cyan)",
     glow: "rgba(0, 240, 255, 0.22)",
-    bars: [76, 96, 84],
   },
   {
     code: "03",
@@ -254,7 +251,6 @@ const HOBBIES = [
     note: "Soundtracks that fuel late-night building streaks.",
     accent: "var(--coral)",
     glow: "rgba(255, 42, 109, 0.22)",
-    bars: [88, 86, 94],
   },
   {
     code: "04",
@@ -263,7 +259,6 @@ const HOBBIES = [
     note: "Game worlds, mechanics & snappy interactive feel.",
     accent: "var(--volt)",
     glow: "rgba(216, 255, 42, 0.22)",
-    bars: [82, 90, 96],
   },
   {
     code: "05",
@@ -272,7 +267,6 @@ const HOBBIES = [
     note: "Late-night experiments, tiny tools & weird ideas.",
     accent: "var(--cyan)",
     glow: "rgba(0, 240, 255, 0.22)",
-    bars: [92, 98, 90],
   },
 ];
 
@@ -332,26 +326,6 @@ const MISSIONS: MissionItem[] = [
   },
   {
     code: "02",
-    date: "JUN 2026",
-    title: "IronForge Gym",
-    subtitle: "TypeScript · Production Web App",
-    badge: "LIVE ON VERCEL",
-    accent: "var(--coral)",
-    image: "/svg/project-ironforge.svg",
-    alt: "Custom vector artwork representing IronForge Gym web application",
-    stars: 1,
-    desc: "High-energy responsive landing experience engineered with Next.js 14, Tailwind CSS, TypeScript, and fluid Framer Motion choreography.",
-    highlights: [
-      "Next.js 14 App Router with responsive dark editorial UI",
-      "Smooth Framer Motion transitions and interactive sections",
-      "Deployed live on Vercel with clean TypeScript architecture",
-    ],
-    tags: ["Next.js 14", "React", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/subarnomondal/ironforge-gym",
-    live: "https://ironforge-gym-eosin.vercel.app",
-  },
-  {
-    code: "03",
     date: "DEC 2026",
     title: "CLIO",
     subtitle: "Python · Local AGI Desktop & VTuber Engine",
@@ -371,7 +345,7 @@ const MISSIONS: MissionItem[] = [
     github: "https://github.com/subarnomondal/CLIO",
   },
   {
-    code: "04",
+    code: "03",
     date: "DEC 2026",
     title: "CursorPilot",
     subtitle: "Electron 35 · Windows Installer & AI Browser",
@@ -391,8 +365,8 @@ const MISSIONS: MissionItem[] = [
     github: "https://github.com/subarnomondal/CursorPilot",
   },
   {
-    code: "05",
-    date: "CLOSED BETA · NDA",
+    code: "04",
+    date: "CLOSED BETA · PRIVATE REPO",
     title: "Project // [CLASSIFIED]",
     subtitle: "Stealth Build · Undisclosed",
     badge: "REDACTED",
@@ -405,6 +379,26 @@ const MISSIONS: MissionItem[] = [
       "Offline-first sync queue, automated test suites & containers",
     ],
     tags: ["React 19", "Node.js", "MongoDB", "Redis", "Docker"],
+  },
+  {
+    code: "05",
+    date: "JUN 2026",
+    title: "IronForge Gym",
+    subtitle: "TypeScript · Production Web App",
+    badge: "LIVE ON VERCEL",
+    accent: "var(--coral)",
+    image: "/svg/project-ironforge.svg",
+    alt: "Custom vector artwork representing IronForge Gym web application",
+    stars: 1,
+    desc: "High-energy responsive landing experience engineered with Next.js 14, Tailwind CSS, TypeScript, and fluid Framer Motion choreography.",
+    highlights: [
+      "Next.js 14 App Router with responsive dark editorial UI",
+      "Smooth Framer Motion transitions and interactive sections",
+      "Deployed live on Vercel with clean TypeScript architecture",
+    ],
+    tags: ["Next.js 14", "React", "Tailwind CSS", "Framer Motion"],
+    github: "https://github.com/subarnomondal/ironforge-gym",
+    live: "https://ironforge-gym-eosin.vercel.app",
   },
   {
     code: "06",
@@ -436,13 +430,13 @@ const EDUCATION = [
     date: "2022",
     title: "Class XII — Science (WBCHSE)",
     org: "Bhastara Jajneswar High School",
-    desc: "Scored 80% in board examinations. Science stream with Mathematics and Computer Science.",
+    desc: "Science stream with Mathematics and Computer Science.",
   },
   {
     date: "2020",
     title: "Class X (WBBSE)",
     org: "Hanral G.B. High School",
-    desc: "Scored 75% in board examinations. Developed early interest in programming and technology.",
+    desc: "Developed early interest in programming and technology.",
   },
 ];
 
@@ -507,8 +501,7 @@ const SOCIALS = [
   { label: "GitHub", href: "https://github.com/subarnomondal", handle: "@subarnomondal" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/subarno-mondal-6a067228a/", handle: "linkedin.com/in/subarno-mondal" },
   { label: "X", href: "https://x.com/hiyoku016", handle: "@hiyoku016" },
-  { label: "Instagram", href: "https://www.instagram.com/username_not_found_v.2.3/", handle: "@username_not_found_v.2.3" },
-  { label: "Email", href: "mailto:subarnomonda042@gmail.com", handle: "subarnomonda042@gmail.com" },
+  { label: "Email", href: "mailto:subarnomondal042@gmail.com", handle: "subarnomondal042@gmail.com" },
   { label: "Phone", href: "tel:+918420224011", handle: "+91-8420224011" },
 ];
 
@@ -715,11 +708,13 @@ export default function Home() {
             liveDestY =
               liveTop +
               Math.max(liveTarget.offsetHeight - window.innerHeight, 0) *
-                ((last + 0.5) / MISSIONS.length);
+              ((last + 0.5) / MISSIONS.length);
           }
         }
         document.documentElement.dataset.warpJump = "1";
         window.scrollTo({ top: liveDestY, behavior: "instant" });
+        // Force ScrollEngine to snap smoothStageP/--p/--cx/activeSection synchronously before cut opens
+        window.dispatchEvent(new Event("scroll"));
       };
 
       if (!isMotionOk()) {
@@ -738,6 +733,7 @@ export default function Home() {
       setMobileNavOpen(false);
 
       const startCut = () => {
+        stepLockRef.current = 0;
         setWarp(meta);
         window.setTimeout(jumpNow, 190);
         window.setTimeout(() => {
@@ -809,8 +805,6 @@ export default function Home() {
         } else {
           const maxScroll = Math.max(curEl.offsetHeight - vh, 1);
           const rawP = Math.max(0, Math.min(1, -rect.top / maxScroll));
-          const domP = parseFloat(curEl.style.getPropertyValue("--p"));
-          const smoothP = Number.isFinite(domP) ? domP : rawP;
           const curStep =
             curId === "skills"
               ? Math.round(rawP * (count - 1))
@@ -833,11 +827,10 @@ export default function Home() {
             return;
           }
 
-          // Wait until the final/first slide finishes settling before cutting out
-          const settled = Math.abs(smoothP - rawP) < 0.08;
+          // Check true scroll position (rawP) so inertia lag never traps or drops reverse scroll
           const exitDown = curId === "skills" ? 0.92 : 0.86;
           const exitUp = curId === "skills" ? 0.08 : 0.14;
-          if (!settled || (dir === 1 && smoothP < exitDown) || (dir === -1 && smoothP > exitUp)) {
+          if ((dir === 1 && rawP < exitDown) || (dir === -1 && rawP > exitUp)) {
             return;
           }
         }
@@ -1245,7 +1238,7 @@ export default function Home() {
                   <span className="dossier-reticle dossier-reticle--br" aria-hidden="true" />
                   <div className="dossier-portrait__meta">
                     <span>CSE · AI/ML</span>
-                    <span>DOB 28.12.2004</span>
+                    <span>BATCH 2023—2027</span>
                   </div>
                 </div>
                 <div className="dossier-idbar" aria-hidden="true">
@@ -1503,21 +1496,6 @@ export default function Home() {
                     <h3 className="hobby-arena__title">{activeHobby.title}</h3>
                     <p className="hobby-arena__note">{activeHobby.note}</p>
 
-                    <div className="hobby-stats" aria-label="Energy profile">
-                      {(["FOCUS", "CREATIVITY", "FLOW"] as const).map((label, idx) => (
-                        <div key={label} className="hobby-stat">
-                          <span className="hobby-stat__label">{label}</span>
-                          <div className="hobby-stat__track">
-                            <span
-                              className="hobby-stat__fill"
-                              style={{ width: `${activeHobby.bars[idx]}%` }}
-                            />
-                          </div>
-                          <span className="hobby-stat__val">{activeHobby.bars[idx]}%</span>
-                        </div>
-                      ))}
-                    </div>
-
                     <div className="hobby-arena__nav">
                       <button
                         type="button"
@@ -1616,7 +1594,7 @@ export default function Home() {
                             </svg>
                           </span>
                           <span className="mission-classified-banner__tag">
-                            CLEARANCE // NDA · CLOSED BETA
+                            CLEARANCE // PRIVATE · CLOSED BETA
                           </span>
                           <p className="mission-classified-banner__big">
                             {"[ "}<span>REDACTED</span>{" ]"}
@@ -1646,11 +1624,11 @@ export default function Home() {
                       ) : activeMission.liveHologram ? (
                         <InterviewSimSvg />
                       ) : activeMission.code === "02" ? (
-                        <IronForgeSvg />
-                      ) : activeMission.code === "03" ? (
                         <ClioOrbSvg />
-                      ) : activeMission.code === "04" ? (
+                      ) : activeMission.code === "03" ? (
                         <CursorPilotSvg />
+                      ) : activeMission.code === "05" ? (
+                        <IronForgeSvg />
                       ) : (
                         <Image
                           src={activeMission.image!}
@@ -1665,10 +1643,11 @@ export default function Home() {
                         {activeMission.isMap
                           ? "MAP // 00"
                           : activeMission.isClassified
-                            ? "NDA // 05"
-                            : activeMission.isEnd
-                              ? `OUTRO // ${activeMission.code}`
-                              : `MISSION // ${activeMission.code}`}
+                            ? `PVT // ${activeMission.code}`
+                            : `MISSION // ${activeMission.code}`}
+                        : activeMission.isEnd
+                        ? `OUTRO // ${activeMission.code}`
+                        : `MISSION // ${activeMission.code}`}
                       </span>
                       <span className="gh-card__stars">
                         {activeMission.stars ? `★ ${activeMission.stars}` : activeMission.badge}
@@ -1705,7 +1684,7 @@ export default function Home() {
                             </a>
                           ) : (
                             <span className="gh-card__link gh-card__link--muted">
-                              {activeMission.isClassified ? "Classified · Closed Beta" : "Private · Academic"}
+                              {activeMission.isClassified ? "Private · Closed Beta" : "Private · Academic"}
                             </span>
                           )}
                           {activeMission.live && (
@@ -2104,7 +2083,7 @@ export default function Home() {
                 </nav>
 
                 <div className="direct-meta">
-                  <a href="mailto:subarnomonda042@gmail.com">subarnomonda042@gmail.com</a>
+                  <a href="mailto:subarnomondal042@gmail.com">subarnomondal042@gmail.com</a>
                   <span aria-hidden="true">·</span>
                   <a href="tel:+918420224011">+91-8420224011</a>
                 </div>

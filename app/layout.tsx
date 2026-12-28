@@ -205,7 +205,6 @@ const jsonLdGraph = {
       "@id": `${SITE_URL}/#person`,
       name: "Subarno Mondal",
       alternateName: ["Rivu", "Hiyoku016", "subarnomondal"],
-      birthDate: "2004-12-28",
       homeLocation: {
         "@type": "Place",
         name: "Kolkata, West Bengal, India",
@@ -228,14 +227,13 @@ const jsonLdGraph = {
         "@type": "EducationalOrganization",
         name: "Institute of Engineering and Management, Kolkata",
       },
-      email: "subarnomonda042@gmail.com",
+      email: "subarnomondal042@gmail.com",
       telephone: "+91-8420224011",
       url: SITE_URL,
       sameAs: [
         "https://github.com/subarnomondal",
         "https://www.linkedin.com/in/subarno-mondal-6a067228a/",
         "https://x.com/hiyoku016",
-        "https://www.instagram.com/username_not_found_v.2.3/",
       ],
       knowsAbout: [
         "Artificial Intelligence",
@@ -433,7 +431,7 @@ const jsonLdGraph = {
           name: "How can recruiters or collaborators contact Subarno Mondal?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Fastest contact is WhatsApp (+91-8420224011, https://wa.me/918420224011), email (subarnomonda042@gmail.com), LinkedIn, GitHub (@subarnomondal), or X (@hiyoku016).",
+            text: "Fastest contact is WhatsApp (+91-8420224011, https://wa.me/918420224011), email (subarnomondal042@gmail.com), LinkedIn, GitHub (@subarnomondal), or X (@hiyoku016).",
           },
         },
       ],

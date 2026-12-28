@@ -5,11 +5,11 @@ interface ProjectMapSvgProps {
 }
 
 const NODES = [
-  { idx: 1, code: "01", label: "Interview AI", date: "2025", x: 84, y: 158, color: "#d8ff2a" },
-  { idx: 2, code: "02", label: "IronForge Gym", date: "JUN 26", x: 192, y: 88, color: "#ff2a6d" },
-  { idx: 3, code: "03", label: "CLIO VTuber", date: "DEC 26", x: 304, y: 156, color: "#00f0ff" },
-  { idx: 4, code: "04", label: "CursorPilot", date: "DEC 26", x: 416, y: 84, color: "#d8ff2a" },
-  { idx: 5, code: "05", label: "[REDACTED]", date: "BETA", x: 522, y: 152, color: "#ff2a6d" },
+  { idx: 1, code: "01", label: "Interview AI", date: "2025", x: 84, y: 152, color: "#d8ff2a", below: true },
+  { idx: 2, code: "02", label: "CLIO VTuber", date: "DEC 26", x: 192, y: 86, color: "#00f0ff", below: false },
+  { idx: 3, code: "03", label: "CursorPilot", date: "DEC 26", x: 304, y: 152, color: "#d8ff2a", below: true },
+  { idx: 4, code: "04", label: "[REDACTED]", date: "BETA", x: 416, y: 84, color: "#ff2a6d", below: false },
+  { idx: 5, code: "05", label: "IronForge Gym", date: "JUN 26", x: 522, y: 150, color: "#ff2a6d", below: true },
 ];
 
 /**
@@ -22,7 +22,7 @@ export default function ProjectMapSvg({ onJump }: ProjectMapSvgProps) {
     <div className="pmap-wrap">
       <svg
         className="pmap-svg"
-        viewBox="0 0 600 230"
+        viewBox="0 0 600 240"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
@@ -41,8 +41,8 @@ export default function ProjectMapSvg({ onJump }: ProjectMapSvgProps) {
           </linearGradient>
         </defs>
 
-        <rect width="600" height="230" fill="#070b14" />
-        <rect width="600" height="230" fill="url(#pmap-grid)" />
+        <rect width="600" height="240" fill="#070b14" />
+        <rect width="600" height="240" fill="url(#pmap-grid)" />
 
         {/* Subtle topographic district contours */}
         <path
@@ -61,14 +61,14 @@ export default function ProjectMapSvg({ onJump }: ProjectMapSvgProps) {
 
         {/* Animated transit route connecting all 5 project sectors */}
         <path
-          d="M84 158 L192 88 L304 156 L416 84 L522 152"
+          d="M84 152 L192 86 L304 152 L416 84 L522 150"
           stroke="url(#pmap-route)"
           strokeWidth="3"
           strokeOpacity="0.38"
         />
         <path
           className="pmap-flow"
-          d="M84 158 L192 88 L304 156 L416 84 L522 152"
+          d="M84 152 L192 86 L304 152 L416 84 L522 150"
           stroke="#d8ff2a"
           strokeWidth="2.6"
           strokeDasharray="16 28"
@@ -95,7 +95,7 @@ export default function ProjectMapSvg({ onJump }: ProjectMapSvgProps) {
             <circle r="13" fill="#080c15" stroke={n.color} strokeWidth="2.2" />
             <circle r="4.5" fill={n.color} />
             <text
-              y="-20"
+              y={n.below ? 45 : -22}
               textAnchor="middle"
               fill={n.color}
               fontSize="10"
@@ -106,7 +106,7 @@ export default function ProjectMapSvg({ onJump }: ProjectMapSvgProps) {
               {n.code} · {n.date}
             </text>
             <text
-              y="32"
+              y="30"
               textAnchor="middle"
               fill="#f4f3ee"
               fontSize="11.5"
@@ -119,10 +119,10 @@ export default function ProjectMapSvg({ onJump }: ProjectMapSvgProps) {
         ))}
 
         {/* Corner compass tag */}
-        <path d="M16 32V16H32M584 198V214H568" stroke="#00f0ff" strokeWidth="2" />
+        <path d="M16 32V16H32M584 208V224H568" stroke="#00f0ff" strokeWidth="2" />
         <text
           x="22"
-          y="214"
+          y="224"
           fill="#00f0ff"
           fontSize="9"
           fontFamily="var(--font-mono)"
