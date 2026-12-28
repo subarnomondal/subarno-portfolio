@@ -1644,10 +1644,9 @@ export default function Home() {
                           ? "MAP // 00"
                           : activeMission.isClassified
                             ? `PVT // ${activeMission.code}`
-                            : `MISSION // ${activeMission.code}`}
-                        : activeMission.isEnd
-                        ? `OUTRO // ${activeMission.code}`
-                        : `MISSION // ${activeMission.code}`}
+                            : activeMission.isEnd
+                              ? `OUTRO // ${activeMission.code}`
+                              : `MISSION // ${activeMission.code}`}
                       </span>
                       <span className="gh-card__stars">
                         {activeMission.stars ? `★ ${activeMission.stars}` : activeMission.badge}
