@@ -282,6 +282,7 @@ interface MissionItem {
   tags: string[];
   github?: string;
   live?: string;
+  download?: string;
   stars?: number;
   image?: string;
   alt?: string;
@@ -363,6 +364,7 @@ const MISSIONS: MissionItem[] = [
     ],
     tags: ["TypeScript", "Electron", "Windows", "CDP", "Ollama"],
     github: "https://github.com/subarnomondal/CursorPilot",
+    download: "https://github.com/subarnomondal/CursorPilot/releases/latest",
   },
   {
     code: "04",
@@ -1735,6 +1737,16 @@ export default function Home() {
                               rel="noopener noreferrer"
                             >
                               Live ↗
+                            </a>
+                          )}
+                          {activeMission.download && (
+                            <a
+                              href={activeMission.download}
+                              className="gh-card__link gh-card__link--live"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Win .exe ↓
                             </a>
                           )}
                         </div>

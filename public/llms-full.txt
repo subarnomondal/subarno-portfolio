@@ -41,7 +41,7 @@ Subarno Mondal (nickname: Rivu) is a 4th-year B.Tech Computer Science & Engineer
   - Supports 6 free-tier cloud LLM providers plus local Ollama / LM Studio with key rotation and encrypted storage.
   - Slash commands for `/test` QA crawls and 7-stage `/security` audits.
   - Built-in stdio MCP server and JSONL error logger.
-  - Packaged with a Windows one-click NSIS installer (`CursorPilot Setup 1.0.1.exe` via `deploy.bat`).
+  - Packaged as a working Windows desktop app with a one-click NSIS `.exe` installer: https://github.com/subarnomondal/CursorPilot/releases/latest
 
 ### 4. Project // [CLASSIFIED] — Stealth Build (Closed Beta · Private Repo)
 - **Availability:** Private closed beta (private repository; details undisclosed)

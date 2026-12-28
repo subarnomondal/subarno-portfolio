@@ -365,6 +365,7 @@ const jsonLdGraph = {
               "Autonomous AI Chromium browser built with Electron 35 (with a Windows one-click NSIS .exe installer) reading live DOM via Chrome DevTools Protocol (no screenshots) for QA crawls, 7-stage security audits, and stdio MCP tool use.",
             programmingLanguage: "TypeScript",
             codeRepository: "https://github.com/subarnomondal/CursorPilot",
+            sameAs: "https://github.com/subarnomondal/CursorPilot/releases/latest",
             author: { "@id": `${SITE_URL}/#person` },
           },
         },
