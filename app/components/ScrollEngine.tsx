@@ -152,17 +152,25 @@ export default function ScrollEngine({
           if (el.dataset.scrollStage === "hero") heroProgressRef.current = 0;
           continue;
         }
+        const stageName = el.dataset.scrollStage;
+        // Phones (< 768px) keep #hero crisp & static while natively scrolling past it
+        if (vw < 768 && stageName === "hero") {
+          smoothStageP.set(el, 0);
+          el.style.setProperty("--p", "0");
+          stageP.set(el, 0);
+          heroProgressRef.current = 0;
+          continue;
+        }
         const rect = el.getBoundingClientRect();
         const mode = el.dataset.scrollMode;
         const targetP =
           mode === "pin"
-            ? clamp01(-rect.top / Math.max(rect.height - vh, 1))
+            ? clamp01(-rect.top / (rect.height > vh + 2 ? rect.height - vh : Math.max(vh, 1)))
             : clamp01((vh - rect.top) / Math.max(vh + rect.height, 1));
 
         const prevP = smoothStageP.get(el);
         // Only apply damped inertia to multi-stop horizontal/guided decks (#skills, #projects) on desktop;
         // #hero, compact swipe decks (< 1024px), and regular bands track scroll 1:1 with zero stale drift
-        const stageName = el.dataset.scrollStage;
         const useInertia =
           !isWarp && vw >= 1024 && (stageName === "arsenal" || stageName === "mission");
         let p: number;

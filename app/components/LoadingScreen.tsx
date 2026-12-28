@@ -3,33 +3,22 @@
 import { useEffect, useState } from "react";
 
 /**
- * LoadingScreen — Fast kinetic split-shutter boot sequence (~0.95s total).
+ * LoadingScreen — Self-opening CSS kinetic split-shutter boot sequence (~0.98s).
+ * CSS keyframes drive the split/hide so the splash screen can never freeze even
+ * during Fast Refresh, slow mobile networks, or JS hydration hiccups.
  */
 export default function LoadingScreen() {
-  const [phase, setPhase] = useState<"boot" | "open" | "done">("boot");
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      const doneNow = setTimeout(() => setPhase("done"), 0);
-      return () => clearTimeout(doneNow);
-    }
-
-    const openTimer = setTimeout(() => setPhase("open"), 260);
-    const doneTimer = setTimeout(() => setPhase("done"), 620);
-    return () => {
-      clearTimeout(openTimer);
-      clearTimeout(doneTimer);
-    };
+    const doneTimer = setTimeout(() => setDone(true), 1020);
+    return () => clearTimeout(doneTimer);
   }, []);
 
-  if (phase === "done") return null;
+  if (done) return null;
 
   return (
-    <div
-      className={`shutter-loader ${phase === "open" ? "shutter-loader--open" : ""}`}
-      aria-hidden="true"
-    >
+    <div className="shutter-loader" aria-hidden="true">
       <div className="shutter-loader__half shutter-loader__half--top" />
       <div className="shutter-loader__half shutter-loader__half--bottom" />
       <div className="shutter-loader__core">

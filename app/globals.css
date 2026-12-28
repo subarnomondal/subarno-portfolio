@@ -115,6 +115,7 @@ body {
   display: grid;
   place-items: center;
   pointer-events: none;
+  animation: shutter-hide 0.01s linear 0.98s forwards;
 }
 
 .shutter-loader__half {
@@ -123,26 +124,19 @@ body {
   right: 0;
   height: 52%;
   background: var(--ink-void);
-  transition: transform 0.58s cubic-bezier(0.78, 0, 0.22, 1);
   will-change: transform;
 }
 
 .shutter-loader__half--top {
   top: 0;
   border-bottom: 2px solid var(--volt);
+  animation: shutter-top-open 0.56s cubic-bezier(0.78, 0, 0.22, 1) 0.36s forwards;
 }
 
 .shutter-loader__half--bottom {
   bottom: 0;
   border-top: 2px solid var(--cyan);
-}
-
-.shutter-loader--open .shutter-loader__half--top {
-  transform: translate3d(0, -102%, 0);
-}
-
-.shutter-loader--open .shutter-loader__half--bottom {
-  transform: translate3d(0, 102%, 0);
+  animation: shutter-bot-open 0.56s cubic-bezier(0.78, 0, 0.22, 1) 0.36s forwards;
 }
 
 .shutter-loader__core {
@@ -152,12 +146,32 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  transition: opacity 0.26s ease, transform 0.45s ease;
+  animation: shutter-core-out 0.28s ease 0.36s forwards;
 }
 
-.shutter-loader--open .shutter-loader__core {
-  opacity: 0;
-  transform: scale(1.12);
+@keyframes shutter-top-open {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -102%, 0); }
+}
+
+@keyframes shutter-bot-open {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, 102%, 0); }
+}
+
+@keyframes shutter-core-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.12); }
+}
+
+@keyframes shutter-hide {
+  to { visibility: hidden; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shutter-loader {
+    display: none;
+  }
 }
 
 .shutter-loader__tag {
@@ -3442,10 +3456,6 @@ body {
     color: var(--cyan);
   }
 
-  .site-footer {
-    padding-bottom: 76px;
-  }
-
   .hero-title {
     font-size: clamp(46px, 13vw, 76px);
   }
@@ -5163,6 +5173,12 @@ body {
   padding: 28px 0;
 }
 
+@media (max-width: 1023px) {
+  .site-footer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
 .site-footer__inner {
   display: flex;
   align-items: center;
@@ -5602,54 +5618,111 @@ body {
 }
 
 /* ══════════════════════════════════════
-   MOBILE GPU PERF GUARDS (< 768px)
-   Layout & chapter-cut choreography now match tablet portrait (768–1023px).
+   MOBILE NATIVE SCROLL + PERF GUARDS (< 768px)
+   Tablet (768–1023px) & desktop (>= 1024px) keep full chapter cuts unchanged.
    ══════════════════════════════════════ */
 
-@keyframes mob-cut-curtain {
-  0%   { opacity: 0; }
-  18%  { opacity: 1; }
-  68%  { opacity: 1; }
-  100% { opacity: 0; }
+.map-compact-copy {
+  display: none;
 }
 
-@keyframes mob-cut-label {
-  0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); }
-  24%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  66%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  100% { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.98); }
+@media (max-width: 1023px) {
+  .map-desktop-copy {
+    display: none;
+  }
+
+  .map-compact-copy {
+    display: inline;
+  }
 }
 
 @media (max-width: 767px) {
-  /* Full-bleed solid curtain for phones (< 768px) — zero top/bottom gap during address-bar shifts,
-     and solid opacity:1 from ~94ms to ~354ms completely covers the 190ms scroll jump. */
-  .warp-top {
-    inset: -8vh -2px;
-    background: var(--ink-void);
-  }
-
-  .warp-top.is-active,
-  .warp-fx--slash,
-  .warp-fx--shutter,
-  .warp-fx--glitch,
-  .warp-fx--zoom,
-  .warp-fx--paper,
-  .warp-fx--signal {
-    animation: mob-cut-curtain 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-    background: var(--ink-void);
-  }
-
-  .warp-fx--paper {
-    background: var(--paper);
-  }
-
-  .warp-top.is-active .warp-top__label {
-    animation: mob-cut-label 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .warp-top.is-active::before,
-  .warp-top.is-active::after {
+  /* Static legible #hero while scrolling natively — no fade-out, zoom jump, or WebGL layer */
+  .hero-3d-scene,
+  .hero-mid-stamp {
     display: none;
+  }
+
+  .hero-bg-wrap,
+  .hero-watermark,
+  .hero-content {
+    transform: none;
+    will-change: auto;
+  }
+
+  .hero-content,
+  .hero-cue {
+    opacity: 1;
+  }
+
+  /* Keep #hero bottom cue crisp on one line above .mobile-hud */
+  .hero-watermark {
+    bottom: 24px;
+    -webkit-text-stroke-color: rgba(216, 255, 42, 0.1);
+  }
+
+  .hero-cue {
+    bottom: 78px;
+    gap: 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .hero-cue__meter {
+    gap: 8px;
+  }
+
+  .hero-cue__line {
+    width: 28px;
+  }
+
+  /* Seamless atmospheric fade dissolving #hero shutters & watermark into #about */
+  .hero-stage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 132px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(14, 17, 25, 0) 0%,
+      rgba(14, 17, 25, 0.72) 60%,
+      var(--ink-panel) 100%
+    );
+  }
+
+  /* Intentional editorial seam dividers between every scrolled chapter on phones */
+  .dossier-section {
+    border-top: 1px solid rgba(0, 240, 255, 0.24);
+    box-shadow: inset 0 28px 42px -28px rgba(0, 240, 255, 0.28);
+  }
+
+  .arsenal-stage {
+    border-top: 1px solid rgba(216, 255, 42, 0.28);
+    box-shadow: inset 0 28px 40px -28px rgba(216, 255, 42, 0.22);
+  }
+
+  .hobby-band {
+    box-shadow: inset 0 28px 40px -28px rgba(0, 240, 255, 0.2);
+  }
+
+  .mission-stage {
+    border-top: 1px solid rgba(255, 42, 109, 0.28);
+    box-shadow: inset 0 28px 40px -28px rgba(255, 42, 109, 0.2);
+  }
+
+  .archive-section {
+    border-top: 4px solid var(--volt);
+    box-shadow: 0 -10px 28px rgba(216, 255, 42, 0.14);
+  }
+
+  .uplink-section {
+    border-top: 4px solid var(--coral);
+    box-shadow: inset 0 28px 44px -28px rgba(255, 42, 109, 0.24);
   }
 
   /* Prevent card/entrance animations from bleeding vertically into neighboring sections on phones */

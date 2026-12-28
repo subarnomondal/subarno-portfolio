@@ -876,8 +876,15 @@ export default function Home() {
       const href = anchor.getAttribute("href") ?? "";
       if (href.length < 2) return;
       const id = href.slice(1);
-      if (!document.getElementById(id)) return;
+      const target = document.getElementById(id);
+      if (!target) return;
       e.preventDefault();
+      // Phones (< 768px) use native smooth anchor scrolling — zero blackout curtain wipes
+      if (window.innerWidth < 768) {
+        setMobileNavOpen(false);
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       triggerSectorCut(id);
     };
 
@@ -931,8 +938,8 @@ export default function Home() {
     };
 
     const onTouchStart = (e: TouchEvent) => {
-      // Mobile & tablet portrait (< 1024px) share edge-aware chapter-cut swipe navigation
-      if (!isMotionOk() || e.touches.length !== 1) {
+      // Phones (< 768px) use 100% native vertical scrolling; tablet portrait (768–1023px) keeps cuts
+      if (window.innerWidth < 768 || !isMotionOk() || e.touches.length !== 1) {
         touchActive = false;
         touchWatchUntil = 0;
         return;
@@ -1705,14 +1712,34 @@ export default function Home() {
 
                     <div className="mission-tl-card__body">
                       <div className="mission-tl-card__meta">
-                        <span>{activeMission.subtitle}</span>
+                        <span>
+                          {activeMission.isMap ? (
+                            <>
+                              <span className="map-desktop-copy">{activeMission.subtitle}</span>
+                              <span className="map-compact-copy">Interactive Map · 5 Featured Builds</span>
+                            </>
+                          ) : (
+                            activeMission.subtitle
+                          )}
+                        </span>
                         <time className="mission-stop__date">{activeMission.date}</time>
                       </div>
                       <h3 className="mission-tl-card__title">{activeMission.title}</h3>
                       <p className="mission-tl-card__desc">{activeMission.desc}</p>
                       <ul className="mission-highlights" role="list">
                         {activeMission.highlights.map((h) => (
-                          <li key={h}>{h}</li>
+                          <li key={h}>
+                            {activeMission.isMap && h.includes("CLIO") ? (
+                              <>
+                                <span className="map-desktop-copy">{h}</span>
+                                <span className="map-compact-copy">
+                                  Or tap Next / swipe sideways to explore every build
+                                </span>
+                              </>
+                            ) : (
+                              h
+                            )}
+                          </li>
                         ))}
                       </ul>
                       <div className="mission-tl-card__foot">
