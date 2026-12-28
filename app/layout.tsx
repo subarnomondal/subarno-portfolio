@@ -234,6 +234,7 @@ const jsonLdGraph = {
         "https://github.com/subarnomondal",
         "https://www.linkedin.com/in/subarno-mondal-6a067228a/",
         "https://x.com/hiyoku016",
+        "https://www.instagram.com/username_not_found_v.2.3/",
       ],
       knowsAbout: [
         "Artificial Intelligence",

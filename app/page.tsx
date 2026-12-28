@@ -430,7 +430,7 @@ const EDUCATION = [
     date: "2022",
     title: "Class XII — Science (WBCHSE)",
     org: "Bhastara Jajneswar High School",
-    desc: "Science stream with Mathematics and Computer Science.",
+    desc: "Science stream with Mathematics and Biology.",
   },
   {
     date: "2020",
@@ -501,6 +501,7 @@ const SOCIALS = [
   { label: "GitHub", href: "https://github.com/subarnomondal", handle: "@subarnomondal" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/subarno-mondal-6a067228a/", handle: "linkedin.com/in/subarno-mondal" },
   { label: "X", href: "https://x.com/hiyoku016", handle: "@hiyoku016" },
+  { label: "Instagram", href: "https://www.instagram.com/username_not_found_v.2.3/", handle: "@username_not_found_v.2.3" },
   { label: "Email", href: "mailto:subarnomondal042@gmail.com", handle: "subarnomondal042@gmail.com" },
   { label: "Phone", href: "tel:+918420224011", handle: "+91-8420224011" },
 ];
