@@ -8,8 +8,8 @@ const NODES = [
   { idx: 1, code: "01", label: "Interview AI", date: "2025", x: 84, y: 152, color: "#d8ff2a", below: true },
   { idx: 2, code: "02", label: "CLIO VTuber", date: "DEC 26", x: 192, y: 86, color: "#00f0ff", below: false },
   { idx: 3, code: "03", label: "CursorPilot", date: "DEC 26", x: 304, y: 152, color: "#d8ff2a", below: true },
-  { idx: 4, code: "04", label: "[REDACTED]", date: "BETA", x: 416, y: 84, color: "#ff2a6d", below: false },
-  { idx: 5, code: "05", label: "IronForge Gym", date: "JUN 26", x: 522, y: 150, color: "#ff2a6d", below: true },
+  { idx: 4, code: "04", label: "[REDACTED]", date: "PRIVATE", x: 416, y: 84, color: "#ff2a6d", below: false },
+  { idx: 5, code: "05", label: "Web Builds", date: "2026", x: 522, y: 150, color: "#ff2a6d", below: true },
 ];
 
 /**

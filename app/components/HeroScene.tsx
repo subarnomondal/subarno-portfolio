@@ -30,12 +30,13 @@ export default function HeroScene({ scrollProgressRef }: HeroSceneProps) {
     );
     camera.position.set(0.6, 0.15, 5.8);
 
+    const isNarrowInit = window.innerWidth < 768;
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isNarrowInit,
       alpha: true,
-      powerPreference: "high-performance",
+      powerPreference: isNarrowInit ? "default" : "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+    renderer.setPixelRatio(isNarrowInit ? 1 : Math.min(window.devicePixelRatio, 1.25));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -101,8 +102,8 @@ export default function HeroScene({ scrollProgressRef }: HeroSceneProps) {
     });
     scene.add(gridHelper);
 
-    // Orbiting depth shards / particles
-    const particleCount = 180;
+    // Orbiting depth shards / particles (trimmed on phones for smooth 60fps hero)
+    const particleCount = isNarrowInit ? 80 : 180;
     const particleGeo = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);

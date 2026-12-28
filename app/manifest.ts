@@ -6,6 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Subarno // M",
     description:
       "Portfolio of Subarno 'Rivu' Mondal — B.Tech CSE (AI/ML) at IEM Kolkata, First Runner-Up at LTIMindtree Ideathon 2025. Open to AI/ML and Software Engineering roles.",
+    id: "/",
+    lang: "en",
     start_url: "/",
     display: "standalone",
     background_color: "#08090d",

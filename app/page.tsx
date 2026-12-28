@@ -9,7 +9,7 @@ import TiltCard from "./components/TiltCard";
 import TypeWriter from "./components/TypeWriter";
 import HeroCitySvg from "./components/HeroCitySvg";
 import InterviewSimSvg from "./components/InterviewSimSvg";
-import { IronForgeSvg, ClioOrbSvg, CursorPilotSvg } from "./components/MissionArtSvgs";
+import { WebBuildsSvg, ClioOrbSvg, CursorPilotSvg } from "./components/MissionArtSvgs";
 import ProjectMapSvg from "./components/ProjectMapSvg";
 import {
   LanguagesEmblem,
@@ -282,6 +282,7 @@ interface MissionItem {
   tags: string[];
   github?: string;
   live?: string;
+  liveLabel?: string;
   download?: string;
   stars?: number;
   image?: string;
@@ -313,7 +314,7 @@ const MISSIONS: MissionItem[] = [
     code: "01",
     date: "AUG — DEC 2025",
     title: "AI Virtual Interview Simulator",
-    subtitle: "Academic Project · LTIMindtree Runner-Up",
+    subtitle: "Academic Group Project · LTIMindtree Runner-Up",
     badge: "92% ALIGNMENT",
     accent: "var(--volt)",
     liveHologram: true,
@@ -368,13 +369,13 @@ const MISSIONS: MissionItem[] = [
   },
   {
     code: "04",
-    date: "CLOSED BETA · PRIVATE REPO",
+    date: "PRIVATE REPO",
     title: "Project // [CLASSIFIED]",
     subtitle: "Stealth Build · Undisclosed",
     badge: "REDACTED",
     accent: "var(--coral)",
     isClassified: true,
-    desc: "An unreleased, private full-stack SaaS platform currently in closed beta — engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security. Details stay under wraps until launch.",
+    desc: "An unreleased, private full-stack SaaS platform currently in development — engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security. Details stay under wraps until launch.",
     highlights: [
       "Multi-tenant architecture with strict RBAC & tenant isolation",
       "Hardened auth, encrypted storage & distributed rate limiting",
@@ -384,23 +385,21 @@ const MISSIONS: MissionItem[] = [
   },
   {
     code: "05",
-    date: "JUN 2026",
-    title: "IronForge Gym",
-    subtitle: "TypeScript · Production Web App",
-    badge: "LIVE ON VERCEL",
+    date: "2025 — 2026",
+    title: "Web Builds & Client Sites",
+    subtitle: "Production Websites · Next.js & TypeScript",
+    badge: "LIVE IN PRODUCTION",
     accent: "var(--coral)",
-    image: "/svg/project-ironforge.svg",
-    alt: "Custom vector artwork representing IronForge Gym web application",
-    stars: 1,
-    desc: "High-energy responsive landing experience engineered with Next.js 14, Tailwind CSS, TypeScript, and fluid Framer Motion choreography.",
+    desc: "Custom, responsive production websites designed and shipped end to end — from dark editorial landing pages to interactive 3D web experiences.",
     highlights: [
-      "Next.js 14 App Router with responsive dark editorial UI",
-      "Smooth Framer Motion transitions and interactive sections",
-      "Deployed live on Vercel with clean TypeScript architecture",
+      "IronForge Gym — responsive Next.js 14 & Framer Motion site (live below)",
+      "This 3D Portfolio — Next.js 16, Three.js VRM & custom HUD choreography",
+      "Responsive dark-UI engineering, SEO & fast Vercel deployments",
     ],
-    tags: ["Next.js 14", "React", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/subarnomondal/ironforge-gym",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    github: "https://github.com/subarnomondal/subarno-portfolio",
     live: "https://ironforge-gym-eosin.vercel.app",
+    liveLabel: "IronForge ↗",
   },
   {
     code: "06",
@@ -410,7 +409,7 @@ const MISSIONS: MissionItem[] = [
     badge: "OUTRO",
     accent: "var(--volt)",
     isEnd: true,
-    desc: "You've seen all five builds — from multimodal AI/ML, local 3D desktop agents, and autonomous browser security to an unreleased stealth platform in closed beta.",
+    desc: "You've seen all five builds — from multimodal AI/ML, local 3D desktop agents, and autonomous browser security to an unreleased private platform and production web builds.",
     highlights: [
       "Open to AI/ML, Software Engineering & Full-Stack roles",
       "Scroll down to Ask Questions directly via WhatsApp",
@@ -452,8 +451,8 @@ const EXPERIENCE = [
   {
     date: "Aug — Dec 2025",
     title: "AI/ML Project Developer",
-    org: "Academic Project · IEM Kolkata",
-    desc: "Designed and built a full-stack AI interview simulator integrating computer vision (FER-2013), NLP (Sentence Transformers), and speech-to-text with 92% evaluation alignment.",
+    org: "Academic Group Project · IEM Kolkata",
+    desc: "Collaborated in a student team to design and build a full-stack AI interview simulator integrating computer vision (FER-2013), NLP (Sentence Transformers), and speech-to-text with 92% evaluation alignment.",
   },
 ];
 
@@ -921,8 +920,8 @@ export default function Home() {
     };
 
     const onTouchStart = (e: TouchEvent) => {
-      // Phones (< 768px) glide with live 60fps 3D scroll-linked animations instead of edge-locked cuts
-      if (window.innerWidth < 768 || !isMotionOk() || e.touches.length !== 1) {
+      // Mobile & tablet portrait (< 1024px) share edge-aware chapter-cut swipe navigation
+      if (!isMotionOk() || e.touches.length !== 1) {
         touchActive = false;
         touchWatchUntil = 0;
         return;
@@ -996,7 +995,7 @@ export default function Home() {
     };
 
     const onTouchScrollGuard = () => {
-      if (touchWatchUntil <= 0 || window.innerWidth < 768 || window.innerWidth >= 1024) return;
+      if (touchWatchUntil <= 0 || window.innerWidth >= 1024) return;
       const now = performance.now();
       if (now > touchWatchUntil) {
         touchWatchUntil = 0;
@@ -1068,11 +1067,6 @@ export default function Home() {
       >
         {warp && <span className="warp-top__label">{warp.label}</span>}
       </div>
-      {activeSection !== "hero" && !warp && SECTOR_META[activeSection] && (
-        <div key={activeSection} className="mob-chapter-toast" aria-hidden="true">
-          <span>{SECTOR_META[activeSection].label}</span>
-        </div>
-      )}
       {SHOW_RIVU && <RivuCompanion />}
       <ScrollEngine
         heroProgressRef={heroProgressRef}
@@ -1628,7 +1622,7 @@ export default function Home() {
                       {activeMission.isMap ? (
                         <ProjectMapSvg onJump={jumpToMission} />
                       ) : activeMission.isClassified ? (
-                        <div className="mission-classified-banner" role="img" aria-label="Classified stealth project in closed beta">
+                        <div className="mission-classified-banner" role="img" aria-label="Classified private stealth project">
                           <span className="mission-classified-banner__lock" aria-hidden="true">
                             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                               <rect x="4" y="11" width="16" height="10" rx="2" />
@@ -1637,7 +1631,7 @@ export default function Home() {
                             </svg>
                           </span>
                           <span className="mission-classified-banner__tag">
-                            CLEARANCE // PRIVATE · CLOSED BETA
+                            CLEARANCE // PRIVATE REPO
                           </span>
                           <p className="mission-classified-banner__big">
                             {"[ "}<span>REDACTED</span>{" ]"}
@@ -1671,7 +1665,7 @@ export default function Home() {
                       ) : activeMission.code === "03" ? (
                         <CursorPilotSvg />
                       ) : activeMission.code === "05" ? (
-                        <IronForgeSvg />
+                        <WebBuildsSvg />
                       ) : (
                         <Image
                           src={activeMission.image!}
@@ -1726,7 +1720,7 @@ export default function Home() {
                             </a>
                           ) : (
                             <span className="gh-card__link gh-card__link--muted">
-                              {activeMission.isClassified ? "Private · Closed Beta" : "Private · Academic"}
+                              {activeMission.isClassified ? "Private Repo" : "Academic · Group Project"}
                             </span>
                           )}
                           {activeMission.live && (
@@ -1736,7 +1730,7 @@ export default function Home() {
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              Live ↗
+                              {activeMission.liveLabel ?? "Live ↗"}
                             </a>
                           )}
                           {activeMission.download && (

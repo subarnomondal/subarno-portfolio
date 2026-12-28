@@ -22,6 +22,19 @@ const CLIP_FILES: Record<ClipName, string> = {
   Goodbye: "/animations/Goodbye.vrma",
 };
 
+// Warm HTTP cache once when approaching #projects (#hobbies) — zero WebGL work on #hobbies
+let vrmPrefetched = false;
+function prefetchClioAssets() {
+  if (vrmPrefetched || typeof window === "undefined") return;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (conn?.saveData) return;
+  vrmPrefetched = true;
+  const urls = ["/model.vrm", ...Object.values(CLIP_FILES)];
+  for (const url of urls) {
+    fetch(url, { priority: "low" } as RequestInit).catch(() => {});
+  }
+}
+
 interface IntroLine {
   code: string;
   title: string;
@@ -55,7 +68,7 @@ const INTROS: IntroLine[] = [
   {
     code: "01",
     title: "AI Interview Simulator",
-    line: "Stop 01: Built for real practice. A FER-2013 CNN reads facial emotions while Sentence Transformers + Gemini API coach your answers at 92% alignment.",
+    line: "Stop 01: An academic group project built for real practice. A FER-2013 CNN reads facial emotions while Sentence Transformers + Gemini API coach your answers at 92% alignment.",
     clip: "Surprised",
     thumb: "/project-interview-ai.jpg",
     yaw: -0.24,
@@ -97,7 +110,7 @@ const INTROS: IntroLine[] = [
   {
     code: "04",
     title: "Project // Classified",
-    line: "Stop 04 is top secret! Rivu is building a private full-stack SaaS platform in closed beta — multi-tenant, offline-resilient, and hardened end to end. No spoilers yet!",
+    line: "Stop 04 is top secret! Rivu is building a private full-stack SaaS platform — multi-tenant, offline-resilient, and hardened end to end. No spoilers yet!",
     clip: "Thinking",
     thumb: "/project-classified.jpg",
     yaw: -0.22,
@@ -110,10 +123,10 @@ const INTROS: IntroLine[] = [
   },
   {
     code: "05",
-    title: "IronForge Gym",
-    line: "Stop 05: IronForge Gym — a sleek, dark editorial Next.js 14 & Framer Motion site built for high-energy fitness branding, live on Vercel.",
+    title: "Web Builds & Sites",
+    line: "Stop 05: Production websites Rivu builds — including IronForge Gym and this very 3D Next.js + Three.js portfolio!",
     clip: "Jump",
-    thumb: "/project-ironforge.jpg",
+    thumb: "/project-web-builds.jpg",
     yaw: -0.16,
     happy: 0.48,
     surprised: 0,
@@ -200,21 +213,22 @@ export default function VTuberScene({ activeIdx }: VTuberSceneProps) {
       renderer.setSize(width, height);
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.86;
+      // MToon uses 1/PI Lambert irradiance; NoToneMapping + ~PI white key preserves true anime colors
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.toneMappingExposure = 1.0;
       host.appendChild(renderer.domElement);
 
-      scene.add(new THREE.HemisphereLight(0xdcebff, 0x1b1f33, 0.7));
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x3b3348, 0.65));
 
-      const key = new THREE.DirectionalLight(0xfff5f0, 0.88);
+      const key = new THREE.DirectionalLight(0xffffff, Math.PI * 0.92);
       key.position.set(1.2, 2.2, 2.4);
       scene.add(key);
 
-      const cyanRim = new THREE.DirectionalLight(0x00f0ff, 1.05);
+      const cyanRim = new THREE.DirectionalLight(0x00f0ff, 0.35);
       cyanRim.position.set(-2.6, 1.5, -1.3);
       scene.add(cyanRim);
 
-      const voltRim = new THREE.DirectionalLight(0xd8ff2a, 0.75);
+      const voltRim = new THREE.DirectionalLight(0xd8ff2a, 0.2);
       voltRim.position.set(2.3, 1.9, -1.5);
       scene.add(voltRim);
 
@@ -576,12 +590,13 @@ export default function VTuberScene({ activeIdx }: VTuberSceneProps) {
       document.addEventListener("visibilitychange", onVis);
 
       // Pause CLIO WebGL completely whenever #projects is off-screen
+      // Pause WebGL the moment #projects leaves view (0px margin so #hobbies never runs CLIO)
       const pauseIo = new IntersectionObserver(
         (entries) => {
           inView = entries.some((e) => e.isIntersecting);
           syncRun();
         },
-        { rootMargin: "120px 0px" }
+        { rootMargin: "0px", threshold: 0.05 }
       );
       pauseIo.observe(host);
 
@@ -604,38 +619,73 @@ export default function VTuberScene({ activeIdx }: VTuberSceneProps) {
       };
     };
 
+    // Only boot CLIO once #projects is genuinely on screen (never while viewing #hobbies!),
+    // and defer slightly past the 540ms chapter cut so WebGL shader compile never stalls scroll.
+    let bootTimer = 0;
+    const scheduleBoot = () => {
+      if (started || disposed || bootTimer) return;
+      bootTimer = window.setTimeout(() => {
+        bootTimer = 0;
+        if (!disposed) boot();
+      }, 560);
+    };
+    const cancelBoot = () => {
+      if (bootTimer) {
+        window.clearTimeout(bootTimer);
+        bootTimer = 0;
+      }
+    };
+
     const rect = host.getBoundingClientRect();
-    const alreadyNear = rect.top < window.innerHeight + 450 && rect.bottom > -450;
+    const alreadyVisible = rect.top < window.innerHeight * 0.95 && rect.bottom > window.innerHeight * 0.05;
+    // Download .vrm + .vrma silently in the background while user is on #hobbies (zero WebGL stall)
+    const prefetchIo = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          prefetchClioAssets();
+          prefetchIo.disconnect();
+        }
+      },
+      { rootMargin: "110% 0px" }
+    );
+    prefetchIo.observe(host);
+
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          boot();
-          io.disconnect();
+          scheduleBoot();
+        } else if (!started) {
+          cancelBoot();
         }
+        if (started) io.disconnect();
       },
-      { rootMargin: "450px 0px" }
+      { rootMargin: "0px", threshold: 0.05 }
     );
-    if (alreadyNear) {
-      boot();
-    } else {
-      io.observe(host);
+    if (alreadyVisible) {
+      prefetchClioAssets();
+      scheduleBoot();
     }
+    io.observe(host);
 
     return () => {
       disposed = true;
+      cancelBoot();
+      prefetchIo.disconnect();
       io.disconnect();
       cleanupScene?.();
     };
   }, [isMobile]);
 
+  if (isMobile) return null;
+
   const current = INTROS[activeIdx];
-  const showSpeech = isMobile || status === "ready" || status === "error";
+  const showSpeech = status === "ready" || status === "error";
 
   return (
-    <div className={`vtuber-stage ${isMobile ? "vtuber-stage--mobile" : ""}`} aria-hidden="true">
-      {!isMobile && <div ref={hostRef} className="vtuber-canvas-host" />}
+    <div className="vtuber-stage" aria-hidden="true">
+      <div ref={hostRef} className="vtuber-canvas-host" />
 
-      {!isMobile && status === "loading" && (
+      {status === "loading" && (
         <span className="vtuber-pill">LOADING CLIO 3D…</span>
       )}
 
@@ -666,7 +716,7 @@ export default function VTuberScene({ activeIdx }: VTuberSceneProps) {
             ))}
           </div>
 
-          {!isMobile && current.thumb && (
+          {current.thumb && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={current.thumb} alt={`${current.title} preview`} className="vtuber-speech__thumb" />
           )}

@@ -346,6 +346,18 @@ const jsonLdGraph = {
           "@type": "ListItem",
           position: 1,
           item: {
+            "@type": "SoftwareApplication",
+            name: "AI Virtual Interview Simulator",
+            applicationCategory: "EducationalApplication",
+            description:
+              "Academic group project — multimodal interview coach pairing FER-2013 CNN facial emotion detection with Sentence Transformers semantic answer scoring and hybrid rule-based + Gemini API coaching (92% evaluation alignment). First Runner-Up at LTIMindtree Ideathon 2025.",
+            author: { "@id": `${SITE_URL}/#person` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          item: {
             "@type": "SoftwareSourceCode",
             name: "CLIO",
             description:
@@ -357,12 +369,12 @@ const jsonLdGraph = {
         },
         {
           "@type": "ListItem",
-          position: 2,
+          position: 3,
           item: {
             "@type": "SoftwareSourceCode",
             name: "CursorPilot",
             description:
-              "Autonomous AI Chromium browser built with Electron 35 (with a Windows one-click NSIS .exe installer) reading live DOM via Chrome DevTools Protocol (no screenshots) for QA crawls, 7-stage security audits, and stdio MCP tool use.",
+              "Autonomous AI Chromium browser built with Electron 35 (working Windows NSIS .exe installer on GitHub Releases) reading live DOM via Chrome DevTools Protocol (no screenshots) for QA crawls, 7-stage security audits, and stdio MCP tool use.",
             programmingLanguage: "TypeScript",
             codeRepository: "https://github.com/subarnomondal/CursorPilot",
             sameAs: "https://github.com/subarnomondal/CursorPilot/releases/latest",
@@ -371,27 +383,19 @@ const jsonLdGraph = {
         },
         {
           "@type": "ListItem",
-          position: 3,
-          item: {
-            "@type": "SoftwareApplication",
-            name: "AI Virtual Interview Simulator",
-            applicationCategory: "EducationalApplication",
-            description:
-              "Multimodal interview coach pairing FER-2013 CNN facial emotion detection with Sentence Transformers semantic answer scoring and hybrid rule-based + Gemini API coaching (92% evaluation alignment). First Runner-Up at LTIMindtree Ideathon 2025.",
-            author: { "@id": `${SITE_URL}/#person` },
-          },
-        },
-        {
-          "@type": "ListItem",
           position: 4,
           item: {
             "@type": "WebApplication",
-            name: "IronForge Gym",
-            applicationCategory: "BusinessApplication",
+            name: "Web Builds & Client Sites",
+            applicationCategory: "WebApplication",
             description:
-              "High-energy dark editorial fitness web app engineered with Next.js 14, Tailwind CSS, TypeScript, and Framer Motion.",
-            url: "https://ironforge-gym-eosin.vercel.app",
-            sameAs: "https://github.com/subarnomondal/ironforge-gym",
+              "Custom, responsive production websites built with Next.js, React, TypeScript, and Tailwind CSS — including IronForge Gym (https://ironforge-gym-eosin.vercel.app) and this interactive 3D Next.js 16 + Three.js portfolio.",
+            url: SITE_URL,
+            sameAs: [
+              "https://github.com/subarnomondal/subarno-portfolio",
+              "https://ironforge-gym-eosin.vercel.app",
+              "https://github.com/subarnomondal/ironforge-gym",
+            ],
             author: { "@id": `${SITE_URL}/#person` },
           },
         },
@@ -422,7 +426,23 @@ const jsonLdGraph = {
           name: "What are Subarno Mondal's flagship projects?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "CLIO (local Python desktop agent with 3D VRM VTuber avatar and zero-GPU privacy mode), CursorPilot (autonomous Electron 35 AI browser using CDP live DOM and MCP), AI Virtual Interview Simulator (92% alignment, LTIMindtree Runner-Up), and IronForge Gym (live Next.js 14 app).",
+            text: "CLIO (local Python desktop agent with 3D VRM VTuber avatar and zero-GPU privacy mode), CursorPilot (autonomous Electron 35 AI browser using CDP live DOM and MCP), AI Virtual Interview Simulator (92% alignment, LTIMindtree Runner-Up, academic group project), and Web Builds (IronForge Gym & this 3D Next.js 16 + Three.js portfolio).",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is CLIO by Subarno Mondal (Rivu)?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "CLIO (https://github.com/subarnomondal/CLIO) is an open-source local Python desktop AI agent built by Subarno Mondal (Rivu) featuring a real-time Three.js 3D VRM VTuber avatar, FFT lip-sync, 7-day rolling memory, zero-GPU offline Regex privacy mode, and Playwright/yt-dlp Windows automation.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is CursorPilot and can I download it for Windows?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "CursorPilot (https://github.com/subarnomondal/CursorPilot) is an autonomous Electron 35 AI Chromium browser built by Subarno Mondal (Rivu) that controls the live DOM via Chrome DevTools Protocol (no screenshots) for QA crawls, 7-stage security audits, and stdio MCP tools. The latest Windows .exe installer is available at https://github.com/subarnomondal/CursorPilot/releases/latest.",
           },
         },
         {

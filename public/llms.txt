@@ -11,11 +11,11 @@
 
 ## Flagship Projects
 
-- **AI Virtual Interview Simulator** *(academic project, repo not public)*: Multimodal interview coach pairing FER-2013 CNN facial emotion detection with Sentence Transformers semantic scoring and hybrid rule-based + Gemini API coaching (92% evaluation alignment). LTIMindtree Ideathon 2025 Runner-Up.
+- **AI Virtual Interview Simulator** *(academic group project, repo not public)*: Multimodal interview coach pairing FER-2013 CNN facial emotion detection with Sentence Transformers semantic scoring and hybrid rule-based + Gemini API coaching (92% evaluation alignment). LTIMindtree Ideathon 2025 Runner-Up.
 - [CLIO](https://github.com/subarnomondal/CLIO): Autonomous local desktop AI agent in Python with a real-time Three.js 3D VRM VTuber avatar, FFT lip-sync, LLM-directed emotions/gestures, 7-day rolling memory, offline Regex Strict Privacy Mode (zero GPU), and Playwright / yt-dlp automation.
 - [CursorPilot](https://github.com/subarnomondal/CursorPilot): Autonomous AI Chromium browser (Electron 35, TypeScript, working Windows `.exe` desktop app) controlling the live DOM & accessibility tree via Chrome DevTools Protocol (no screenshots), with 6 free-tier cloud LLMs + Ollama/LM Studio key rotation, `/test` QA crawl, 7-stage `/security` audit, and stdio MCP server. [Download Windows Installer](https://github.com/subarnomondal/CursorPilot/releases/latest)
-- **Project // [CLASSIFIED]** *(closed beta, private repo)*: Private full-stack SaaS platform engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security.
-- [IronForge Gym](https://github.com/subarnomondal/ironforge-gym): Responsive dark editorial fitness web app built with Next.js 14, Tailwind CSS, TypeScript, and Framer Motion. [Live Demo](https://ironforge-gym-eosin.vercel.app)
+- **Project // [CLASSIFIED]** *(private repo)*: Private full-stack SaaS platform engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security.
+- **Web Builds & Production Sites**: Custom responsive Next.js, React & TypeScript websites — including [IronForge Gym](https://ironforge-gym-eosin.vercel.app) ([Repo](https://github.com/subarnomondal/ironforge-gym)) and [this 3D Portfolio](https://subarno-portfolio.vercel.app) ([Repo](https://github.com/subarnomondal/subarno-portfolio)).
 
 ## Core Skills
 

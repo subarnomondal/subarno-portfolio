@@ -11,7 +11,7 @@ Subarno Mondal (nickname: Rivu) is a 4th-year B.Tech Computer Science & Engineer
 ## Flagship Builds (2025–2026)
 
 ### 1. AI-Driven Virtual Interview Simulator
-- **Availability:** Academic project (repository not public)
+- **Availability:** Academic group project (repository not public)
 - **Language / Stack:** Python, PyTorch, CNN (FER-2013), NLP (Sentence Transformers), Speech-to-Text, Gemini API
 - **Window:** August — December 2025
 - **Recognition:** First Runner-Up — LTIMindtree Ideathon 2025 (AI Domain)
@@ -43,19 +43,17 @@ Subarno Mondal (nickname: Rivu) is a 4th-year B.Tech Computer Science & Engineer
   - Built-in stdio MCP server and JSONL error logger.
   - Packaged as a working Windows desktop app with a one-click NSIS `.exe` installer: https://github.com/subarnomondal/CursorPilot/releases/latest
 
-### 4. Project // [CLASSIFIED] — Stealth Build (Closed Beta · Private Repo)
-- **Availability:** Private closed beta (private repository; details undisclosed)
+### 4. Project // [CLASSIFIED] — Stealth Build (Private Repo)
+- **Availability:** Private repository (details undisclosed until launch)
 - **Highlights:**
   - Private full-stack SaaS platform engineered for multi-tenant isolation, offline resilience, real-time sync, and strict production security.
 
-### 5. IronForge Gym — Production Web Application
-- **Repository:** https://github.com/subarnomondal/ironforge-gym
-- **Live URL:** https://ironforge-gym-eosin.vercel.app
-- **Language / Stack:** TypeScript, Next.js 14, React, Tailwind CSS, Framer Motion
-- **Release Window:** June 2026
-- **Highlights:**
-  - Dark editorial responsive landing experience with Framer Motion choreography.
-  - Deployed on Vercel with clean Next.js App Router architecture.
+### 5. Web Builds & Production Sites
+- **Stack:** TypeScript, Next.js 14/16, React, Three.js, Tailwind CSS, Framer Motion
+- **Window:** 2025 — 2026
+- **Featured Live Sites:**
+  - **IronForge Gym:** Dark editorial fitness web app — [Live](https://ironforge-gym-eosin.vercel.app) · [Repo](https://github.com/subarnomondal/ironforge-gym)
+  - **Subarno Mondal Portfolio:** This interactive 3D Next.js 16 + Three.js VRM portfolio — [Live](https://subarno-portfolio.vercel.app) · [Repo](https://github.com/subarnomondal/subarno-portfolio)
 
 ## Technical Skills
 
@@ -77,7 +75,7 @@ Subarno Mondal, Subarno, Rivu, Rivu Mondal, Rivu portfolio, Rivu AI, Rivu IEM, S
 ## Experience & Honors
 
 - **2025:** First Runner-Up — LTIMindtree Ideathon (AI Domain Contest). Presented the AI-Driven Virtual Interview Simulator with NLP-based assessment to industry judges.
-- **Aug–Dec 2025:** AI/ML Project Developer — Academic Project, IEM Kolkata. Built the full-stack multimodal interview simulator achieving 92% evaluation alignment.
+- **Aug–Dec 2025:** AI/ML Project Developer — Academic Group Project, IEM Kolkata. Collaborated in a student team to build the full-stack multimodal interview simulator achieving 92% evaluation alignment.
 
 ## Certifications (9 Verified)
 

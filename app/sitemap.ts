@@ -10,6 +10,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [
+        `${SITE_URL}/pfp.jpg`,
+        `${SITE_URL}/opengraph-image`,
+        `${SITE_URL}/project-interview-ai.jpg`,
+        `${SITE_URL}/project-clio.jpg`,
+        `${SITE_URL}/project-cursorpilot.jpg`,
+        `${SITE_URL}/project-web-builds.jpg`,
+      ],
     },
   ];
 }

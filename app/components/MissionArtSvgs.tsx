@@ -22,14 +22,12 @@ const ringTicks = (cx: number, cy: number, count: number, rIn: number, rOut: num
     };
   });
 
-const IF_TICKS = ringTicks(400, 222, 32, 134, 146, 4);
-const IF_BARS = Array.from({ length: 10 }, (_, i) => ({
-  i,
-  x: 42 + i * 11,
-  h: 18 + Math.abs(Math.sin(i * 0.9)) * 46,
-  delay: `${(-(i * 0.17) % 1.6).toFixed(2)}s`,
-  color: i % 3 === 0 ? "#d8ff2a" : i % 2 === 0 ? "#ff2a6d" : "#00f0ff",
-}));
+const WB_DOTS = [
+  { cx: 112, cy: 132, color: "#ff2a6d", delay: "0s" },
+  { cx: 126, cy: 132, color: "#d8ff2a", delay: "-0.4s" },
+  { cx: 140, cy: 132, color: "#00f0ff", delay: "-0.8s" },
+];
+const WB_TICKS = ringTicks(400, 214, 24, 96, 106, 4);
 
 const CLIO_EQ = Array.from({ length: 38 }, (_, i) => {
   const a = (i * Math.PI * 2) / 38 - Math.PI / 2;
@@ -66,7 +64,7 @@ const CP_AUDIT = Array.from({ length: 7 }, (_, i) => ({
   delay: `${(-(i * 0.22) % 1.5).toFixed(2)}s`,
 }));
 
-export function IronForgeSvg() {
+export function WebBuildsSvg() {
   return (
     <div className="isim-stage" aria-hidden="true">
       <svg
@@ -77,27 +75,26 @@ export function IronForgeSvg() {
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <radialGradient id="if-bg2" cx="50%" cy="46%" r="68%">
-            <stop offset="0%" stopColor="#261120" />
-            <stop offset="48%" stopColor="#0e0c16" />
+          <radialGradient id="wb-bg" cx="50%" cy="46%" r="68%">
+            <stop offset="0%" stopColor="#1b1328" />
+            <stop offset="50%" stopColor="#0c0e18" />
             <stop offset="100%" stopColor="#05060b" />
           </radialGradient>
-          <radialGradient id="if-aura" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ff2a6d" stopOpacity="0.45" />
-            <stop offset="55%" stopColor="#d8ff2a" stopOpacity="0.14" />
+          <radialGradient id="wb-aura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.28" />
+            <stop offset="52%" stopColor="#ff2a6d" stopOpacity="0.16" />
             <stop offset="100%" stopColor="#000" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="if-slash2" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ff2a6d" stopOpacity="0" />
-            <stop offset="35%" stopColor="#d8ff2a" stopOpacity="0.9" />
-            <stop offset="70%" stopColor="#00f0ff" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#ff2a6d" stopOpacity="0" />
+          <linearGradient id="wb-bar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#ff2a6d" />
+            <stop offset="52%" stopColor="#d8ff2a" />
+            <stop offset="100%" stopColor="#00f0ff" />
           </linearGradient>
-          <pattern id="if-grid2" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M32 0H0V32" stroke="#ff2a6d" strokeOpacity="0.06" strokeWidth="1" />
+          <pattern id="wb-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M32 0H0V32" stroke="#00f0ff" strokeOpacity="0.06" strokeWidth="1" />
           </pattern>
-          <filter id="if-glow" x="-45%" y="-45%" width="190%" height="190%">
-            <feGaussianBlur stdDeviation="3.2" result="b" />
+          <filter id="wb-glow" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="3" result="b" />
             <feMerge>
               <feMergeNode in="b" />
               <feMergeNode in="SourceGraphic" />
@@ -105,91 +102,120 @@ export function IronForgeSvg() {
           </filter>
         </defs>
 
-        <rect width="800" height="450" fill="url(#if-bg2)" />
-        <rect width="800" height="450" fill="url(#if-grid2)" />
-        <circle cx="400" cy="222" r="210" fill="url(#if-aura)" className="mart-breathe" />
+        <rect width="800" height="450" fill="url(#wb-bg)" />
+        <rect width="800" height="450" fill="url(#wb-grid)" />
+        <circle cx="400" cy="218" r="220" fill="url(#wb-aura)" className="mart-breathe" />
 
-        {/* Diagonal kinetic light slashes */}
-        <g className="mart-drift-x">
-          <polygon points="-20,450 180,0 245,0 45,450" fill="#d8ff2a" fillOpacity="0.06" />
-          <polygon points="560,450 760,0 820,0 620,450" fill="#ff2a6d" fillOpacity="0.1" />
-        </g>
-        <polygon points="0,334 800,262 800,270 0,342" fill="url(#if-slash2)" opacity="0.72" />
-
-        {/* Perspective gym deck grid */}
-        <g stroke="#00f0ff" strokeOpacity="0.14" strokeWidth="1.1">
-          <line x1="0" y1="344" x2="800" y2="344" />
-          <line x1="0" y1="374" x2="800" y2="374" />
-          <line x1="0" y1="412" x2="800" y2="412" />
-          <line x1="400" y1="274" x2="40" y2="450" />
-          <line x1="400" y1="274" x2="210" y2="450" />
-          <line x1="400" y1="274" x2="400" y2="450" />
-          <line x1="400" y1="274" x2="590" y2="450" />
-          <line x1="400" y1="274" x2="760" y2="450" />
+        {/* Perspective deployment deck grid */}
+        <g stroke="#00f0ff" strokeOpacity="0.12" strokeWidth="1.1">
+          <line x1="0" y1="358" x2="800" y2="358" />
+          <line x1="0" y1="388" x2="800" y2="388" />
+          <line x1="0" y1="422" x2="800" y2="422" />
+          <line x1="400" y1="292" x2="40" y2="450" />
+          <line x1="400" y1="292" x2="210" y2="450" />
+          <line x1="400" y1="292" x2="400" y2="450" />
+          <line x1="400" y1="292" x2="590" y2="450" />
+          <line x1="400" y1="292" x2="760" y2="450" />
         </g>
 
-        {/* Outer counter-rotating power gauge rings */}
+        {/* Faint rotating telemetry ring behind the browser stack */}
         <g className="mart-spin-orb">
-          <circle cx="400" cy="222" r="162" stroke="#d8ff2a" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="38 18" />
-          {IF_TICKS.map((t) => (
+          <circle cx="400" cy="214" r="142" stroke="#d8ff2a" strokeOpacity="0.16" strokeWidth="1.4" strokeDasharray="34 22" />
+          {WB_TICKS.map((t) => (
             <line
               key={t.i}
               x1={t.x1}
               y1={t.y1}
               x2={t.x2}
               y2={t.y2}
-              stroke={t.major ? "#d8ff2a" : "#ff2a6d"}
-              strokeOpacity={t.major ? 0.85 : 0.4}
-              strokeWidth={t.major ? 2.4 : 1.2}
+              stroke={t.major ? "#00f0ff" : "#ff2a6d"}
+              strokeOpacity={t.major ? 0.45 : 0.25}
+              strokeWidth={t.major ? 2 : 1}
             />
           ))}
         </g>
-        <g className="mart-spin-orb-rev">
-          <circle cx="400" cy="222" r="118" stroke="#00f0ff" strokeOpacity="0.58" strokeWidth="2.4" strokeDasharray="64 26" filter="url(#if-glow)" />
-          <circle cx="400" cy="222" r="102" stroke="#ff2a6d" strokeOpacity="0.65" strokeWidth="1.6" strokeDasharray="14 10" />
+
+        {/* Dashed telemetry links connecting the 3 live web panes */}
+        <g stroke="#00f0ff" strokeOpacity="0.52" strokeWidth="1.6" strokeDasharray="8 7" className="isim-data-flow">
+          <path d="M236 168 L280 148" />
+          <path d="M520 148 L564 176" />
+          <path d="M220 318 L292 342 L508 342 L580 318" />
         </g>
 
-        {/* Twin flank telemetry bar meters */}
-        <g strokeLinecap="round">
-          {IF_BARS.map((b) => (
-            <g key={b.i}>
-              <line x1={b.x} y1={314} x2={b.x} y2={+(314 - b.h).toFixed(1)} stroke={b.color} strokeWidth="5" className="mart-eq" style={{ animationDelay: b.delay }} />
-              <line x1={800 - b.x} y1={314} x2={800 - b.x} y2={+(314 - b.h * 0.85).toFixed(1)} stroke={b.color} strokeWidth="5" className="mart-eq" style={{ animationDelay: b.delay }} />
-            </g>
+        {/* Back-left pane: dark editorial landing page (IronForge Gym sample) */}
+        <g className="mart-lift" filter="url(#wb-glow)">
+          <rect x="86" y="114" width="210" height="202" rx="8" fill="#0b0d16" stroke="#ff2a6d" strokeOpacity="0.82" strokeWidth="2" />
+          <line x1="86" y1="146" x2="296" y2="146" stroke="#ff2a6d" strokeOpacity="0.35" strokeWidth="1.2" />
+          {WB_DOTS.map((d) => (
+            <circle key={d.cx} cx={d.cx} cy={d.cy} r="3.6" fill={d.color} className="mart-pulse" style={{ animationDelay: d.delay }} />
           ))}
+          <rect x="108" y="168" width="112" height="16" rx="2" fill="#d8ff2a" fillOpacity="0.85" />
+          <rect x="108" y="194" width="156" height="8" rx="2" fill="#ff2a6d" fillOpacity="0.45" />
+          <rect x="108" y="210" width="132" height="8" rx="2" fill="#e2e8f0" fillOpacity="0.22" />
+          <rect x="108" y="236" width="76" height="60" rx="4" fill="#171929" stroke="#ff2a6d" strokeOpacity="0.55" strokeWidth="1.2" />
+          <rect x="194" y="236" width="76" height="60" rx="4" fill="#171929" stroke="#00f0ff" strokeOpacity="0.4" strokeWidth="1.2" />
+          <rect x="118" y="274" width="56" height="10" rx="2" fill="#d8ff2a" fillOpacity="0.7" />
         </g>
 
-        {/* Floating glowing Olympic barbell performing rhythmic lift reps */}
-        <g className="mart-lift" filter="url(#if-glow)">
-          <rect x="116" y="213" width="568" height="18" rx="2" fill="#182032" stroke="#00f0ff" strokeWidth="1.6" />
-          <rect x="292" y="213" width="216" height="18" fill="#090c14" stroke="#d8ff2a" strokeWidth="2" />
-          {/* Knurling hatch marks */}
-          <line x1="312" y1="215" x2="312" y2="229" stroke="#d8ff2a" strokeOpacity="0.45" strokeWidth="1.5" />
-          <line x1="342" y1="215" x2="342" y2="229" stroke="#d8ff2a" strokeOpacity="0.45" strokeWidth="1.5" />
-          <line x1="458" y1="215" x2="458" y2="229" stroke="#d8ff2a" strokeOpacity="0.45" strokeWidth="1.5" />
-          <line x1="488" y1="215" x2="488" y2="229" stroke="#d8ff2a" strokeOpacity="0.45" strokeWidth="1.5" />
-          {/* Left hex weight plates */}
-          <polygon points="184,126 226,126 234,142 234,302 226,318 184,318 176,302 176,142" fill="#0d1019" stroke="#d8ff2a" strokeWidth="3.2" />
-          <polygon points="242,150 274,150 274,294 242,294" fill="#0b101a" stroke="#00f0ff" strokeWidth="2.5" />
-          <polygon points="146,170 168,170 168,274 146,274" fill="#ff2a6d" className="mart-pulse" />
-          {/* Right hex weight plates */}
-          <polygon points="574,126 616,126 624,142 624,302 616,318 574,318 566,302 566,142" fill="#0d1019" stroke="#d8ff2a" strokeWidth="3.2" />
-          <polygon points="526,150 558,150 558,294 526,294" fill="#0b101a" stroke="#00f0ff" strokeWidth="2.5" />
-          <polygon points="632,170 654,170 654,274 632,274" fill="#ff2a6d" className="mart-pulse" />
-          {/* Central glowing volt core emblem */}
-          <polygon points="400,204 416,222 400,240 384,222" fill="#090c14" stroke="#d8ff2a" strokeWidth="2.5" />
-          <circle cx="400" cy="222" r="4" fill="#ff2a6d" />
+        {/* Back-right pane: responsive mobile/UI card grid */}
+        <g className="mart-lift" style={{ animationDelay: "-1.6s" }} filter="url(#wb-glow)">
+          <rect x="526" y="128" width="188" height="202" rx="8" fill="#0b0d16" stroke="#00f0ff" strokeOpacity="0.82" strokeWidth="2" />
+          <line x1="526" y1="158" x2="714" y2="158" stroke="#00f0ff" strokeOpacity="0.35" strokeWidth="1.2" />
+          <circle cx="548" cy="143" r="3.4" fill="#00f0ff" />
+          <circle cx="561" cy="143" r="3.4" fill="#d8ff2a" />
+          <rect x="548" y="178" width="66" height="58" rx="4" fill="#121827" stroke="#00f0ff" strokeOpacity="0.55" strokeWidth="1.2" />
+          <rect x="626" y="178" width="66" height="58" rx="4" fill="#121827" stroke="#d8ff2a" strokeOpacity="0.55" strokeWidth="1.2" />
+          <rect x="548" y="248" width="144" height="30" rx="4" fill="#121827" stroke="#ff2a6d" strokeOpacity="0.55" strokeWidth="1.2" />
+          <rect x="560" y="259" width="84" height="8" rx="2" fill="#d8ff2a" fillOpacity="0.65" />
+          <rect x="548" y="290" width="94" height="10" rx="2" fill="#00f0ff" fillOpacity="0.35" />
         </g>
 
-        {/* Stacked dual animated ECG / rep-intensity waveforms */}
-        <g filter="url(#if-glow)">
-          <polyline points="110,78 260,78 286,44 316,112 346,56 376,98 400,78 480,78 510,50 540,104 568,78 690,78" stroke="#d8ff2a" strokeOpacity="0.22" strokeWidth="3" strokeLinejoin="round" />
-          <polyline points="110,78 260,78 286,44 316,112 346,56 376,98 400,78 480,78 510,50 540,104 568,78 690,78" stroke="#d8ff2a" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round" className="mart-ecg" />
-          <polyline points="160,392 310,392 342,366 370,418 400,378 430,404 460,392 640,392" stroke="#00f0ff" strokeOpacity="0.2" strokeWidth="2.2" />
-          <polyline points="160,392 310,392 342,366 370,418 400,378 430,404 460,392 640,392" stroke="#00f0ff" strokeWidth="2.4" strokeLinecap="round" className="mart-ecg" style={{ animationDelay: "-1.1s" }} />
+        {/* Center hero browser window: this interactive 3D portfolio */}
+        <g className="mart-lift" filter="url(#wb-glow)">
+          <rect x="248" y="72" width="304" height="266" rx="10" fill="#080b14" stroke="#d8ff2a" strokeWidth="2.4" />
+          <rect x="248" y="72" width="304" height="34" rx="10" fill="#111728" />
+          <rect x="248" y="96" width="304" height="10" fill="#111728" />
+          <line x1="248" y1="106" x2="552" y2="106" stroke="url(#wb-bar)" strokeWidth="2.2" />
+          <circle cx="270" cy="89" r="4.2" fill="#ff2a6d" />
+          <circle cx="286" cy="89" r="4.2" fill="#d8ff2a" />
+          <circle cx="302" cy="89" r="4.2" fill="#00f0ff" />
+          <rect x="322" y="81" width="150" height="16" rx="4" fill="#080b14" stroke="#00f0ff" strokeOpacity="0.38" strokeWidth="1" />
+          <rect x="334" y="87" width="82" height="4" rx="2" fill="#00f0ff" fillOpacity="0.65" />
+
+          {/* Wireframe 3D globe core inside hero viewport */}
+          <circle cx="400" cy="204" r="56" stroke="#00f0ff" strokeOpacity="0.72" strokeWidth="1.8" />
+          <ellipse cx="400" cy="204" rx="56" ry="22" stroke="#d8ff2a" strokeOpacity="0.65" strokeWidth="1.5" className="mart-spin-orb" />
+          <ellipse cx="400" cy="204" rx="22" ry="56" stroke="#ff2a6d" strokeOpacity="0.58" strokeWidth="1.4" />
+          <circle cx="400" cy="204" r="8" fill="#d8ff2a" className="mart-pulse" />
+
+          {/* Crisp UI headline & CTA bars */}
+          <rect x="274" y="130" width="96" height="12" rx="2" fill="#d8ff2a" fillOpacity="0.9" />
+          <rect x="274" y="150" width="66" height="7" rx="2" fill="#e2e8f0" fillOpacity="0.35" />
+          <rect x="274" y="280" width="108" height="28" rx="4" fill="#d8ff2a" fillOpacity="0.88" />
+          <rect x="394" y="280" width="132" height="28" rx="4" fill="#0c1220" stroke="#00f0ff" strokeWidth="1.5" />
+          <rect x="292" y="291" width="72" height="6" rx="2" fill="#080b14" />
+          <rect x="416" y="291" width="88" height="6" rx="2" fill="#00f0ff" fillOpacity="0.8" />
         </g>
 
-        <rect x="0" y="0" width="800" height="3" fill="#ff2a6d" fillOpacity="0.72" className="isim-scanner" />
+        {/* Bottom live deploy status pill */}
+        <g>
+          <rect x="294" y="370" width="212" height="30" rx="15" fill="#0a0e19" stroke="#00f0ff" strokeOpacity="0.6" strokeWidth="1.5" />
+          <circle cx="316" cy="385" r="4.5" fill="#d8ff2a" className="mart-ripple" />
+          <circle cx="316" cy="385" r="4" fill="#d8ff2a" />
+          <text
+            x="332"
+            y="389"
+            fill="#e8f4ff"
+            fontSize="11"
+            fontWeight="700"
+            fontFamily="var(--font-mono)"
+            letterSpacing="1.6"
+          >
+            DEPLOYED // VERCEL
+          </text>
+        </g>
+
+        <rect x="0" y="0" width="800" height="3" fill="#00f0ff" fillOpacity="0.68" className="isim-scanner" />
         <path d="M24 54V24H54M746 24H776V54M776 396V426H746M54 426H24V396" stroke="#ff2a6d" strokeWidth="2.5" className="isim-brackets" />
       </svg>
     </div>

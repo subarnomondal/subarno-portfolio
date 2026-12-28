@@ -70,7 +70,7 @@ export default function Image() {
             { label: "INTERVIEW AI · 92%", color: "#d8ff2a" },
             { label: "CLIO VTUBER", color: "#00f0ff" },
             { label: "CURSORPILOT", color: "#ff2a6d" },
-            { label: "IRONFORGE GYM", color: "#f2f1ea" },
+            { label: "WEB BUILDS", color: "#f2f1ea" },
           ].map((item) => (
             <div
               key={item.label}

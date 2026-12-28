@@ -57,9 +57,7 @@ export default function ScrollEngine({
     const revealEls = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
     const pctEls = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-pct]"));
 
-    // On phones (< 768px), reveal elements right as they enter view so scroll animations play live;
-    // on tablets/desktop, reveal 320px early so fast cuts never flash blank.
-    const isPhone = window.innerWidth < 768;
+    // Reveal 320px early on all viewports so fast chapter cuts never flash blank.
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -69,9 +67,9 @@ export default function ScrollEngine({
           }
         }
       },
-      { threshold: 0, rootMargin: isPhone ? "0px 0px -4% 0px" : "320px 0px 320px 0px" }
+      { threshold: 0, rootMargin: "320px 0px 320px 0px" }
     );
-    const foldEdge = isPhone ? window.innerHeight * 0.96 : window.innerHeight + 320;
+    const foldEdge = window.innerHeight + 320;
     for (const el of revealEls) {
       if (prefersReduced || el.getBoundingClientRect().top <= foldEdge) {
         el.classList.add("is-in");
@@ -220,16 +218,6 @@ export default function ScrollEngine({
         }
       }
 
-      // Mobile safety net: never leave elements skipped by an anchor cut stuck hidden
-      if (isPhone && !prefersReduced) {
-        for (const el of revealEls) {
-          if (!el.classList.contains("is-in") && el.getBoundingClientRect().top <= vh * 0.96) {
-            el.classList.add("is-in");
-            io.unobserve(el);
-          }
-        }
-      }
-
       // Active chapter near upper-mid viewport
       const probe = vh * 0.38;
       let current = sectionEls[0]?.id ?? "hero";
@@ -289,7 +277,8 @@ export default function ScrollEngine({
     const isAppleMobile =
       /iPad|iPhone|iPod/.test(ua) ||
       (navigator.maxTouchPoints > 1 && /Safari/.test(ua) && !/Chrome|Edg|Firefox/.test(ua));
-    if (prefersReduced || isAppleMobile) return;
+    // Skips phones (< 768px), Safari/iPadOS & prefers-reduced-motion; pauses automatically when hidden.
+    if (prefersReduced || isAppleMobile || window.innerWidth < 768) return;
 
     const canvas = document.createElement("canvas");
     canvas.width = 64;
