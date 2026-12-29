@@ -11,6 +11,7 @@ import HeroCitySvg from "./components/HeroCitySvg";
 import InterviewSimSvg from "./components/InterviewSimSvg";
 import { WebBuildsSvg, ClioOrbSvg, CursorPilotSvg } from "./components/MissionArtSvgs";
 import ProjectMapSvg from "./components/ProjectMapSvg";
+import ChapterDial from "./components/ChapterDial";
 import {
   LanguagesEmblem,
   AiMlEmblem,
@@ -498,12 +499,12 @@ const ASK_STEPS = [
 ];
 
 const SOCIALS = [
-  { label: "WhatsApp", href: WHATSAPP_ROUTE, handle: "Subarno Mondal" },
-  { label: "GitHub", href: "https://github.com/subarnomondal", handle: "@subarnomondal" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/subarno-mondal-6a067228a/", handle: "linkedin.com/in/subarno-mondal" },
-  { label: "X", href: "https://x.com/hiyoku016", handle: "@hiyoku016" },
-  { label: "Instagram", href: "https://www.instagram.com/username_not_found_v.2.3/", handle: "@username_not_found_v.2.3" },
-  { label: "Email", href: "/api/email", handle: "Send an email" },
+  { label: "WhatsApp", href: WHATSAPP_ROUTE, handle: "WhatsApp (direct)", isApi: true, external: true },
+  { label: "Email", href: "/api/email", handle: "Send an email", isApi: true, external: false },
+  { label: "GitHub", href: "https://github.com/subarnomondal", handle: "@subarnomondal", isApi: false, external: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/subarno-mondal-6a067228a/", handle: "linkedin.com/in/subarno-mondal", isApi: false, external: true },
+  { label: "X", href: "https://x.com/hiyoku016", handle: "@hiyoku016", isApi: false, external: true },
+  { label: "Instagram", href: "https://www.instagram.com/username_not_found_v.2.3/", handle: "@username_not_found_v.2.3", isApi: false, external: true },
 ];
 
 export default function Home() {
@@ -1145,27 +1146,8 @@ export default function Home() {
         </nav>
       </header>
 
-      {/* ━━━━━━━━━━━ RIGHT-EDGE CHAPTER RAIL ━━━━━━━━━━━ */}
-      <aside className="chapter-rail" aria-label="Section scroll tracker">
-        <div className="chapter-rail__spine" aria-hidden="true">
-          <div className="chapter-rail__fill" />
-        </div>
-        {CHAPTERS.map((c) => (
-          <a
-            key={c.id}
-            href={`#${c.id}`}
-            className={`chapter-rail__item ${activeSection === c.id ? "is-active" : ""}`}
-            aria-label={`Jump to ${c.label}`}
-          >
-            <span className="chapter-rail__label">{c.label}</span>
-            <span className="chapter-rail__code">{c.code}</span>
-            <span className="chapter-rail__bar" aria-hidden="true" />
-          </a>
-        ))}
-        <span className="chapter-rail__pct" data-scroll-pct aria-live="polite">
-          00%
-        </span>
-      </aside>
+      {/* ━━━━━━━━━━━ RIGHT-EDGE CHAPTER RAIL / ROTARY ARC DIAL ━━━━━━━━━━━ */}
+      <ChapterDial chapters={CHAPTERS} activeSection={activeSection} />
 
       {/* ━━━━━━━━━━━ MOBILE THUMB HUD BAR ━━━━━━━━━━━ */}
       <nav className="mobile-hud" aria-label="Mobile section navigation">
@@ -2121,41 +2103,25 @@ export default function Home() {
                   development. Ask a question or reach out directly below.
                 </p>
 
-                <a
-                  href={WHATSAPP_ROUTE}
-                  className="social-hero"
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  aria-label="Chat with Subarno Mondal on WhatsApp"
-                >
-                  <div className="social-tile__left">
-                    <span className="social-hero__icon" aria-hidden="true">
-                      <WhatsAppIcon />
-                    </span>
-                    <div>
-                      <span className="social-hero__tag">FASTEST REPLY</span>
-                      <span className="social-tile__name">WhatsApp</span>
-                      <span className="social-tile__handle">{PROFILE.fullName}</span>
-                    </div>
-                  </div>
-                  <span className="social-hero__cta" aria-hidden="true">
-                    CHAT ↗
-                  </span>
-                </a>
-
-                <nav className="social-row" aria-label="Social media links">
-                  {SOCIALS.filter((s) =>
-                    ["GitHub", "LinkedIn", "X", "Instagram"].includes(s.label)
-                  ).map((s) => {
+                <nav className="social-row" aria-label="Contact and social media links">
+                  {SOCIALS.map((s) => {
                     const Icon = SOCIAL_ICONS[s.label];
                     return (
                       <a
                         key={s.label}
                         href={s.href}
                         className="social-pill"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${s.label}: ${s.handle}`}
+                        target={s.external ? "_blank" : undefined}
+                        rel={
+                          s.external
+                            ? s.isApi
+                              ? "noopener noreferrer nofollow"
+                              : "noopener noreferrer"
+                            : s.isApi
+                              ? "nofollow"
+                              : undefined
+                        }
+                        aria-label={s.isApi ? s.label : `${s.label}: ${s.handle}`}
                         title={s.handle}
                       >
                         <span className="social-tile__icon" aria-hidden="true">
@@ -2166,20 +2132,6 @@ export default function Home() {
                     );
                   })}
                 </nav>
-
-                <div className="direct-meta">
-                  <a href="/api/email" rel="nofollow">
-                    Email ({PROFILE.fullName})
-                  </a>
-                  <span aria-hidden="true">·</span>
-                  <a
-                    href={WHATSAPP_ROUTE}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                  >
-                    WhatsApp ({PROFILE.fullName})
-                  </a>
-                </div>
               </address>
             </div>
           </div>
