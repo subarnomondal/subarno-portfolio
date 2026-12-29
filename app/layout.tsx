@@ -224,8 +224,6 @@ const jsonLdGraph = {
         "@type": "EducationalOrganization",
         name: "Institute of Engineering and Management, Kolkata",
       },
-      email: "subarnomondal042@gmail.com",
-      telephone: "+91-8420224011",
       url: SITE_URL,
       sameAs: [
         "https://github.com/subarnomondal",
@@ -450,7 +448,7 @@ const jsonLdGraph = {
           name: "How can recruiters or collaborators contact Subarno Mondal?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Fastest contact is WhatsApp (+91-8420224011, https://wa.me/918420224011), email (subarnomondal042@gmail.com), LinkedIn, GitHub (@subarnomondal), or X (@hiyoku016).",
+            text: `Fastest contact is WhatsApp or email via the direct contact section (${SITE_URL}/#contact), LinkedIn, GitHub (@subarnomondal), or X (@hiyoku016).`,
           },
         },
       ],

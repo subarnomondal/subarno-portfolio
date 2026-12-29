@@ -101,4 +101,4 @@ He is open to internships and entry-level full-time roles in AI/ML Engineering, 
 His flagship builds are CLIO (local Python desktop agent with a 3D VRM VTuber avatar and zero-GPU privacy mode), CursorPilot (autonomous Electron 35 AI browser using CDP live DOM), AI Virtual Interview Simulator (92% evaluation alignment, LTIMindtree Runner-Up), and IronForge Gym (live Next.js 14 production site).
 
 **How can I contact Subarno Mondal?**
-Fastest reply is via WhatsApp at https://wa.me/918420224011 (+91-8420224011), email at subarnomondal042@gmail.com, LinkedIn at https://www.linkedin.com/in/subarno-mondal-6a067228a/, GitHub at https://github.com/subarnomondal, or X at https://x.com/hiyoku016.
+Fastest reply is via WhatsApp or email from the contact section at https://subarno-portfolio.vercel.app/#contact, LinkedIn at https://www.linkedin.com/in/subarno-mondal-6a067228a/, GitHub at https://github.com/subarnomondal, or X at https://x.com/hiyoku016.

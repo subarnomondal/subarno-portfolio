@@ -468,7 +468,7 @@ const CERTIFICATIONS = [
   "Intro to Telecommunications — LinkedIn Learning",
 ];
 
-const WHATSAPP_NUMBER = "918420224011";
+const WHATSAPP_ROUTE = "/api/whatsapp";
 
 const ASK_STEPS = [
   {
@@ -498,13 +498,12 @@ const ASK_STEPS = [
 ];
 
 const SOCIALS = [
-  { label: "WhatsApp", href: `https://wa.me/${WHATSAPP_NUMBER}`, handle: "+91-8420224011" },
+  { label: "WhatsApp", href: WHATSAPP_ROUTE, handle: "Subarno Mondal" },
   { label: "GitHub", href: "https://github.com/subarnomondal", handle: "@subarnomondal" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/subarno-mondal-6a067228a/", handle: "linkedin.com/in/subarno-mondal" },
   { label: "X", href: "https://x.com/hiyoku016", handle: "@hiyoku016" },
   { label: "Instagram", href: "https://www.instagram.com/username_not_found_v.2.3/", handle: "@username_not_found_v.2.3" },
-  { label: "Email", href: "mailto:subarnomondal042@gmail.com", handle: "subarnomondal042@gmail.com" },
-  { label: "Phone", href: "tel:+918420224011", handle: "+91-8420224011" },
+  { label: "Email", href: "/api/email", handle: "Send an email" },
 ];
 
 export default function Home() {
@@ -555,7 +554,7 @@ export default function Home() {
     const name = answers.name.trim();
     const email = answers.email.trim();
     const text = encodeURIComponent(`Hi Subarno, I'm ${name} (${email}).\n\nQuestion:\n${val}`);
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    const url = `${WHATSAPP_ROUTE}?text=${text}`;
     window.open(url, "_blank", "noopener,noreferrer");
     setFormNotice({ text: "WhatsApp chat opened with your question.", url });
   };
@@ -2123,11 +2122,11 @@ export default function Home() {
                 </p>
 
                 <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  href={WHATSAPP_ROUTE}
                   className="social-hero"
                   target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp: +91-8420224011"
+                  rel="noopener noreferrer nofollow"
+                  aria-label="Chat with Subarno Mondal on WhatsApp"
                 >
                   <div className="social-tile__left">
                     <span className="social-hero__icon" aria-hidden="true">
@@ -2136,7 +2135,7 @@ export default function Home() {
                     <div>
                       <span className="social-hero__tag">FASTEST REPLY</span>
                       <span className="social-tile__name">WhatsApp</span>
-                      <span className="social-tile__handle">+91-8420224011</span>
+                      <span className="social-tile__handle">{PROFILE.fullName}</span>
                     </div>
                   </div>
                   <span className="social-hero__cta" aria-hidden="true">
@@ -2169,9 +2168,17 @@ export default function Home() {
                 </nav>
 
                 <div className="direct-meta">
-                  <a href="mailto:subarnomondal042@gmail.com">subarnomondal042@gmail.com</a>
+                  <a href="/api/email" rel="nofollow">
+                    Email ({PROFILE.fullName})
+                  </a>
                   <span aria-hidden="true">·</span>
-                  <a href="tel:+918420224011">+91-8420224011</a>
+                  <a
+                    href={WHATSAPP_ROUTE}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                  >
+                    WhatsApp ({PROFILE.fullName})
+                  </a>
                 </div>
               </address>
             </div>
