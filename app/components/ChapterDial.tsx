@@ -48,6 +48,10 @@ export default function ChapterDial({ chapters, activeSection }: ChapterDialProp
   const dragRef = useRef<{ startY: number; startPos: number; moved: boolean } | null>(null);
   const dialPosRef = useRef(dialPos);
   const arcRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
+
+  const canHover = () =>
+    typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   useEffect(() => {
     dialPosRef.current = dialPos;
@@ -153,6 +157,31 @@ export default function ChapterDial({ chapters, activeSection }: ChapterDialProp
     setDialPos(nextPos);
   };
 
+  // Close immediately on any outside tap/click (fixes sticky wheel on touch tablets)
+  useEffect(() => {
+    if (!open) return;
+    const onOutside = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) {
+        clearCloseTimer();
+        clearWheelJump();
+        setOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        clearCloseTimer();
+        clearWheelJump();
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onOutside, true);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onOutside, true);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   const onArcPointerUp = () => {
     const d = dragRef.current;
     dragRef.current = null;
@@ -160,6 +189,7 @@ export default function ChapterDial({ chapters, activeSection }: ChapterDialProp
     if (!d) return;
     if (d.moved) {
       jumpToIndex(Math.round(dialPosRef.current));
+      if (!canHover()) scheduleClose(280);
     }
   };
 
@@ -195,14 +225,20 @@ export default function ChapterDial({ chapters, activeSection }: ChapterDialProp
 
   return (
     <aside
+      ref={rootRef}
       className={`chapter-edge${open ? " is-open" : ""}${isDragging ? " is-dragging" : ""}`}
       aria-label="Chapter navigation"
       onMouseEnter={() => {
+        if (!canHover()) return;
         clearCloseTimer();
         setOpen(true);
       }}
-      onMouseLeave={() => scheduleClose(220)}
+      onMouseLeave={() => {
+        if (!canHover()) return;
+        scheduleClose(220);
+      }}
       onFocus={() => {
+        if (!canHover()) return;
         clearCloseTimer();
         setOpen(true);
       }}
@@ -345,6 +381,7 @@ export default function ChapterDial({ chapters, activeSection }: ChapterDialProp
                   clearWheelJump();
                   dialPosRef.current = i;
                   setDialPos(i);
+                  if (!canHover()) setOpen(false);
                 }}
               >
                 <span className="chapter-arc__stop-code">{c.code}</span>
