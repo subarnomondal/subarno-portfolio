@@ -336,8 +336,7 @@ body {
 }
 
 .hud-cta:hover .dl-shaft,
-.btn-volt:hover .dl-shaft,
-.resume-modal__opt:hover .dl-shaft {
+.btn-volt:hover .dl-shaft {
   transform: translateY(2px);
 }
 
@@ -350,131 +349,30 @@ body {
   text-transform: uppercase;
 }
 
-/* ── Resume format chooser modal (sharp obsidian + volt) ── */
-.resume-modal {
-  position: fixed;
+/* Hold ~0.85s fill sweep across resume buttons (tap = PDF, hold = Word .docx) */
+.resume-hold {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.resume-hold::after {
+  content: "";
+  position: absolute;
   inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(8, 9, 13, 0.82);
+  background: rgba(8, 9, 13, 0.24);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: transform 0.14s ease-out;
 }
 
-.resume-modal__panel {
-  width: min(440px, 100%);
-  padding: 24px;
-  background: var(--ink-panel);
-  border: 1px solid rgba(242, 241, 234, 0.2);
-  clip-path: var(--cut-md);
-}
-
-.resume-modal__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.resume-modal__kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--volt);
-}
-
-.resume-modal__close {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid rgba(242, 241, 234, 0.2);
-  background: transparent;
-  color: var(--text-light);
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-}
-
-.resume-modal__close:hover {
-  background: var(--volt);
-  border-color: var(--volt);
-  color: var(--ink-void);
-}
-
-.resume-modal__title {
-  margin: 0 0 18px;
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--text-light);
-}
-
-.resume-modal__options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.resume-modal__opt {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  text-decoration: none;
-  color: var(--text-light);
-  background: var(--ink-void);
-  border: 1px solid rgba(242, 241, 234, 0.2);
-  clip-path: var(--cut-sm);
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-}
-
-.resume-modal__opt--primary {
-  border-color: var(--volt);
-}
-
-.resume-modal__opt:hover {
-  background: var(--volt);
-  border-color: var(--volt);
-  color: var(--ink-void);
-  transform: translateY(-2px);
-}
-
-.resume-modal__opt-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.resume-modal__ext {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 0.06em;
-  line-height: 1;
-}
-
-.resume-modal__sub {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.35;
-  color: var(--text-muted);
-}
-
-.resume-modal__opt:hover .resume-modal__sub {
-  color: var(--ink-void);
-}
-
-@media (max-width: 460px) {
-  .resume-modal__options {
-    grid-template-columns: 1fr;
-  }
+.resume-hold.is-holding::after {
+  transform: scaleX(1);
+  transition: transform 0.85s linear;
 }
 
 .hud-progress-bar {

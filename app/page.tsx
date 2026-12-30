@@ -534,7 +534,61 @@ export default function Home() {
   const swipeStartX = useRef<number | null>(null);
   const [activeSection, setActiveSection] = useState("hero");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
+  const [holdingBtn, setHoldingBtn] = useState<"nav" | "hero" | null>(null);
+  const [docxFlash, setDocxFlash] = useState<"nav" | "hero" | null>(null);
+  const holdTimerRef = useRef<number | null>(null);
+  const flashTimerRef = useRef<number | null>(null);
+  const heldRef = useRef(false);
+
+  const triggerDownload = (href: string, filename: string) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  const clearResumeHold = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    setHoldingBtn(null);
+  };
+
+  const startResumeHold = (which: "nav" | "hero", e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    heldRef.current = false;
+    clearResumeHold();
+    setHoldingBtn(which);
+    holdTimerRef.current = window.setTimeout(() => {
+      holdTimerRef.current = null;
+      heldRef.current = true;
+      setHoldingBtn(null);
+      setDocxFlash(which);
+      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+      flashTimerRef.current = window.setTimeout(() => setDocxFlash(null), 1200);
+      triggerDownload(PROFILE.resumeDocx, "Subarno_Mondal_CV.docx");
+    }, 850);
+  };
+
+  const handleResumeClick = (which: "nav" | "hero") => {
+    clearResumeHold();
+    if (heldRef.current) {
+      heldRef.current = false;
+      return;
+    }
+    if (which === "nav") setMobileNavOpen(false);
+    triggerDownload(PROFILE.resumePdf, "Subarno_Mondal_CV.pdf");
+  };
+
+  useEffect(() => {
+    return () => {
+      if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
+      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+    };
+  }, []);
   const [warp, setWarp] = useState<{ label: string; fx: string } | null>(null);
   const warpingRef = useRef(false);
   const wheelLockUntilRef = useRef(0);
@@ -1055,7 +1109,6 @@ export default function Home() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || !isDesktop()) return;
-      if (document.querySelector(".resume-modal")) return;
       const el = e.target as HTMLElement | null;
       const tag = el?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el?.isContentEditable) return;
@@ -1148,14 +1201,17 @@ export default function Home() {
               <li>
                 <button
                   type="button"
-                  className="hud-cta"
-                  onClick={() => {
-                    setMobileNavOpen(false);
-                    setResumeOpen(true);
-                  }}
-                  aria-label="Download Subarno Mondal's resume"
+                  className={`hud-cta resume-hold${holdingBtn === "nav" ? " is-holding" : ""}`}
+                  title="Click for PDF · Hold 1s for Word (.docx)"
+                  aria-label="Download Subarno Mondal's resume (PDF, hold 1s for Word DOCX)"
+                  onPointerDown={(e) => startResumeHold("nav", e)}
+                  onPointerUp={clearResumeHold}
+                  onPointerLeave={clearResumeHold}
+                  onPointerCancel={clearResumeHold}
+                  onContextMenu={(e) => e.preventDefault()}
+                  onClick={() => handleResumeClick("nav")}
                 >
-                  Resume
+                  {docxFlash === "nav" ? "DOCX" : "Resume"}
                   <DownloadArrowIcon size={13} />
                 </button>
               </li>
@@ -1245,12 +1301,18 @@ export default function Home() {
                 <div className="hero-actions">
                   <button
                     type="button"
-                    className="btn-volt"
+                    className={`btn-volt resume-hold${holdingBtn === "hero" ? " is-holding" : ""}`}
                     id="btn-resume"
-                    onClick={() => setResumeOpen(true)}
-                    aria-label="Download Subarno Mondal's resume"
+                    title="Click for PDF · Hold 1s for Word (.docx)"
+                    aria-label="Download Subarno Mondal's resume (PDF, hold 1s for Word DOCX)"
+                    onPointerDown={(e) => startResumeHold("hero", e)}
+                    onPointerUp={clearResumeHold}
+                    onPointerLeave={clearResumeHold}
+                    onPointerCancel={clearResumeHold}
+                    onContextMenu={(e) => e.preventDefault()}
+                    onClick={() => handleResumeClick("hero")}
                   >
-                    Download Resume
+                    {docxFlash === "hero" ? "Word (.docx)" : "Download Resume"}
                     <DownloadArrowIcon size={16} />
                   </button>
                   <a href="#contact" className="btn-outline-cyan" id="btn-contact">
@@ -2180,63 +2242,6 @@ export default function Home() {
           <a href="#hero">Back to top ↑</a>
         </div>
       </footer>
-
-      {resumeOpen && (
-        <div
-          className="resume-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="resume-modal-title"
-          onClick={() => setResumeOpen(false)}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") setResumeOpen(false);
-          }}
-        >
-          <div className="resume-modal__panel" onClick={(e) => e.stopPropagation()}>
-            <div className="resume-modal__head">
-              <span className="resume-modal__kicker">RESUME // FORMAT</span>
-              <button
-                type="button"
-                className="resume-modal__close"
-                onClick={() => setResumeOpen(false)}
-                aria-label="Close download menu"
-                autoFocus
-              >
-                ×
-              </button>
-            </div>
-            <h2 className="resume-modal__title" id="resume-modal-title">
-              Choose download format
-            </h2>
-            <div className="resume-modal__options">
-              <a
-                href={PROFILE.resumePdf}
-                download="Subarno_Mondal_CV.pdf"
-                className="resume-modal__opt resume-modal__opt--primary"
-                onClick={() => setResumeOpen(false)}
-              >
-                <span className="resume-modal__opt-top">
-                  <span className="resume-modal__ext">PDF</span>
-                  <DownloadArrowIcon size={15} />
-                </span>
-                <span className="resume-modal__sub">Best for viewing &amp; sharing</span>
-              </a>
-              <a
-                href={PROFILE.resumeDocx}
-                download="Subarno_Mondal_CV.docx"
-                className="resume-modal__opt"
-                onClick={() => setResumeOpen(false)}
-              >
-                <span className="resume-modal__opt-top">
-                  <span className="resume-modal__ext">WORD</span>
-                  <DownloadArrowIcon size={15} />
-                </span>
-                <span className="resume-modal__sub">Editable .docx document</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
