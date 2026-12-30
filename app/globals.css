@@ -326,6 +326,157 @@ body {
   transform: translateY(-1px);
 }
 
+.dl-icon {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.dl-shaft {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hud-cta:hover .dl-shaft,
+.btn-volt:hover .dl-shaft,
+.resume-modal__opt:hover .dl-shaft {
+  transform: translateY(2px);
+}
+
+.hud-cta {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── Resume format chooser modal (sharp obsidian + volt) ── */
+.resume-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(8, 9, 13, 0.82);
+}
+
+.resume-modal__panel {
+  width: min(440px, 100%);
+  padding: 24px;
+  background: var(--ink-panel);
+  border: 1px solid rgba(242, 241, 234, 0.2);
+  clip-path: var(--cut-md);
+}
+
+.resume-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.resume-modal__kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--volt);
+}
+
+.resume-modal__close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(242, 241, 234, 0.2);
+  background: transparent;
+  color: var(--text-light);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.resume-modal__close:hover {
+  background: var(--volt);
+  border-color: var(--volt);
+  color: var(--ink-void);
+}
+
+.resume-modal__title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--text-light);
+}
+
+.resume-modal__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.resume-modal__opt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--text-light);
+  background: var(--ink-void);
+  border: 1px solid rgba(242, 241, 234, 0.2);
+  clip-path: var(--cut-sm);
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.resume-modal__opt--primary {
+  border-color: var(--volt);
+}
+
+.resume-modal__opt:hover {
+  background: var(--volt);
+  border-color: var(--volt);
+  color: var(--ink-void);
+  transform: translateY(-2px);
+}
+
+.resume-modal__opt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resume-modal__ext {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.resume-modal__sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.resume-modal__opt:hover .resume-modal__sub {
+  color: var(--ink-void);
+}
+
+@media (max-width: 460px) {
+  .resume-modal__options {
+    grid-template-columns: 1fr;
+  }
+}
+
 .hud-progress-bar {
   position: absolute;
   left: 0;
@@ -441,8 +592,8 @@ body {
   position: absolute;
   right: 0;
   top: 50%;
-  width: 336px;
-  height: 480px;
+  width: 356px;
+  height: 496px;
   transform: translate3d(44px, -50%, 0) scale(0.86);
   transform-origin: right center;
   opacity: 0;
@@ -472,12 +623,14 @@ body {
 
 .chapter-arc__pct {
   position: absolute;
-  right: 18px;
-  top: 262px;
+  right: 0;
+  width: 64px;
+  top: 268px;
+  text-align: center;
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
@@ -492,18 +645,23 @@ body {
 .chapter-arc__stop {
   position: absolute;
   transform: translate3d(0, -50%, 0);
+  transform-origin: left center;
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 6px;
   text-decoration: none;
   white-space: nowrap;
-  color: rgba(244, 243, 238, 0.68);
+  color: rgba(244, 243, 238, 0.72);
   transition:
-    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.22s ease,
-    color 0.2s ease,
+    left 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    color 0.18s ease,
     transform 0.2s ease;
+}
+
+.chapter-edge.is-dragging .chapter-arc__stop {
+  transition: color 0.12s ease, transform 0.12s ease;
 }
 
 .chapter-arc__stop:hover {
@@ -512,24 +670,24 @@ body {
 
 .chapter-arc__stop-code {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .chapter-arc__stop-label {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
 .chapter-arc__stop.is-now {
   color: var(--volt);
-  transform: translate3d(0, -50%, 0) scale(1.12);
+  transform: translate3d(0, -50%, 0) scale(1.14);
 }
 
 .chapter-arc__stop.is-now .chapter-arc__stop-code {
@@ -540,7 +698,7 @@ body {
 .chapter-arc__stop.is-now .chapter-arc__stop-label {
   font-style: italic;
   font-weight: 900;
-  font-size: 17px;
+  font-size: 15.5px;
 }
 
 @media (max-width: 1023px) {
@@ -5440,6 +5598,12 @@ body {
   from { transform: translate3d(18px, -48px, 0); opacity: 0.14; }
   50%  { opacity: 0.32; }
   to   { transform: translate3d(-24px, 68px, 0); opacity: 0.08; }
+}
+
+/* Freeze only background city SVG animations while leaving #hero so the 3D globe portal stays smooth */
+html[data-hero-portal="1"] .hero-bg-wrap *,
+.hero-stage.is-exiting .hero-bg-wrap * {
+  animation-play-state: paused !important;
 }
 
 /* ── 3D Wireframe Interview Simulator Hologram ── */

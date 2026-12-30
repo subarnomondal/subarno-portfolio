@@ -85,6 +85,27 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
+const DownloadArrowIcon = ({ size = 16 }: { size?: number }) => (
+  <svg
+    className="dl-icon"
+    width={size}
+    height={size}
+    viewBox="0 0 18 18"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="square"
+    strokeLinejoin="miter"
+    aria-hidden="true"
+  >
+    <g className="dl-shaft">
+      <line x1="9" y1="2.2" x2="9" y2="11.2" />
+      <polyline points="4.8 7.6 9 11.8 13.2 7.6" />
+    </g>
+    <polyline points="2.5 13 2.5 15.8 15.5 15.8 15.5 13" />
+  </svg>
+);
+
 const SOCIAL_ICONS: Record<string, React.FC> = {
   GitHub: GitHubIcon,
   LinkedIn: LinkedInIcon,
@@ -107,7 +128,8 @@ const PROFILE = {
   role: "B.Tech CSE · AI/ML · IEM Kolkata",
   tagline:
     "Currently pursuing my B.Tech in Computer Science with a focus on AI and Machine Learning. I have a strong interest in database design, graph theory, cryptography, and systems analysis — blending precision with creativity to design solutions that are efficient and user-friendly.",
-  resumeLink: "/Subarno_Mondal_CV.docx",
+  resumeDocx: "/Subarno_Mondal_CV.docx",
+  resumePdf: "/Subarno_Mondal_CV.pdf",
 };
 
 const SECTOR_ORDER = [
@@ -512,6 +534,7 @@ export default function Home() {
   const swipeStartX = useRef<number | null>(null);
   const [activeSection, setActiveSection] = useState("hero");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [warp, setWarp] = useState<{ label: string; fx: string } | null>(null);
   const warpingRef = useRef(false);
   const wheelLockUntilRef = useRef(0);
@@ -1032,6 +1055,7 @@ export default function Home() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || !isDesktop()) return;
+      if (document.querySelector(".resume-modal")) return;
       const el = e.target as HTMLElement | null;
       const tag = el?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el?.isContentEditable) return;
@@ -1122,14 +1146,18 @@ export default function Home() {
                 </li>
               ))}
               <li>
-                <a
-                  href={PROFILE.resumeLink}
-                  download="Subarno_Mondal_CV.docx"
+                <button
+                  type="button"
                   className="hud-cta"
+                  onClick={() => {
+                    setMobileNavOpen(false);
+                    setResumeOpen(true);
+                  }}
                   aria-label="Download Subarno Mondal's resume"
                 >
-                  Resume ↗
-                </a>
+                  Resume
+                  <DownloadArrowIcon size={13} />
+                </button>
               </li>
             </ul>
 
@@ -1215,15 +1243,16 @@ export default function Home() {
                 </p>
 
                 <div className="hero-actions">
-                  <a
-                    href={PROFILE.resumeLink}
-                    download="Subarno_Mondal_CV.docx"
+                  <button
+                    type="button"
                     className="btn-volt"
                     id="btn-resume"
+                    onClick={() => setResumeOpen(true)}
                     aria-label="Download Subarno Mondal's resume"
                   >
-                    Download Resume →
-                  </a>
+                    Download Resume
+                    <DownloadArrowIcon size={16} />
+                  </button>
                   <a href="#contact" className="btn-outline-cyan" id="btn-contact">
                     Contact Me
                   </a>
@@ -2151,6 +2180,63 @@ export default function Home() {
           <a href="#hero">Back to top ↑</a>
         </div>
       </footer>
+
+      {resumeOpen && (
+        <div
+          className="resume-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="resume-modal-title"
+          onClick={() => setResumeOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setResumeOpen(false);
+          }}
+        >
+          <div className="resume-modal__panel" onClick={(e) => e.stopPropagation()}>
+            <div className="resume-modal__head">
+              <span className="resume-modal__kicker">RESUME // FORMAT</span>
+              <button
+                type="button"
+                className="resume-modal__close"
+                onClick={() => setResumeOpen(false)}
+                aria-label="Close download menu"
+                autoFocus
+              >
+                ×
+              </button>
+            </div>
+            <h2 className="resume-modal__title" id="resume-modal-title">
+              Choose download format
+            </h2>
+            <div className="resume-modal__options">
+              <a
+                href={PROFILE.resumePdf}
+                download="Subarno_Mondal_CV.pdf"
+                className="resume-modal__opt resume-modal__opt--primary"
+                onClick={() => setResumeOpen(false)}
+              >
+                <span className="resume-modal__opt-top">
+                  <span className="resume-modal__ext">PDF</span>
+                  <DownloadArrowIcon size={15} />
+                </span>
+                <span className="resume-modal__sub">Best for viewing &amp; sharing</span>
+              </a>
+              <a
+                href={PROFILE.resumeDocx}
+                download="Subarno_Mondal_CV.docx"
+                className="resume-modal__opt"
+                onClick={() => setResumeOpen(false)}
+              >
+                <span className="resume-modal__opt-top">
+                  <span className="resume-modal__ext">WORD</span>
+                  <DownloadArrowIcon size={15} />
+                </span>
+                <span className="resume-modal__sub">Editable .docx document</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
