@@ -107,7 +107,7 @@ const PROFILE = {
   role: "B.Tech CSE · AI/ML · IEM Kolkata",
   tagline:
     "Currently pursuing my B.Tech in Computer Science with a focus on AI and Machine Learning. I have a strong interest in database design, graph theory, cryptography, and systems analysis — blending precision with creativity to design solutions that are efficient and user-friendly.",
-  resumeLink: "#",
+  resumeLink: "/Subarno_Mondal_CV.docx",
 };
 
 const SECTOR_ORDER = [
@@ -1124,6 +1124,7 @@ export default function Home() {
               <li>
                 <a
                   href={PROFILE.resumeLink}
+                  download="Subarno_Mondal_CV.docx"
                   className="hud-cta"
                   aria-label="Download Subarno Mondal's resume"
                 >
@@ -1216,6 +1217,7 @@ export default function Home() {
                 <div className="hero-actions">
                   <a
                     href={PROFILE.resumeLink}
+                    download="Subarno_Mondal_CV.docx"
                     className="btn-volt"
                     id="btn-resume"
                     aria-label="Download Subarno Mondal's resume"
