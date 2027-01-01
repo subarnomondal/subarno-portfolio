@@ -205,7 +205,21 @@ const jsonLdGraph = {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: "Subarno Mondal",
-      alternateName: ["Rivu", "Rivu Mondal", "Subarno Rivu Mondal", "Hiyoku016", "subarnomondal"],
+      givenName: "Subarno",
+      familyName: "Mondal",
+      gender: "Male",
+      alternateName: ["Rivu", "Rivu Mondal", "Subarno Rivu Mondal", "সুবর্ণ মণ্ডল", "Hiyoku016", "subarnomondal"],
+      disambiguatingDescription:
+        "Subarno Mondal (nickname Rivu; Bengali: সুবর্ণ মণ্ডল), male AI/ML Engineer and B.Tech CSE (AI/ML) student at IEM Kolkata, creator of CLIO and CursorPilot.",
+      homeLocation: {
+        "@type": "Place",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Kolkata",
+          addressRegion: "West Bengal",
+          addressCountry: "IN",
+        },
+      },
       image: `${SITE_URL}/pfp.jpg`,
       jobTitle: [
         "AI/ML Engineer",
